@@ -35,7 +35,9 @@ export const routes: Routes = [
     canActivate: [authGuard, roleGuard],
     data: { roles: ['AGENCE', 'ADMIN'] },
     loadComponent: () =>
-      import('./features/dashboard/admin-dashboard.component').then((m) => m.AdminDashboardComponent),
+      import('./features/dashboard/admin-dashboard.component').then(
+        (m) => m.AdminDashboardComponent,
+      ),
   },
   {
     path: 'admin/sale/new',
@@ -49,9 +51,7 @@ export const routes: Routes = [
     canActivate: [authGuard, roleGuard],
     data: { roles: ['AGENCE', 'ADMIN'] },
     loadComponent: () =>
-      import('./features/sale/admin-sale/admin-sale.component').then(
-        (m) => m.AdminSaleComponent,
-      ),
+      import('./features/sale/admin-sale/admin-sale.component').then((m) => m.AdminSaleComponent),
   },
   {
     path: 'sale/:id',
@@ -163,9 +163,7 @@ export const routes: Routes = [
     canActivate: [authGuard, roleGuard],
     data: { roles: ['ADMIN'] },
     loadComponent: () =>
-      import(
-        './features/admin-users/admin-users.component'
-      ).then((m) => m.AdminUsersComponent),
+      import('./features/admin-users/admin-users.component').then((m) => m.AdminUsersComponent),
   },
   {
     path: 'admin/statistics',
@@ -220,6 +218,9 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/offline/offline.component').then((m) => m.OfflineComponent),
   },
-  { path: '', redirectTo: 'login', pathMatch: 'full' },
+  {
+    path: '',
+    loadComponent: () => import('./features/home/home.component').then((m) => m.HomeComponent),
+  },
   { path: '**', redirectTo: 'login' },
 ];

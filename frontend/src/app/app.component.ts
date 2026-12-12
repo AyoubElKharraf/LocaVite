@@ -42,7 +42,7 @@ export class AppComponent implements OnInit {
   private pushService = inject(PushNotificationService);
   private router = inject(Router);
 
-  showNavbar = signal(!this.isAuthRoute(this.router.url));
+  showNavbar = signal(!this.shouldHideNavbar(this.router.url));
 
   ngOnInit(): void {
     this.langService.init();
@@ -51,12 +51,12 @@ export class AppComponent implements OnInit {
     this.router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
       .subscribe((event) => {
-        this.showNavbar.set(!this.isAuthRoute(event.urlAfterRedirects));
+        this.showNavbar.set(!this.shouldHideNavbar(event.urlAfterRedirects));
       });
   }
 
-  private isAuthRoute(url: string): boolean {
-    const clean = url.split('?')[0];
-    return clean === '/login' || clean === '/register';
+  private shouldHideNavbar(url: string): boolean {
+    const clean = url.split('?')[0].replace(/\/+$/, '') || '/';
+    return clean === '/' || clean === '/login' || clean === '/register';
   }
 }
