@@ -858,23 +858,15 @@ La sécurité de LocaVite est conçue selon une approche de défense en profonde
 \end{itemize}
 
 \section{Intégration continue, conteneurisation et déploiement}
-Le dépôt automatise la qualité et la livraison à travers \textbf{huit workflows GitHub Actions} dans \texttt{.github/workflows/} :
+Le dépôt automatise la qualité et la livraison à travers \textbf{sept workflows GitHub Actions} dans \texttt{.github/workflows/} :
 \begin{enumerate}[leftmargin=1.5em]
   \item \texttt{backend-ci.yml} : build Maven, tests unitaires/intégration, JaCoCo, SonarCloud, Trivy et OWASP Dependency-Check.
   \item \texttt{frontend-ci.yml} : lint ESLint, tests Karma, SonarCloud, build de production et 6~jobs Cypress E2E adossés à Docker Compose.
   \item \texttt{deploy-staging.yml} : vérification CI, build et publication des images Docker sur GHCR, déploiement SSH sur VPS via \texttt{docker-compose.staging.yml} et health checks.
-  \item \texttt{deploy-aws.yml} : publication des images AWS sur GHCR, scans Trivy et déploiement SSH sur EC2 avec tentative de rollback en cas d'échec.
   \item \texttt{helm-ci.yml} : validation \texttt{helm lint} et rendu des templates du chart \texttt{infra/helm/locavite/}.
   \item \texttt{security-scan.yml} et \texttt{owasp-zap.yml} : scans conteneurs Trivy et analyse dynamique OWASP ZAP.
   \item \texttt{backup-drill.yml} : exercice automatisé de sauvegarde et restauration.
 \end{enumerate}
-
-\subsection{Déploiement sur AWS EC2 et accès par nom de domaine}
-En complément de l'environnement de staging sur VPS, le projet dispose d'une configuration de déploiement dédiée à AWS EC2. La stack Docker Compose \texttt{infra/docker/docker-compose.aws.yml} regroupe PostgreSQL, Redis, MinIO, le microservice ML, le backend Spring Boot, le frontend Angular et un proxy Nginx en point d'entrée. Le workflow \texttt{.github/workflows/deploy-aws.yml} peut être lancé manuellement ou déclenché par la publication d'un tag \texttt{v*}. Il construit et publie les images sur GitHub Container Registry, effectue des scans Trivy, puis déploie les services sur l'instance EC2 par SSH lorsque les secrets requis sont configurés. En cas d'échec du déploiement, le workflow tente de restaurer les images de la version précédente.
-
-Selon les informations fournies pour le déploiement, le nom d'hôte \url{locavite.duckdns.org} est associé à l'adresse IP publique de l'instance EC2 hébergée sur AWS. Les requêtes destinées au site sont reçues par Nginx, qui distribue le frontend et relaie les routes de l'API vers le backend. Pour rendre le service accessible depuis Internet, les règles entrantes du groupe de sécurité doivent notamment autoriser HTTP (port~80) et HTTPS (port~443), tout en limitant SSH (port~22) aux adresses d'administration.
-
-\noindent\textit{État de validation :} l'association du nom de domaine à l'instance est celle déclarée pour le déploiement. La présence d'un certificat TLS valide et la disponibilité publique du service n'ont pas été vérifiées lors de la rédaction. Le dépôt fournit le script \texttt{infra/aws/setup-ssl.sh} pour demander un certificat Let's Encrypt et activer HTTPS après propagation du DNS et ouverture des ports nécessaires.
 
 L'extrait~\ref{lst:dockerfile} illustre le \texttt{Dockerfile} multi-stage du backend : séparation de la phase de compilation Maven et de l'image d'exécution Alpine JRE~21, exécution sous utilisateur non-root \texttt{locavite} et sonde de santé Spring Boot Actuator~\cite{docker_docs}.
 
