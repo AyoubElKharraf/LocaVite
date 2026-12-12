@@ -1,0 +1,15 @@
+[0] Config.pm:328> INFO - This is Biber 2.21
+[0] Config.pm:331> INFO - Logfile is 'rapport_locavite.blg'
+[265] biber-MSWIN64:342> INFO - === 
+[341] Biber.pm:421> INFO - Reading 'rapport_locavite.bcf'
+[584] Biber.pm:1002> INFO - Found 17 citekeys in bib section 0
+[620] Biber.pm:4487> INFO - Processing section 0
+[647] Biber.pm:4678> INFO - Looking for bibtex file 'references.bib' for section 0
+[733] bibtex.pm:1713> INFO - LaTeX decoding ...
+[802] bibtex.pm:1519> INFO - Found BibTeX data source 'references.bib'
+[1173] UCollate.pm:68> INFO - Overriding locale 'fr-FR' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[1173] UCollate.pm:68> INFO - Overriding locale 'fr-FR' defaults 'variable = shifted' with 'variable = non-ignorable'
+[1174] Biber.pm:4307> INFO - Sorting list 'nyt/global//global/global/global' of type 'entry' with template 'nyt' and locale 'fr-FR'
+[1174] Biber.pm:4313> INFO - No sort tailoring available for locale 'fr-FR'
+[1216] bbl.pm:676> INFO - Writing 'rapport_locavite.bbl' with encoding 'UTF-8'
+[1236] bbl.pm:779> INFO - Output to rapport_locavite.bbl

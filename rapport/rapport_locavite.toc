@@ -1,0 +1,43 @@
+\babel@toc {french}{}\relax 
+\contentsline {chapter}{Remerciements}{i}{chapter*.1}%
+\contentsline {chapter}{Résumé}{ii}{chapter*.2}%
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{Abstract}{iii}{chapter*.3}%
+\babel@toc {french}{}\relax 
+\contentsline {chapter}{Introduction générale}{1}{chapter*.7}%
+\contentsline {chapter}{\numberline {1}Présentation du projet et besoins}{3}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Présentation générale de LocaVite}{3}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Acteurs et rôles du système}{3}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Recueil des besoins fonctionnels}{4}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Besoins non-fonctionnels}{5}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Organisation de l'équipe et démarche agile}{5}{section.1.5}%
+\contentsline {chapter}{\numberline {2}Analyse et conception}{7}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Architecture globale du système}{7}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Décisions d'architecture documentées (ADR)}{8}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Modèle de données et migrations}{9}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Parcours métier clés}{10}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Recherche catalogue et consultation}{10}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Réservation et prévention du surbooking}{10}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}Paiement CMI sécurisé et idempotence}{10}{subsection.2.4.3}%
+\contentsline {chapter}{\numberline {3}Réalisation et implémentation}{11}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Stack technologique réellement vérifiée}{11}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Implémentation du frontend (Angular 20)}{11}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Contrôle d'accès par rôle côté frontend}{12}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Captures d'écran des interfaces frontend}{13}{subsection.3.2.2}%
+\contentsline {section}{\numberline {3.3}Implémentation du backend (Spring Boot 3.3.4)}{17}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Configuration de sécurité Spring Security}{17}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Optimisation JPA et verrou pessimiste sur la flotte}{18}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Signature cryptographique des paiements CMI}{19}{subsection.3.3.3}%
+\contentsline {section}{\numberline {3.4}Innovations intégrées au produit et microservice ML}{20}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Outils et assistance par l'intelligence artificielle}{21}{section.3.5}%
+\contentsline {chapter}{\numberline {4}Tests, sécurité et déploiement}{25}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Stratégie et couverture de tests présentes dans le dépôt}{25}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Résultats vérifiables des tests de charge (k6)}{25}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Sécurité applicative et infrastructure}{26}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Intégration continue, conteneurisation et déploiement}{27}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Divergences constatées entre documentation et code, et limites}{28}{section.4.5}%
+\contentsline {chapter}{Conclusion générale et perspectives}{30}{chapter*.24}%
+\contentsline {chapter}{Bibliographie}{31}{chapter*.25}%
+\contentsline {chapter}{\numberline {A}Modules backend et routes frontend}{33}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Modules du monolithe backend (\texttt {ma.locavite.*})}{33}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Principales routes de l'application frontend}{34}{section.A.2}%

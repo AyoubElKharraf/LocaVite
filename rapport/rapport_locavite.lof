@@ -1,0 +1,17 @@
+\babel@toc {french}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {french}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Architecture technique réelle du système LocaVite vérifiée dans le dépôt.}}{8}{figure.caption.10}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Interfaces réelles d'authentification de LocaVite.}}{13}{figure.caption.13}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Catalogue public des véhicules (\texttt {\small \nolinkurl {/vehicles}}) avec filtres multi-critères (ville, catégorie, marque, carburant, transmission, dates, prix journalier en DH) et grille de véhicules de démonstration.}}{14}{figure.caption.14}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Fiche détaillée d'un véhicule (\texttt {\small \nolinkurl {/vehicles/3}}) affichant la photo principale, les tarifs de location et de vente, les caractéristiques techniques et les actions de réservation ou de contact agence.}}{14}{figure.caption.15}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Parcours de réservation multi-étapes côté client (\texttt {\small \nolinkurl {/reservation/3}}) structuré en cinq étapes : dates, lieux, options, récapitulatif et confirmation.}}{15}{figure.caption.16}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Espace de suivi des paiements et factures côté client (\texttt {\small \nolinkurl {/my-payments}}) avec filtres par statut, méthode et date.}}{15}{figure.caption.17}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Catalogue public des voitures à vendre (\texttt {\small \nolinkurl {/sale}}) avec filtres par état, marque, catégorie, fourchette de prix, année, kilométrage, carburant et ville.}}{16}{figure.caption.18}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Tableau de bord d'administration (\texttt {\small \nolinkurl {/admin/dashboard}}) présentant la vue d'ensemble KPI, les sélecteurs de période et l'export PDF.}}{16}{figure.caption.19}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Interface d'administration de la flotte (\texttt {\small \nolinkurl {/admin/fleet}}) avec compteurs de disponibilité, vues tableau/grille/calendrier, taux d'occupation et export CSV.}}{17}{figure.caption.20}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
