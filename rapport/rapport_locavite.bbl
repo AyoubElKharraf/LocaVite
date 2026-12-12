@@ -1,0 +1,595 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/global//global/global/global}
+    \entry{spring_boot_docs}{manual}{}{}
+      \name{author}{1}{}{%
+        {{hash=5877e3a85fe3a14291c9e8e5a8b912e4}{%
+           family={{Broadcom / Spring Team}},
+           familyi={B\bibinitperiod}}}%
+      }
+      \strng{namehash}{5877e3a85fe3a14291c9e8e5a8b912e4}
+      \strng{fullhash}{5877e3a85fe3a14291c9e8e5a8b912e4}
+      \strng{fullhashraw}{5877e3a85fe3a14291c9e8e5a8b912e4}
+      \strng{bibnamehash}{5877e3a85fe3a14291c9e8e5a8b912e4}
+      \strng{authorbibnamehash}{5877e3a85fe3a14291c9e8e5a8b912e4}
+      \strng{authornamehash}{5877e3a85fe3a14291c9e8e5a8b912e4}
+      \strng{authorfullhash}{5877e3a85fe3a14291c9e8e5a8b912e4}
+      \strng{authorfullhashraw}{5877e3a85fe3a14291c9e8e5a8b912e4}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Utilisé en version 3.3.4 dans \texttt{backend/pom.xml}}
+      \field{title}{Spring Boot Reference Documentation (version 3.3)}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://docs.spring.io/spring-boot/index.html
+      \endverb
+      \verb{url}
+      \verb https://docs.spring.io/spring-boot/index.html
+      \endverb
+    \endentry
+    \entry{xgboost_paper}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{hash=48461ccdf50ba5a54e29a354aa734c0b}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Tianqi},
+           giveni={T\bibinitperiod}}}%
+        {{hash=c9ab8ac486d7f85ac914b1a8e51e512b}{%
+           family={Guestrin},
+           familyi={G\bibinitperiod},
+           given={Carlos},
+           giveni={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{f79ceb030bcf791e5521f87ac6ada03b}
+      \strng{fullhash}{f79ceb030bcf791e5521f87ac6ada03b}
+      \strng{fullhashraw}{f79ceb030bcf791e5521f87ac6ada03b}
+      \strng{bibnamehash}{f79ceb030bcf791e5521f87ac6ada03b}
+      \strng{authorbibnamehash}{f79ceb030bcf791e5521f87ac6ada03b}
+      \strng{authornamehash}{f79ceb030bcf791e5521f87ac6ada03b}
+      \strng{authorfullhash}{f79ceb030bcf791e5521f87ac6ada03b}
+      \strng{authorfullhashraw}{f79ceb030bcf791e5521f87ac6ada03b}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}
+      \field{title}{{XGBoost}: A Scalable Tree Boosting System}
+      \field{year}{2016}
+      \field{pages}{785\bibrangedash 794}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1145/2939672.2939785
+      \endverb
+    \endentry
+    \entry{kubernetes_helm_docs}{manual}{}{}
+      \name{author}{1}{}{%
+        {{hash=0cb2a59444ef04aeca44654441071c35}{%
+           family={{Cloud Native Computing Foundation}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{0cb2a59444ef04aeca44654441071c35}
+      \strng{fullhash}{0cb2a59444ef04aeca44654441071c35}
+      \strng{fullhashraw}{0cb2a59444ef04aeca44654441071c35}
+      \strng{bibnamehash}{0cb2a59444ef04aeca44654441071c35}
+      \strng{authorbibnamehash}{0cb2a59444ef04aeca44654441071c35}
+      \strng{authornamehash}{0cb2a59444ef04aeca44654441071c35}
+      \strng{authorfullhash}{0cb2a59444ef04aeca44654441071c35}
+      \strng{authorfullhashraw}{0cb2a59444ef04aeca44654441071c35}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Manifests et chart Helm présents dans \texttt{infra/kubernetes/} et \texttt{infra/helm/locavite/}}
+      \field{title}{Kubernetes and Helm Documentation}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://kubernetes.io/docs/
+      \endverb
+      \verb{url}
+      \verb https://kubernetes.io/docs/
+      \endverb
+    \endentry
+    \entry{cypress_docs}{manual}{}{}
+      \name{author}{1}{}{%
+        {{hash=e74e2d4379c352ecc1cb97cedb99fb8e}{%
+           family={{Cypress.io}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{e74e2d4379c352ecc1cb97cedb99fb8e}
+      \strng{fullhash}{e74e2d4379c352ecc1cb97cedb99fb8e}
+      \strng{fullhashraw}{e74e2d4379c352ecc1cb97cedb99fb8e}
+      \strng{bibnamehash}{e74e2d4379c352ecc1cb97cedb99fb8e}
+      \strng{authorbibnamehash}{e74e2d4379c352ecc1cb97cedb99fb8e}
+      \strng{authornamehash}{e74e2d4379c352ecc1cb97cedb99fb8e}
+      \strng{authorfullhash}{e74e2d4379c352ecc1cb97cedb99fb8e}
+      \strng{authorfullhashraw}{e74e2d4379c352ecc1cb97cedb99fb8e}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Version 13.15.0, 33 scénarios E2E dans \texttt{frontend/cypress/e2e/}}
+      \field{title}{Cypress End-to-End Testing Documentation}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://docs.cypress.io/
+      \endverb
+      \verb{url}
+      \verb https://docs.cypress.io/
+      \endverb
+    \endentry
+    \entry{docker_docs}{manual}{}{}
+      \name{author}{1}{}{%
+        {{hash=e6f3d214228cc5933c1a82019f7dc0e0}{%
+           family={{Docker, Inc.}},
+           familyi={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{e6f3d214228cc5933c1a82019f7dc0e0}
+      \strng{fullhash}{e6f3d214228cc5933c1a82019f7dc0e0}
+      \strng{fullhashraw}{e6f3d214228cc5933c1a82019f7dc0e0}
+      \strng{bibnamehash}{e6f3d214228cc5933c1a82019f7dc0e0}
+      \strng{authorbibnamehash}{e6f3d214228cc5933c1a82019f7dc0e0}
+      \strng{authornamehash}{e6f3d214228cc5933c1a82019f7dc0e0}
+      \strng{authorfullhash}{e6f3d214228cc5933c1a82019f7dc0e0}
+      \strng{authorfullhashraw}{e6f3d214228cc5933c1a82019f7dc0e0}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Docker and Docker Compose Documentation}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://docs.docker.com/
+      \endverb
+      \verb{url}
+      \verb https://docs.docker.com/
+      \endverb
+    \endentry
+    \entry{locavite_repo}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=6789b12114ce3749308a1298e462ab52}{%
+           family={{Équipe LocaVite}},
+           familyi={É\bibinitperiod}}}%
+      }
+      \strng{namehash}{6789b12114ce3749308a1298e462ab52}
+      \strng{fullhash}{6789b12114ce3749308a1298e462ab52}
+      \strng{fullhashraw}{6789b12114ce3749308a1298e462ab52}
+      \strng{bibnamehash}{6789b12114ce3749308a1298e462ab52}
+      \strng{authorbibnamehash}{6789b12114ce3749308a1298e462ab52}
+      \strng{authornamehash}{6789b12114ce3749308a1298e462ab52}
+      \strng{authorfullhash}{6789b12114ce3749308a1298e462ab52}
+      \strng{authorfullhashraw}{6789b12114ce3749308a1298e462ab52}
+      \field{sortinit}{É}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://github.com/Amine-Genin/LocaVite}}
+      \field{note}{Documentation interne (\texttt{README.md}, \texttt{docs/cahier-des-charges.md}, ADR 0001--0006, guides et architecture)}
+      \field{title}{Dépôt GitHub du projet LocaVite : plateforme de location et de vente de véhicules au Maroc}
+      \field{year}{2026}
+    \endentry
+    \entry{angular_docs}{manual}{}{}
+      \name{author}{1}{}{%
+        {{hash=d8ac9a82261e63ba31f3e04da55eda52}{%
+           family={{Google Angular Team}},
+           familyi={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{d8ac9a82261e63ba31f3e04da55eda52}
+      \strng{fullhash}{d8ac9a82261e63ba31f3e04da55eda52}
+      \strng{fullhashraw}{d8ac9a82261e63ba31f3e04da55eda52}
+      \strng{bibnamehash}{d8ac9a82261e63ba31f3e04da55eda52}
+      \strng{authorbibnamehash}{d8ac9a82261e63ba31f3e04da55eda52}
+      \strng{authornamehash}{d8ac9a82261e63ba31f3e04da55eda52}
+      \strng{authorfullhash}{d8ac9a82261e63ba31f3e04da55eda52}
+      \strng{authorfullhashraw}{d8ac9a82261e63ba31f3e04da55eda52}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Application SPA Angular 20.3.36 avec TypeScript 5.8.3}
+      \field{title}{Angular Documentation}
+      \field{year}{2025}
+      \verb{urlraw}
+      \verb https://angular.dev/
+      \endverb
+      \verb{url}
+      \verb https://angular.dev/
+      \endverb
+    \endentry
+    \entry{k6_docs}{manual}{}{}
+      \name{author}{1}{}{%
+        {{hash=92d1002bbeda9145e9369766ab6d96a9}{%
+           family={{Grafana Labs}},
+           familyi={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{92d1002bbeda9145e9369766ab6d96a9}
+      \strng{fullhash}{92d1002bbeda9145e9369766ab6d96a9}
+      \strng{fullhashraw}{92d1002bbeda9145e9369766ab6d96a9}
+      \strng{bibnamehash}{92d1002bbeda9145e9369766ab6d96a9}
+      \strng{authorbibnamehash}{92d1002bbeda9145e9369766ab6d96a9}
+      \strng{authornamehash}{92d1002bbeda9145e9369766ab6d96a9}
+      \strng{authorfullhash}{92d1002bbeda9145e9369766ab6d96a9}
+      \strng{authorfullhashraw}{92d1002bbeda9145e9369766ab6d96a9}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{5 scénarios de charge et d'endurance dans \texttt{infra/load-tests/}}
+      \field{title}{Grafana k6 Load Testing Documentation}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://grafana.com/docs/k6/latest/
+      \endverb
+      \verb{url}
+      \verb https://grafana.com/docs/k6/latest/
+      \endverb
+    \endentry
+    \entry{rfc7519_jwt}{manual}{}{}
+      \name{author}{3}{}{%
+        {{hash=5a25bc91f524ca6dfc2ecf9f4a13903c}{%
+           family={Jones},
+           familyi={J\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod}}}%
+        {{hash=81e40ae87af997090fa9a9696e364c65}{%
+           family={Bradley},
+           familyi={B\bibinitperiod},
+           given={John},
+           giveni={J\bibinitperiod}}}%
+        {{hash=34e6848475fd66697bfcb80787f2aef0}{%
+           family={Sakimura},
+           familyi={S\bibinitperiod},
+           given={Nat},
+           giveni={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{48d544cafb60a3ced64569d686a33135}
+      \strng{fullhash}{48d544cafb60a3ced64569d686a33135}
+      \strng{fullhashraw}{48d544cafb60a3ced64569d686a33135}
+      \strng{bibnamehash}{48d544cafb60a3ced64569d686a33135}
+      \strng{authorbibnamehash}{48d544cafb60a3ced64569d686a33135}
+      \strng{authornamehash}{48d544cafb60a3ced64569d686a33135}
+      \strng{authorfullhash}{48d544cafb60a3ced64569d686a33135}
+      \strng{authorfullhashraw}{48d544cafb60a3ced64569d686a33135}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{RFC 7519, IETF}
+      \field{title}{{JSON Web Token (JWT)}}
+      \field{year}{2015}
+      \verb{urlraw}
+      \verb https://datatracker.ietf.org/doc/html/rfc7519
+      \endverb
+      \verb{url}
+      \verb https://datatracker.ietf.org/doc/html/rfc7519
+      \endverb
+    \endentry
+    \entry{owasp_zap_docs}{manual}{}{}
+      \name{author}{1}{}{%
+        {{hash=b0d7a4bf1a0878d4e92cdd7461e48710}{%
+           family={{OWASP Foundation}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{b0d7a4bf1a0878d4e92cdd7461e48710}
+      \strng{fullhash}{b0d7a4bf1a0878d4e92cdd7461e48710}
+      \strng{fullhashraw}{b0d7a4bf1a0878d4e92cdd7461e48710}
+      \strng{bibnamehash}{b0d7a4bf1a0878d4e92cdd7461e48710}
+      \strng{authorbibnamehash}{b0d7a4bf1a0878d4e92cdd7461e48710}
+      \strng{authornamehash}{b0d7a4bf1a0878d4e92cdd7461e48710}
+      \strng{authorfullhash}{b0d7a4bf1a0878d4e92cdd7461e48710}
+      \strng{authorfullhashraw}{b0d7a4bf1a0878d4e92cdd7461e48710}
+      \field{sortinit}{O}
+      \field{sortinithash}{2cd7140a07aea5341f9e2771efe90aae}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Intégré dans \texttt{.github/workflows/owasp-zap.yml} et \texttt{security-scan.yml}}
+      \field{title}{OWASP Zed Attack Proxy (ZAP) Documentation}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://www.zaproxy.org/docs/
+      \endverb
+      \verb{url}
+      \verb https://www.zaproxy.org/docs/
+      \endverb
+    \endentry
+    \entry{scikit_learn_paper}{article}{}{}
+      \name{author}{16}{}{%
+        {{hash=bab4e5caee2d67831e464ce575022b37}{%
+           family={Pedregosa},
+           familyi={P\bibinitperiod},
+           given={Fabian},
+           giveni={F\bibinitperiod}}}%
+        {{hash=cfa3239dded54488f9a82a5718d5b927}{%
+           family={Varoquaux},
+           familyi={V\bibinitperiod},
+           given={Gaël},
+           giveni={G\bibinitperiod}}}%
+        {{hash=12ebe424e1c87de156c57e8fa7683f46}{%
+           family={Gramfort},
+           familyi={G\bibinitperiod},
+           given={Alexandre},
+           giveni={A\bibinitperiod}}}%
+        {{hash=504ea1986689f1047a6f0beda2cb3822}{%
+           family={Michel},
+           familyi={M\bibinitperiod},
+           given={Vincent},
+           giveni={V\bibinitperiod}}}%
+        {{hash=0f3fc06fb9fcbb01b9cc0985eaf0a71c}{%
+           family={Thirion},
+           familyi={T\bibinitperiod},
+           given={Bertrand},
+           giveni={B\bibinitperiod}}}%
+        {{hash=721be0317527f44db425f7a97dcab15e}{%
+           family={Grisel},
+           familyi={G\bibinitperiod},
+           given={Olivier},
+           giveni={O\bibinitperiod}}}%
+        {{hash=d3b6c8582cea4e8b6576137b6a72cadc}{%
+           family={Blondel},
+           familyi={B\bibinitperiod},
+           given={Mathieu},
+           giveni={M\bibinitperiod}}}%
+        {{hash=86e647e5c801f3ce733927f75f029463}{%
+           family={Prettenhofer},
+           familyi={P\bibinitperiod},
+           given={Peter},
+           giveni={P\bibinitperiod}}}%
+        {{hash=89d698773eaf2fae761ff0008031c7be}{%
+           family={Weiss},
+           familyi={W\bibinitperiod},
+           given={Ron},
+           giveni={R\bibinitperiod}}}%
+        {{hash=b255e99d411f28c789a231829f765c64}{%
+           family={Dubourg},
+           familyi={D\bibinitperiod},
+           given={Vincent},
+           giveni={V\bibinitperiod}}}%
+        {{hash=a08a00cf90823600b731a138afc28949}{%
+           family={Vanderplas},
+           familyi={V\bibinitperiod},
+           given={Jake},
+           giveni={J\bibinitperiod}}}%
+        {{hash=afb9a37bec11b531f1f0f33793a7f1fe}{%
+           family={Passos},
+           familyi={P\bibinitperiod},
+           given={Alexandre},
+           giveni={A\bibinitperiod}}}%
+        {{hash=9fd9ed8466bbb96364ae008f2a665e6e}{%
+           family={Cournapeau},
+           familyi={C\bibinitperiod},
+           given={David},
+           giveni={D\bibinitperiod}}}%
+        {{hash=281ac3097ec8447c2d26e9f3cfde6082}{%
+           family={Brucher},
+           familyi={B\bibinitperiod},
+           given={Matthieu},
+           giveni={M\bibinitperiod}}}%
+        {{hash=23403cde972dddbdb48efe2bcc07dc3c}{%
+           family={Perrot},
+           familyi={P\bibinitperiod},
+           given={Matthieu},
+           giveni={M\bibinitperiod}}}%
+        {{hash=e2f7a458c7c1f0d13cbcaad5c415ad54}{%
+           family={Duchesnay},
+           familyi={D\bibinitperiod},
+           given={Édouard},
+           giveni={É\bibinitperiod}}}%
+      }
+      \strng{namehash}{9ec95d747bac3417f92265a9a44f8bb4}
+      \strng{fullhash}{490c08d091505100c571bcba89f8c65d}
+      \strng{fullhashraw}{490c08d091505100c571bcba89f8c65d}
+      \strng{bibnamehash}{9ec95d747bac3417f92265a9a44f8bb4}
+      \strng{authorbibnamehash}{9ec95d747bac3417f92265a9a44f8bb4}
+      \strng{authornamehash}{9ec95d747bac3417f92265a9a44f8bb4}
+      \strng{authorfullhash}{490c08d091505100c571bcba89f8c65d}
+      \strng{authorfullhashraw}{490c08d091505100c571bcba89f8c65d}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Machine Learning Research}
+      \field{title}{Scikit-learn: Machine Learning in Python}
+      \field{volume}{12}
+      \field{year}{2011}
+      \field{pages}{2825\bibrangedash 2830}
+      \range{pages}{6}
+      \verb{urlraw}
+      \verb https://scikit-learn.org/
+      \endverb
+      \verb{url}
+      \verb https://scikit-learn.org/
+      \endverb
+    \endentry
+    \entry{fastapi_docs}{manual}{}{}
+      \name{author}{1}{}{%
+        {{hash=f5305ee02dd2a5c6215b53401b4a10b0}{%
+           family={Ramírez},
+           familyi={R\bibinitperiod},
+           given={Sebastián},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{f5305ee02dd2a5c6215b53401b4a10b0}
+      \strng{fullhash}{f5305ee02dd2a5c6215b53401b4a10b0}
+      \strng{fullhashraw}{f5305ee02dd2a5c6215b53401b4a10b0}
+      \strng{bibnamehash}{f5305ee02dd2a5c6215b53401b4a10b0}
+      \strng{authorbibnamehash}{f5305ee02dd2a5c6215b53401b4a10b0}
+      \strng{authornamehash}{f5305ee02dd2a5c6215b53401b4a10b0}
+      \strng{authorfullhash}{f5305ee02dd2a5c6215b53401b4a10b0}
+      \strng{authorfullhashraw}{f5305ee02dd2a5c6215b53401b4a10b0}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Microservice ML \texttt{ml/} (FastAPI 0.115.0 et Uvicorn 0.30.6)}
+      \field{title}{FastAPI Documentation}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://fastapi.tiangolo.com/
+      \endverb
+      \verb{url}
+      \verb https://fastapi.tiangolo.com/
+      \endverb
+    \endentry
+    \entry{flyway_docs}{manual}{}{}
+      \name{author}{1}{}{%
+        {{hash=5988cc26379815122abc04078fb64263}{%
+           family={{Redgate Software}},
+           familyi={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{5988cc26379815122abc04078fb64263}
+      \strng{fullhash}{5988cc26379815122abc04078fb64263}
+      \strng{fullhashraw}{5988cc26379815122abc04078fb64263}
+      \strng{bibnamehash}{5988cc26379815122abc04078fb64263}
+      \strng{authorbibnamehash}{5988cc26379815122abc04078fb64263}
+      \strng{authornamehash}{5988cc26379815122abc04078fb64263}
+      \strng{authorfullhash}{5988cc26379815122abc04078fb64263}
+      \strng{authorfullhashraw}{5988cc26379815122abc04078fb64263}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{40 migrations SQL versionnées (\texttt{V1} à \texttt{V40})}
+      \field{title}{Flyway Database Migrations Documentation}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://documentation.red-gate.com/fd
+      \endverb
+      \verb{url}
+      \verb https://documentation.red-gate.com/fd
+      \endverb
+    \endentry
+    \entry{redis_docs}{manual}{}{}
+      \name{author}{1}{}{%
+        {{hash=5931ee9e163586335d0830f3e4a0df39}{%
+           family={{Redis Ltd.}},
+           familyi={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{5931ee9e163586335d0830f3e4a0df39}
+      \strng{fullhash}{5931ee9e163586335d0830f3e4a0df39}
+      \strng{fullhashraw}{5931ee9e163586335d0830f3e4a0df39}
+      \strng{bibnamehash}{5931ee9e163586335d0830f3e4a0df39}
+      \strng{authorbibnamehash}{5931ee9e163586335d0830f3e4a0df39}
+      \strng{authornamehash}{5931ee9e163586335d0830f3e4a0df39}
+      \strng{authorfullhash}{5931ee9e163586335d0830f3e4a0df39}
+      \strng{authorfullhashraw}{5931ee9e163586335d0830f3e4a0df39}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Image \texttt{redis:7-alpine} utilisée pour le cache, les refresh tokens et le rate limiting}
+      \field{title}{Redis Documentation}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://redis.io/docs/
+      \endverb
+      \verb{url}
+      \verb https://redis.io/docs/
+      \endverb
+    \endentry
+    \entry{resilience4j_docs}{manual}{}{}
+      \name{author}{1}{}{%
+        {{hash=4c9fdfe9faa88562005a9f03ce646bf0}{%
+           family={{Resilience4j Contributors}},
+           familyi={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{4c9fdfe9faa88562005a9f03ce646bf0}
+      \strng{fullhash}{4c9fdfe9faa88562005a9f03ce646bf0}
+      \strng{fullhashraw}{4c9fdfe9faa88562005a9f03ce646bf0}
+      \strng{bibnamehash}{4c9fdfe9faa88562005a9f03ce646bf0}
+      \strng{authorbibnamehash}{4c9fdfe9faa88562005a9f03ce646bf0}
+      \strng{authornamehash}{4c9fdfe9faa88562005a9f03ce646bf0}
+      \strng{authorfullhash}{4c9fdfe9faa88562005a9f03ce646bf0}
+      \strng{authorfullhashraw}{4c9fdfe9faa88562005a9f03ce646bf0}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Version 2.2.0 pour la résilience des appels CMI et du microservice ML}
+      \field{title}{Resilience4j User Guide}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://resilience4j.readme.io/
+      \endverb
+      \verb{url}
+      \verb https://resilience4j.readme.io/
+      \endverb
+    \endentry
+    \entry{spring_security_docs}{manual}{}{}
+      \name{author}{1}{}{%
+        {{hash=543f148770d08e449dcb416258f43c1f}{%
+           family={{Spring Security Team}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{543f148770d08e449dcb416258f43c1f}
+      \strng{fullhash}{543f148770d08e449dcb416258f43c1f}
+      \strng{fullhashraw}{543f148770d08e449dcb416258f43c1f}
+      \strng{bibnamehash}{543f148770d08e449dcb416258f43c1f}
+      \strng{authorbibnamehash}{543f148770d08e449dcb416258f43c1f}
+      \strng{authornamehash}{543f148770d08e449dcb416258f43c1f}
+      \strng{authorfullhash}{543f148770d08e449dcb416258f43c1f}
+      \strng{authorfullhashraw}{543f148770d08e449dcb416258f43c1f}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Authentification JWT, contrôle RBAC, CSRF et en-têtes de sécurité}
+      \field{title}{Spring Security Reference Documentation (version 6.3)}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://docs.spring.io/spring-security/reference/index.html
+      \endverb
+      \verb{url}
+      \verb https://docs.spring.io/spring-security/reference/index.html
+      \endverb
+    \endentry
+    \entry{postgresql_docs}{manual}{}{}
+      \name{author}{1}{}{%
+        {{hash=917cf2b2062aec0c604dbecc106084cd}{%
+           family={{The PostgreSQL Global Development Group}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{fullhash}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{fullhashraw}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{bibnamehash}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{authorbibnamehash}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{authornamehash}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{authorfullhash}{917cf2b2062aec0c604dbecc106084cd}
+      \strng{authorfullhashraw}{917cf2b2062aec0c604dbecc106084cd}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Image \texttt{postgres:16-alpine} configurée dans \texttt{infra/docker/docker-compose.yml}}
+      \field{title}{PostgreSQL 16 Documentation}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://www.postgresql.org/docs/16/
+      \endverb
+      \verb{url}
+      \verb https://www.postgresql.org/docs/16/
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

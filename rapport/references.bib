@@ -1,0 +1,145 @@
+@misc{locavite_repo,
+  author       = {{Équipe LocaVite}},
+  title        = {Dépôt GitHub du projet LocaVite : plateforme de location et de vente de véhicules au Maroc},
+  year         = {2026},
+  howpublished = {\url{https://github.com/Amine-Genin/LocaVite}},
+  note         = {Documentation interne (\texttt{README.md}, \texttt{docs/cahier-des-charges.md}, ADR 0001--0006, guides et architecture)}
+}
+
+@manual{spring_boot_docs,
+  author       = {{Broadcom / Spring Team}},
+  title        = {Spring Boot Reference Documentation (version 3.3)},
+  year         = {2024},
+  url          = {https://docs.spring.io/spring-boot/index.html},
+  note         = {Utilisé en version 3.3.4 dans \texttt{backend/pom.xml}}
+}
+
+@manual{spring_security_docs,
+  author       = {{Spring Security Team}},
+  title        = {Spring Security Reference Documentation (version 6.3)},
+  year         = {2024},
+  url          = {https://docs.spring.io/spring-security/reference/index.html},
+  note         = {Authentification JWT, contrôle RBAC, CSRF et en-têtes de sécurité}
+}
+
+@manual{angular_docs,
+  author       = {{Google Angular Team}},
+  title        = {Angular Documentation},
+  year         = {2025},
+  url          = {https://angular.dev/},
+  note         = {Application SPA Angular 20.3.36 avec TypeScript 5.8.3}
+}
+
+@manual{postgresql_docs,
+  author       = {{The PostgreSQL Global Development Group}},
+  title        = {PostgreSQL 16 Documentation},
+  year         = {2024},
+  url          = {https://www.postgresql.org/docs/16/},
+  note         = {Image \texttt{postgres:16-alpine} configurée dans \texttt{infra/docker/docker-compose.yml}}
+}
+
+@manual{redis_docs,
+  author       = {{Redis Ltd.}},
+  title        = {Redis Documentation},
+  year         = {2024},
+  url          = {https://redis.io/docs/},
+  note         = {Image \texttt{redis:7-alpine} utilisée pour le cache, les refresh tokens et le rate limiting}
+}
+
+@manual{minio_docs,
+  author       = {{MinIO, Inc.}},
+  title        = {MinIO Object Storage Documentation},
+  year         = {2024},
+  url          = {https://min.io/docs/minio/linux/index.html},
+  note         = {Stockage objet compatible S3 pour les photos véhicules et documents KYC}
+}
+
+@manual{flyway_docs,
+  author       = {{Redgate Software}},
+  title        = {Flyway Database Migrations Documentation},
+  year         = {2024},
+  url          = {https://documentation.red-gate.com/fd},
+  note         = {40 migrations SQL versionnées (\texttt{V1} à \texttt{V40})}
+}
+
+@manual{fastapi_docs,
+  author       = {Ramírez, Sebastián},
+  title        = {FastAPI Documentation},
+  year         = {2024},
+  url          = {https://fastapi.tiangolo.com/},
+  note         = {Microservice ML \texttt{ml/} (FastAPI 0.115.0 et Uvicorn 0.30.6)}
+}
+
+@article{scikit_learn_paper,
+  author       = {Pedregosa, Fabian and Varoquaux, Gaël and Gramfort, Alexandre and Michel, Vincent and Thirion, Bertrand and Grisel, Olivier and Blondel, Mathieu and Prettenhofer, Peter and Weiss, Ron and Dubourg, Vincent and Vanderplas, Jake and Passos, Alexandre and Cournapeau, David and Brucher, Matthieu and Perrot, Matthieu and Duchesnay, Édouard},
+  title        = {Scikit-learn: Machine Learning in Python},
+  journal      = {Journal of Machine Learning Research},
+  volume       = {12},
+  pages        = {2825--2830},
+  year         = {2011},
+  url          = {https://scikit-learn.org/}
+}
+
+@inproceedings{xgboost_paper,
+  author       = {Chen, Tianqi and Guestrin, Carlos},
+  title        = {{XGBoost}: A Scalable Tree Boosting System},
+  booktitle    = {Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining},
+  pages        = {785--794},
+  year         = {2016},
+  doi          = {10.1145/2939672.2939785}
+}
+
+@manual{resilience4j_docs,
+  author       = {{Resilience4j Contributors}},
+  title        = {Resilience4j User Guide},
+  year         = {2024},
+  url          = {https://resilience4j.readme.io/},
+  note         = {Version 2.2.0 pour la résilience des appels CMI et du microservice ML}
+}
+
+@manual{cypress_docs,
+  author       = {{Cypress.io}},
+  title        = {Cypress End-to-End Testing Documentation},
+  year         = {2024},
+  url          = {https://docs.cypress.io/},
+  note         = {Version 13.15.0, 33 scénarios E2E dans \texttt{frontend/cypress/e2e/}}
+}
+
+@manual{k6_docs,
+  author       = {{Grafana Labs}},
+  title        = {Grafana k6 Load Testing Documentation},
+  year         = {2024},
+  url          = {https://grafana.com/docs/k6/latest/},
+  note         = {5 scénarios de charge et d'endurance dans \texttt{infra/load-tests/}}
+}
+
+@manual{docker_docs,
+  author       = {{Docker, Inc.}},
+  title        = {Docker and Docker Compose Documentation},
+  year         = {2024},
+  url          = {https://docs.docker.com/}
+}
+
+@manual{kubernetes_helm_docs,
+  author       = {{Cloud Native Computing Foundation}},
+  title        = {Kubernetes and Helm Documentation},
+  year         = {2024},
+  url          = {https://kubernetes.io/docs/},
+  note         = {Manifests et chart Helm présents dans \texttt{infra/kubernetes/} et \texttt{infra/helm/locavite/}}
+}
+
+@manual{owasp_zap_docs,
+  author       = {{OWASP Foundation}},
+  title        = {OWASP Zed Attack Proxy (ZAP) Documentation},
+  year         = {2024},
+  url          = {https://www.zaproxy.org/docs/},
+  note         = {Intégré dans \texttt{.github/workflows/owasp-zap.yml} et \texttt{security-scan.yml}}
+}
+
+@manual{rfc7519_jwt,
+  author       = {Jones, Michael and Bradley, John and Sakimura, Nat},
+  title        = {{JSON Web Token (JWT)}},
+  howpublished = {RFC 7519, IETF},
+  year         = {2015},
+  url          = {https://datatracker.ietf.org/doc/html/rfc7519}
+}

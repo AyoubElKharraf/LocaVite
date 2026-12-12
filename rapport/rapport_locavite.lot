@@ -1,0 +1,17 @@
+\babel@toc {french}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {french}{}\relax 
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {1.1}{\ignorespaces Acteurs, rôles et périmètres fonctionnels de la plateforme LocaVite.}}{4}{table.caption.8}%
+\contentsline {table}{\numberline {1.2}{\ignorespaces Avancement vérifié des sprints du projet LocaVite (source : \texttt {README.md}).}}{6}{table.caption.9}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces Synthèse des décisions d'architecture (ADR~0001 à ADR~0006) du dépôt.}}{9}{table.caption.11}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Technologies et versions vérifiées dans les fichiers de configuration du dépôt.}}{11}{table.caption.12}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Outils d'assistance par l'IA utilisés par l'équipe comme moyens de travail durant le projet.}}{23}{table.caption.21}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces Métriques extraites des fichiers \texttt {\small \nolinkurl {infra/load-tests/results/*-summary.json}}.}}{26}{table.caption.22}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Divergences vérifiées entre la documentation et le code réel du dépôt.}}{29}{table.caption.23}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {A.1}{\ignorespaces Répartition des 495~fichiers Java dans les 17~packages du backend LocaVite.}}{34}{table.caption.26}%
+\contentsline {table}{\numberline {A.2}{\ignorespaces Cartographie des principales routes Angular et contrôle d'accès associé.}}{35}{table.caption.27}%
