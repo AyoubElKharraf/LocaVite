@@ -17,9 +17,9 @@ concurrency:
 
 env:
   REGISTRY: ghcr.io
-  BACKEND_IMAGE_NAME: amine-genin/locavite-backend
-  FRONTEND_IMAGE_NAME: amine-genin/locavite-frontend
-  ML_IMAGE_NAME: amine-genin/locavite-ml
+  BACKEND_IMAGE_NAME: ${{ github.repository_owner }}/locavite-backend
+  FRONTEND_IMAGE_NAME: ${{ github.repository_owner }}/locavite-frontend
+  ML_IMAGE_NAME: ${{ github.repository_owner }}/locavite-ml
 
 jobs:
   build-and-push:
@@ -173,7 +173,7 @@ jobs:
             "$AWS_EC2_USER@$AWS_EC2_HOST:/opt/locavite/infra/aws/"
 
           ssh $SSH_OPTS "$AWS_EC2_USER@$AWS_EC2_HOST" \
-            "TAG='$TAG' BACKEND_IMAGE='$BACKEND_IMAGE' FRONTEND_IMAGE='$FRONTEND_IMAGE' ML_IMAGE='$ML_IMAGE' REGISTRY='$REGISTRY' GHCR_USER='$GHCR_USER' GHCR_TOKEN='$GHCR_TOKEN' bash -s" << 'EOF'
+            "TAG='$TAG' BACKEND_IMAGE='$BACKEND_IMAGE' FRONTEND_IMAGE='$FRONTEND_IMAGE' ML_IMAGE='$ML_IMAGE' BACKEND_IMAGE_NAME='$BACKEND_IMAGE_NAME' FRONTEND_IMAGE_NAME='$FRONTEND_IMAGE_NAME' ML_IMAGE_NAME='$ML_IMAGE_NAME' REGISTRY='$REGISTRY' GHCR_USER='$GHCR_USER' GHCR_TOKEN='$GHCR_TOKEN' bash -s" << 'EOF'
             set -euo pipefail
             cd /opt/locavite
             chmod +x infra/aws/*.sh
@@ -201,9 +201,9 @@ jobs:
             if ! bash infra/aws/deploy-ec2.sh --pull; then
               echo "❌ Échec du déploiement -> Rollback vers $PREVIOUS_TAG"
               rm -f candidate_tag.txt
-              export BACKEND_IMAGE="${REGISTRY}/amine-genin/locavite-backend:${PREVIOUS_TAG}"
-              export FRONTEND_IMAGE="${REGISTRY}/amine-genin/locavite-frontend:${PREVIOUS_TAG}"
-              export ML_IMAGE="${REGISTRY}/amine-genin/locavite-ml:${PREVIOUS_TAG}"
+              export BACKEND_IMAGE="${REGISTRY}/${BACKEND_IMAGE_NAME}:${PREVIOUS_TAG}"
+              export FRONTEND_IMAGE="${REGISTRY}/${FRONTEND_IMAGE_NAME}:${PREVIOUS_TAG}"
+              export ML_IMAGE="${REGISTRY}/${ML_IMAGE_NAME}:${PREVIOUS_TAG}"
               docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" up -d --remove-orphans
               exit 1
             fi

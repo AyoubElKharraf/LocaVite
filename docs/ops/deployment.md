@@ -83,6 +83,14 @@ Une stack complète adaptée à une instance EC2 (`c7i-flex.large`, 2 vCPU / 4 G
 - Scripts : [`infra/aws/ec2-bootstrap.sh`](../../infra/aws/ec2-bootstrap.sh), [`infra/aws/deploy-ec2.sh`](../../infra/aws/deploy-ec2.sh), [`infra/aws/setup-ssl.sh`](../../infra/aws/setup-ssl.sh)
 - Workflow GitHub Actions : [`.github/workflows/deploy-aws.yml`](../../.github/workflows/deploy-aws.yml)
 
+Le workflow publie les images GHCR sous le propriétaire du dépôt qui l'exécute. Pour `samir-ouhmmou/LocaVite` :
+
+```text
+ghcr.io/samir-ouhmmou/locavite-backend:<tag>
+ghcr.io/samir-ouhmmou/locavite-frontend:<tag>
+ghcr.io/samir-ouhmmou/locavite-ml:<tag>
+```
+
 ### Prérequis Security Group AWS
 
 Ouvrir en entrée (`Inbound rules`) sur le Security Group de l'instance EC2 :
