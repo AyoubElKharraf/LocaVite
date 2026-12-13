@@ -1,0 +1,89 @@
+<div class="home-page">
+  <header class="site-header">
+    <a class="brand" routerLink="/" [attr.aria-label]="'COMMON.APP_NAME' | translate">
+      <span class="brand-mark" aria-hidden="true">V</span>
+      <span>LOCAVITE</span>
+    </a>
+    <nav class="header-actions" [attr.aria-label]="'LANDING.NAV_LABEL' | translate">
+      <app-language-switcher [variant]="'buttons'"></app-language-switcher>
+      <a class="sign-in-link" routerLink="/login">{{ 'LANDING.SIGN_IN' | translate }}</a>
+      <a class="header-cta" routerLink="/login">{{ 'LANDING.GET_STARTED' | translate }}</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          {{ 'LANDING.EYEBROW' | translate }}
+        </p>
+        <h1>{{ 'LANDING.TITLE' | translate }}</h1>
+        <p class="hero-description">{{ 'LANDING.DESCRIPTION' | translate }}</p>
+        <div class="hero-actions">
+          <a class="primary-cta" routerLink="/login">
+            {{ 'LANDING.PRIMARY_CTA' | translate }}
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="secondary-cta" routerLink="/vehicles">
+            {{ 'LANDING.SECONDARY_CTA' | translate }}
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="image-main">
+          <img
+            src="/assets/images/auth-banner.jpg"
+            [alt]="'LANDING.MOUNTAIN_CAR_ALT' | translate"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="image-card">
+          <img
+            src="/assets/images/auth-banner2.jpg"
+            [alt]="'LANDING.COAST_CAR_ALT' | translate"
+            loading="lazy"
+          />
+        </div>
+        <div class="floating-note">
+          <span class="note-icon" aria-hidden="true">✦</span>
+          <span>{{ 'LANDING.FLOATING_NOTE' | translate }}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits" [attr.aria-label]="'LANDING.BENEFITS_LABEL' | translate">
+      <article class="benefit">
+        <span class="benefit-number">01</span>
+        <div>
+          <h2>{{ 'LANDING.RENT_TITLE' | translate }}</h2>
+          <p>{{ 'LANDING.RENT_DESCRIPTION' | translate }}</p>
+        </div>
+      </article>
+      <article class="benefit">
+        <span class="benefit-number">02</span>
+        <div>
+          <h2>{{ 'LANDING.BUY_TITLE' | translate }}</h2>
+          <p>{{ 'LANDING.BUY_DESCRIPTION' | translate }}</p>
+        </div>
+      </article>
+      <article class="benefit">
+        <span class="benefit-number">03</span>
+        <div>
+          <h2>{{ 'LANDING.AGENCIES_TITLE' | translate }}</h2>
+          <p>{{ 'LANDING.AGENCIES_DESCRIPTION' | translate }}</p>
+        </div>
+      </article>
+    </section>
+
+    <footer class="site-footer">
+      <span>LOCAVITE</span>
+      <p>{{ 'LANDING.FOOTER' | translate }}</p>
+      <a routerLink="/login"
+        >{{ 'LANDING.FOOTER_CTA' | translate }} <span aria-hidden="true">→</span></a
+      >
+    </footer>
+  </main>
+</div>

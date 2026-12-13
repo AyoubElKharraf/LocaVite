@@ -17,6 +17,28 @@
     "CANCEL": "Cancel",
     "CURRENCY_MAD": "MAD"
   },
+  "LANDING": {
+    "NAV_LABEL": "Main navigation",
+    "SIGN_IN": "Sign in",
+    "GET_STARTED": "Get started",
+    "EYEBROW": "The road is yours",
+    "TITLE": "The right car. The right journey.",
+    "DESCRIPTION": "LocaVite makes renting and buying cars in Morocco simple. Compare vehicles, book in just a few clicks, and hit the road with confidence.",
+    "PRIMARY_CTA": "Discover LocaVite",
+    "SECONDARY_CTA": "Browse vehicles",
+    "MOUNTAIN_CAR_ALT": "A car ready for the road in the Moroccan mountains",
+    "COAST_CAR_ALT": "A car driving along the Moroccan coast",
+    "FLOATING_NOTE": "Rent or buy, made simple.",
+    "BENEFITS_LABEL": "LocaVite services",
+    "RENT_TITLE": "Rent with freedom",
+    "RENT_DESCRIPTION": "Find the right vehicle for your trip and book with ease.",
+    "BUY_TITLE": "Find your next car",
+    "BUY_DESCRIPTION": "Explore vehicle listings and get in touch with sellers.",
+    "AGENCIES_TITLE": "A space for agencies",
+    "AGENCIES_DESCRIPTION": "Manage your fleet, pricing, and bookings in one place.",
+    "FOOTER": "Car rentals and sales in Morocco",
+    "FOOTER_CTA": "Go to my account"
+  },
   "OFFLINE": {
     "BANNER_MSG": "Offline mode — viewing cached data",
     "LEARN_MORE": "View offline data",
