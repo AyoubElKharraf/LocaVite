@@ -17,6 +17,28 @@
     "CANCEL": "Annuler",
     "CURRENCY_MAD": "DH"
   },
+  "LANDING": {
+    "NAV_LABEL": "Navigation principale",
+    "SIGN_IN": "Connexion",
+    "GET_STARTED": "Commencer",
+    "EYEBROW": "La route vous appartient",
+    "TITLE": "La bonne voiture. Le bon voyage.",
+    "DESCRIPTION": "LocaVite simplifie la location et l’achat de voitures au Maroc. Comparez les véhicules, réservez en quelques clics et prenez la route en toute confiance.",
+    "PRIMARY_CTA": "Découvrir LocaVite",
+    "SECONDARY_CTA": "Voir les véhicules",
+    "MOUNTAIN_CAR_ALT": "Une voiture prête à partir sur une route de montagne au Maroc",
+    "COAST_CAR_ALT": "Une voiture longe la côte marocaine",
+    "FLOATING_NOTE": "Louez ou achetez, tout simplement.",
+    "BENEFITS_LABEL": "Les services LocaVite",
+    "RENT_TITLE": "Louer en toute liberté",
+    "RENT_DESCRIPTION": "Trouvez le véhicule adapté à votre séjour et réservez facilement.",
+    "BUY_TITLE": "Trouver votre prochaine voiture",
+    "BUY_DESCRIPTION": "Parcourez des annonces de véhicules et contactez les vendeurs.",
+    "AGENCIES_TITLE": "Un espace pour les agences",
+    "AGENCIES_DESCRIPTION": "Gérez votre flotte, vos tarifs et vos réservations au même endroit.",
+    "FOOTER": "Location et vente de voitures au Maroc",
+    "FOOTER_CTA": "Accéder à mon espace"
+  },
   "OFFLINE": {
     "BANNER_MSG": "Mode hors-ligne — consultation des données en cache",
     "LEARN_MORE": "Voir mes données hors-ligne",

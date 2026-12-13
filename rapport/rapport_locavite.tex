@@ -1,0 +1,1010 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ==============================================================================
+% ENCODAGE, LANGUE ET TYPOGRAPHIE
+% ==============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{csquotes}
+
+% ==============================================================================
+% MISE EN PAGE, COULEURS ET EN-TÊTES
+% ==============================================================================
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{setspace}
+\onehalfspacing
+
+\definecolor{umpBlue}{RGB}{22,58,95}
+\definecolor{accentColor}{RGB}{186,118,86}
+\definecolor{lightBg}{RGB}{246,248,251}
+\definecolor{borderGray}{RGB}{205,213,224}
+\definecolor{codeBg}{RGB}{248,249,250}
+\definecolor{codeKeyword}{RGB}{0,92,197}
+\definecolor{codeString}{RGB}{3,106,7}
+\definecolor{codeComment}{RGB}{106,115,125}
+
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{umpBlue}}
+  {\chaptertitlename\ \thechapter}{12pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-10pt}{24pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{umpBlue}}{\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{umpBlue!85!black}}{\thesubsection}{1em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{gray}LocaVite --- Rapport de projet}
+\fancyhead[R]{\footnotesize\color{gray}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{15pt}
+
+% Prévention globale des débordements de marge
+\setlength{\emergencystretch}{3em}
+\sloppy
+\PassOptionsToPackage{hyphens}{url}
+
+% ==============================================================================
+% TABLEAUX, FIGURES, TIKZ ET LIENS
+% ==============================================================================
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,backgrounds}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=umpBlue,
+  citecolor=umpBlue,
+  urlcolor=umpBlue,
+  plainpages=false,
+  pdfpagelabels
+]{hyperref}
+
+\newcommand{\code}[1]{\texttt{\small\nolinkurl{#1}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% ==============================================================================
+% EXTRAITS DE CODE (LISTINGS)
+% ==============================================================================
+\usepackage{listings}
+
+\lstdefinelanguage{TypeScript}{
+  keywords={import,from,export,const,let,var,type,interface,return,if,else,new,async,await,as,unknown,string,boolean,number,void},
+  sensitive=true,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]',
+  morestring=[b]",
+  morestring=[b]`
+}
+
+\lstdefinelanguage{Dockerfile}{
+  keywords={FROM,AS,WORKDIR,COPY,RUN,LABEL,USER,ENV,EXPOSE,HEALTHCHECK,CMD,ENTRYPOINT},
+  sensitive=true,
+  comment=[l]{\#},
+  morestring=[b]"
+}
+
+\lstdefinestyle{locaviteCode}{
+  backgroundcolor=\color{codeBg},
+  basicstyle=\ttfamily\footnotesize,
+  breakatwhitespace=false,
+  breaklines=true,
+  captionpos=b,
+  commentstyle=\color{codeComment}\itshape,
+  frame=single,
+  rulecolor=\color{borderGray},
+  keepspaces=true,
+  keywordstyle=\color{codeKeyword}\bfseries,
+  numbers=left,
+  numbersep=8pt,
+  numberstyle=\tiny\color{gray},
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  stringstyle=\color{codeString},
+  tabsize=2,
+  xleftmargin=12pt,
+  framexleftmargin=10pt,
+  literate=
+    {á}{{\'a}}1 {à}{{\`a}}1 {â}{{\^a}}1 {é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1
+    {ë}{{\"e}}1 {í}{{\'i}}1 {î}{{\^i}}1 {ï}{{\"i}}1 {ó}{{\'o}}1 {ô}{{\^o}}1
+    {ú}{{\'u}}1 {ù}{{\`u}}1 {û}{{\^u}}1 {ü}{{\"u}}1 {ç}{{\c{c}}}1
+    {À}{{\`A}}1 {É}{{\'E}}1 {È}{{\`E}}1 {Ê}{{\^E}}1 {Ç}{{\c{C}}}1
+    {œ}{{\oe}}1 {Œ}{{\OE}}1 {’}{{'}}1 {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1
+    {–}{{-}}1 {—}{{--}}1 {≤}{{<=}}1 {≥}{{>=}}1 {→}{{->}}1
+}
+\lstset{style=locaviteCode}
+
+% ==============================================================================
+% COMMANDE POUR EMPLACEMENT DE CAPTURE À AJOUTER
+% ==============================================================================
+\newcommand{\captureplaceholder}[5]{%
+  \begin{figure}[H]
+    \centering
+    \fcolorbox{umpBlue!60}{lightBg}{%
+      \begin{minipage}{0.92\textwidth}
+        \vspace{0.4cm}
+        \centering
+        {\large\bfseries\color{umpBlue} [CAPTURE D'ÉCRAN À AJOUTER]}\\[0.25cm]
+        {\bfseries Vue ciblée :} #1\\[0.15cm]
+        {\small\textbf{Route frontend :} \texttt{#2} \quad|\quad \textbf{Rôle requis :} \texttt{#3}}\\[0.2cm]
+        {\small\itshape #4}
+        \vspace{0.4cm}
+      \end{minipage}%
+    }
+    \caption{#1 --- \textit{capture à ajouter après démarrage local de Docker, du backend et du frontend}.}
+    \label{#5}
+  \end{figure}
+}
+
+% ==============================================================================
+% BIBLIOGRAPHIE (BIBLATEX + BIBER)
+% ==============================================================================
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\addbibresource{references.bib}
+
+% ==============================================================================
+% DÉBUT DU DOCUMENT
+% ==============================================================================
+\begin{document}
+
+% ==============================================================================
+% PAGE DE GARDE UMP
+% Remarque : le modèle exact de page de garde n'ayant pas été collé dans le
+% prompt (marqueur [COLLER ICI...]), cette page reprend la structure
+% institutionnelle UMP avec fallback textuel pour le logo et mentions
+% « à compléter » pour les champs personnels non présents dans le dépôt.
+% ==============================================================================
+\begin{titlepage}
+  \centering
+  \vspace*{0.2cm}
+  {\scshape\large Royaume du Maroc}\\[0.15cm]
+  {\scshape\large Université Mohammed Premier --- Oujda}\\[0.1cm]
+  {\scshape\normalsize Faculté des Sciences --- Département d'Informatique}\\[0.1cm]
+  {\normalsize Master Ingénierie Informatique (M2I) --- Module Génie Logiciel}\\[0.8cm]
+
+  \IfFileExists{figures/logo_ump.png}{%
+    \includegraphics[height=2.8cm]{figures/logo_ump.png}\\[0.8cm]
+  }{%
+    \fcolorbox{umpBlue}{lightBg}{%
+      \begin{minipage}{0.48\textwidth}
+        \centering\vspace{0.4cm}
+        {\bfseries\color{umpBlue} UNIVERSITÉ MOHAMMED PREMIER}\\
+        {\small\color{gray} Logo UMP (fallback textuel)}
+        \vspace{0.4cm}
+      \end{minipage}
+    }\\[0.8cm]
+  }
+
+  {\color{umpBlue}\rule{\textwidth}{1.5pt}}\\[0.45cm]
+  {\LARGE\bfseries\color{umpBlue} RAPPORT DE PROJET}\\[0.3cm]
+  {\huge\bfseries LocaVite}\\[0.25cm]
+  {\large Plateforme web modulaire de location et de vente de véhicules au Maroc}\\[0.35cm]
+  {\color{umpBlue}\rule{\textwidth}{1.5pt}}\\[1.0cm]
+
+  \begin{minipage}{0.94\textwidth}
+    \begin{tabularx}{\textwidth}{>{\bfseries}l X}
+      Réalisé par : &
+        Amine Genin --- Scrum Master / Développeur Backend \\
+      & Aymane Bensaadoun --- Ingénieur DevOps \\
+      & Samir Ouhmmou --- Développeur Backend \\
+      & Ayoub El Kharraf --- Développeur Backend \\
+      & Athman Mezine --- Développeur Frontend \\[0.45cm]
+      Encadré par : &
+        Pr. Ilham SLIMANI \\[0.45cm]
+      Dépôt du projet : &
+        \url{https://github.com/Amine-Genin/LocaVite}
+    \end{tabularx}
+  \end{minipage}
+
+  \vfill
+  {\normalsize Année universitaire : \textbf{2026--2027}}
+\end{titlepage}
+
+% ==============================================================================
+% PAGES PRÉLIMINAIRES
+% ==============================================================================
+\pagenumbering{roman}
+
+\chapter*{Remerciements}
+\addcontentsline{toc}{chapter}{Remerciements}
+
+Nous tenons à exprimer notre profonde gratitude à notre encadrante, \textbf{Pr. Ilham SLIMANI}, pour son accompagnement, ses orientations méthodologiques et ses conseils avisés tout au long de la conception et de la réalisation du projet \textbf{LocaVite}.
+
+Nos remerciements s'adressent également à l'ensemble du corps professoral du Master Ingénierie Informatique (M2I) de l'Université Mohammed Premier d'Oujda pour la qualité de la formation dispensée en génie logiciel, architecture logicielle, sécurité et pratiques DevOps.
+
+Enfin, nous remercions les membres du jury qui accepteront d'évaluer ce travail, ainsi que nos familles et collègues pour leur soutien constant.
+
+% ==============================================================================
+% RÉSUMÉ ET ABSTRACT
+% ==============================================================================
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+
+Le présent rapport détaille l'analyse, la conception, la réalisation et la validation du projet \textbf{LocaVite}, une plateforme web dédiée à la location et à la vente de véhicules au Maroc. Face aux limites des pratiques traditionnelles du secteur (opacité tarifaire, gestion manuelle des pièces d'identité, absence de visibilité temps réel sur les disponibilités), LocaVite propose une solution numérique unifiée destinée aux visiteurs, clients, gestionnaires d'agences et administrateurs.
+
+Sur le plan architectural, le projet repose sur un \textbf{monolithe modulaire} développé en Java~21 avec Spring Boot~3.3.4 (structuré en 17~packages métier et accompagné de 40~migrations SQL Flyway sur PostgreSQL~16), une application web monopage (SPA) progressive (PWA) en Angular~20.3.36 / TypeScript~5.8.3 avec internationalisation trilingue (français, anglais, arabe), ainsi qu'un microservice Python FastAPI dédié à l'estimation de prix par apprentissage automatique (scikit-learn / XGBoost). L'écosystème technique s'appuie également sur Redis~7 (cache, jetons de rafraîchissement et limitation de débit), MinIO (stockage objet S3), MailHog et WireMock (simulation de la passerelle de paiement CMI).
+
+Au-delà des parcours métier centraux (catalogue filtrable, réservation avec verrou pessimiste, paiement CMI signé HMAC-SHA512 et espèces, facturation PDF, annonces de vente, back-office analytique), la plateforme intègre quatre fonctionnalités avancées : reconnaissance optique de caractères (OCR via Tess4J/Tesseract) pour la vérification CIN/permis, chatbot FAQ trilingue déterministe, estimation de prix ML protégée par Circuit Breaker Resilience4j, et suivi GPS/IoT sur carte Leaflet. La démarche d'ingénierie est soutenue par une suite de tests multi-niveaux (115~fichiers de tests backend, 68~specs unitaires Angular, 33~scénarios E2E Cypress et 5~scénarios de charge k6), sept pipelines CI/CD GitHub Actions et des pratiques de durcissement sécurité.
+
+\vspace{0.4cm}
+\noindent\textbf{Mots-clés :} Génie logiciel, Monolithe modulaire, Spring Boot, Angular, PostgreSQL, Redis, MinIO, Paiement CMI, Machine Learning, OCR, DevSecOps, CI/CD.
+
+\begin{otherlanguage}{english}
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+This report presents the analysis, design, implementation, and verification of \textbf{LocaVite}, a web platform for car rental and vehicle sales in Morocco. Addressing common pain points in the local mobility market---such as pricing opacity, manual identity document checks, and lack of real-time fleet availability---LocaVite delivers a unified digital experience for visitors, customers, rental agencies, and platform administrators.
+
+Architecturally, the system combines a \textbf{modular monolith} built with Java~21 and Spring Boot~3.3.4 (organized into 17 domain packages backed by 40 Flyway migrations on PostgreSQL~16), a multilingual Progressive Web Application (French, English, Arabic) built with Angular~20.3.36 and TypeScript~5.8.3, and an independent Python FastAPI microservice providing machine-learning used-car price estimation (scikit-learn / XGBoost). Supporting infrastructure includes Redis~7 (caching, refresh token rotation, and rate limiting), MinIO (S3-compatible object storage), MailHog, and WireMock for CMI payment gateway simulation.
+
+In addition to core workflows (filterable catalog, pessimistic-locked reservations, HMAC-SHA512 signed CMI and cash payments, PDF invoicing, vehicle sales listings, and administrative analytics), LocaVite integrates four technical innovations: Tesseract/Tess4J OCR for ID and driver's license verification, a deterministic trilingual FAQ chatbot, a Resilience4j-protected ML pricing estimator, and Leaflet-based GPS/IoT fleet tracking. Software quality and operational readiness are enforced through multi-layer testing (115 backend test files, 68 Angular unit specs, 33 Cypress E2E specs, and 5 k6 load test scenarios), seven GitHub Actions CI/CD workflows, and security hardening controls.
+
+\vspace{0.4cm}
+\noindent\textbf{Keywords:} Software Engineering, Modular Monolith, Spring Boot, Angular, PostgreSQL, Redis, MinIO, CMI Payment, Machine Learning, OCR, DevSecOps, CI/CD.
+\end{otherlanguage}
+
+% ==============================================================================
+% TABLES DES MATIÈRES, DES FIGURES ET DES TABLEAUX
+% ==============================================================================
+\tableofcontents
+\listoffigures
+\listoftables
+
+% ==============================================================================
+% INTRODUCTION GÉNÉRALE
+% ==============================================================================
+\clearpage
+\pagenumbering{arabic}
+
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+\markboth{Introduction générale}{Introduction générale}
+
+\section*{Contexte}
+Le marché marocain de la mobilité automobile, porté par le dynamisme touristique et l'essor des déplacements interurbains, repose encore largement sur des processus fragmentés. Du côté de la location de véhicules, les clients se heurtent fréquemment à une absence de visibilité en temps réel sur les disponibilités, à des grilles tarifaires peu lisibles et à des formalités administratives répétitives en agence (contrôle manuel de la Carte Nationale d'Identité et du permis de conduire, contrats papier). Du côté de la vente de véhicules d'occasion, la transparence sur le prix de marché, l'historique d'entretien et la prise de rendez-vous d'essai demeure inégale.
+
+C'est dans ce contexte qu'a été conçu le projet académique \textbf{LocaVite}~\cite{locavite_repo}, réalisé en équipe de cinq étudiants dans le cadre du module de Génie Logiciel. L'objectif est de concevoir, développer, tester et préparer au déploiement une plateforme web moderne réunissant la location et la vente de voitures au Maroc au sein d'un référentiel commun.
+
+\section*{Problématique}
+Concevoir une plateforme transactionnelle multi-acteurs dans un cadre universitaire soulève plusieurs défis d'ingénierie logicielle :
+\begin{itemize}[leftmargin=1.5em]
+  \item Comment structurer un backend couvrant des domaines métier variés (authentification, flotte, réservations, paiements, ventes, notifications, administration, IoT, OCR) sans succomber à la complexité opérationnelle prématurée des microservices ?
+  \item Comment garantir la fiabilité des opérations critiques (prévention du surbooking concurrent, intégrité cryptographique des paiements CMI, idempotence des requêtes, sécurité des documents d'identité) ?
+  \item Comment intégrer des briques innovantes (OCR, chatbot multilingue, estimation de prix par Machine Learning, suivi GPS) de manière résiliente et maintenable ?
+  \item Comment industrialiser le cycle de développement (tests automatisés, analyse statique, scans de sécurité, tests de charge et déploiement conteneurisé) afin d'approcher les standards professionnels ?
+\end{itemize}
+
+\section*{Objectifs et démarche}
+L'équipe s'est appuyée sur une démarche agile itérative découpée en huit sprints (Sprint~0 à Sprint~8), pilotée via GitHub et Jira, et guidée par des décisions d'architecture documentées (ADR~0001 à ADR~0006). L'état vérifié du dépôt montre que les fonctionnalités cœur des Sprints~0 à~6 ainsi que les modules d'innovation sont implémentés, tandis que le Sprint~7 (industrialisation DevOps, observabilité et sécurité) est en cours d'achèvement avant la recette finale prévue en Sprint~8.
+
+Ce rapport s'articule en quatre chapitres : le \textbf{Chapitre~1} présente le projet, ses acteurs, le recueil des besoins et l'organisation de l'équipe ; le \textbf{Chapitre~2} expose l'architecture retenue, les décisions ADR et les parcours métier ; le \textbf{Chapitre~3} détaille la réalisation technique (frontend, backend, base de données, microservice ML, innovations produit et section dédiée aux outils d'IA utilisés pendant le développement) ; enfin, le \textbf{Chapitre~4} présente la stratégie de tests, les résultats vérifiables de tests de charge, la sécurité, la CI/CD, les divergences constatées entre documentation et code, ainsi que les limites actuelles.
+
+% ==============================================================================
+% CHAPITRE 1 : PRÉSENTATION DU PROJET ET RECUEIL DES BESOINS
+% ==============================================================================
+\chapter[Présentation du projet et besoins]{Présentation du projet et recueil des besoins}
+
+\section{Présentation générale de LocaVite}
+\textbf{LocaVite} est une plateforme web complète dédiée à la \textbf{location courte et moyenne durée} ainsi qu'à la \textbf{vente de véhicules} (neufs ou d'occasion) sur le marché marocain~\cite{locavite_repo}. Elle met en relation les particuliers et professionnels souhaitant louer ou acheter un véhicule avec les agences et gestionnaires de flotte, tout en offrant un espace d'administration centralisé.
+
+Les objectifs majeurs recensés dans le cahier des charges (\texttt{docs/cahier-des-charges.md}) sont :
+\begin{itemize}[leftmargin=1.5em]
+  \item offrir une consultation fluide du catalogue avec filtres multi-critères et tarification transparente en dirhams marocains (MAD) ;
+  \item dématérialiser le processus de vérification d'identité (KYC : CIN et permis de conduire) grâce au téléversement sécurisé et à l'assistance OCR ;
+  \item fiabiliser la réservation (prévention du chevauchement de dates) et le paiement (passerelle CMI simulée et paiement en espèces) avec génération automatique de factures PDF ;
+  \item proposer un volet vente incluant annonces, historique véhicule, estimation de prix par apprentissage automatique et demandes de contact ou de visite ;
+  \item fournir un back-office de gestion de flotte, maintenance, tarification saisonnière, suivi GPS/IoT, statistiques et exports.
+\end{itemize}
+
+\section{Acteurs et rôles du système}
+Le contrôle d'accès de LocaVite repose sur un modèle RBAC (\textit{Role-Based Access Control}) distinguant quatre profils, vérifiés dans le backend (\texttt{RoleType.java}) et le frontend (\texttt{role.guard.ts}) :
+
+\begin{table}[H]
+  \centering
+  \caption{Acteurs, rôles et périmètres fonctionnels de la plateforme LocaVite.}
+  \label{tab:acteurs}
+  \begin{tabularx}{\textwidth}{>{\bfseries}l l X}
+    \toprule
+    Profil & Code rôle & Responsabilités principales vérifiées dans le dépôt \\
+    \midrule
+    Visiteur & \texttt{ANONYMOUS} & Consultation du catalogue public location (\texttt{/vehicles}) et vente (\texttt{/sale}), fiches détaillées, chatbot FAQ, inscription et connexion. \\
+    Client & \texttt{CLIENT} & Gestion du profil, téléversement KYC (CIN/permis) avec OCR, réservation de véhicules, paiement CMI ou espèces, téléchargement des factures PDF, demandes de contact/visite sur les ventes. \\
+    Agence & \texttt{AGENCE} & Gestion de la flotte (ajout, modification, photos, statuts, maintenance, suivi IoT), gestion des tarifs saisonniers et remises, validation des réservations, suivi des paiements et annonces de vente. \\
+    Administrateur & \texttt{ADMIN} & Supervision globale, gestion des utilisateurs et des rôles, validation/rejet des documents KYC, gestion des remboursements, statistiques avancées, journaux d'audit et exports. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Recueil des besoins fonctionnels}
+L'analyse croisée du cahier des charges et du code source permet de regrouper les besoins fonctionnels effectivement implémentés autour de six axes :
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Authentification, profil et KYC} : inscription avec validation des champs (téléphone marocain, mot de passe robuste), connexion JWT avec jeton de rafraîchissement géré dans Redis, téléversement de documents (CIN, permis) contrôlés par Apache Tika (magic bytes), stockage dans MinIO et validation administrative.
+  \item \textbf{Catalogue et gestion de flotte} : recherche multi-critères paginée (marque, catégorie, ville, carburant, transmission, fourchette de prix, disponibilité), galerie photos avec génération de miniatures (Thumbnailator / WebP), gestion du cycle de vie des véhicules, historique des statuts et planification de maintenance.
+  \item \textbf{Réservations et tarification} : devis dynamique prenant en compte les saisons, options et remises, création de réservation avec contrôle strict d'indisponibilité, annulation, prolongation, gestion des cautions et génération de contrats PDF.
+  \item \textbf{Paiement et facturation} : paiement en ligne via flux CMI (initiation signée, webhook HMAC-SHA512, idempotence), paiement en espèces en agence ou à la livraison (\texttt{CASH\_AGENCY}, \texttt{CASH\_DELIVERY}), remboursements totaux ou partiels, génération de factures PDF (iText~8 / PDFBox / QR code ZXing).
+  \item \textbf{Vente de véhicules} : publication d'annonces de vente, historique technique du véhicule, estimation de prix assistée par Machine Learning, demandes de contact et prise de rendez-vous de visite.
+  \item \textbf{Back-office, notifications et innovations} : tableau de bord KPI et graphiques (Chart.js), exports Excel/PDF (Apache POI / jsPDF), journal d'audit, notifications multi-canaux (Email Thymeleaf, SMS/WhatsApp Twilio, Web Push VAPID), OCR CIN/permis, chatbot FAQ trilingue, recommandation et suivi GPS/IoT sur carte Leaflet.
+\end{enumerate}
+
+\section{Besoins non-fonctionnels}
+Les exigences non-fonctionnelles structurant le projet portent sur :
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Sécurité} : hachage BCrypt, sessions stateless JWT, protection CSRF/CORS, détection MIME, absence de stockage de données bancaires en base, masquage des données sensibles dans les logs et scans automatisés (Trivy, OWASP Dependency-Check, OWASP ZAP).
+  \item \textbf{Performance et scalabilité} : objectif SLA de latence P95~$< 500$~ms en lecture et $< 1000$~ms en écriture pour les tests de charge k6, cache Redis, requêtes JPA optimisées (\texttt{@EntityGraph}) et index composites PostgreSQL.
+  \item \textbf{Internationalisation et accessibilité mobile} : interface trilingue (FR / EN / AR) via \texttt{@ngx-translate/core} et mode hors ligne / Progressive Web App (PWA) via \texttt{@angular/service-worker}.
+  \item \textbf{Maintenabilité et qualité} : architecture modulaire, migrations versionnées Flyway, tests automatisés (unitaires, intégration, E2E) et analyse continue SonarCloud.
+\end{itemize}
+
+\section{Organisation de l'équipe et démarche agile}
+Le projet est conduit par une équipe de cinq membres aux rôles définis dans \code{README.md} : un Scrum Master également développeur backend (\textbf{Amine Genin}), deux développeurs backend (\textbf{Samir Ouhmmou} et \textbf{Ayoub El Kharraf}), un développeur frontend (\textbf{Athman Mezine}) et un ingénieur DevOps (\textbf{Aymane Bensaadoun}).
+
+Le développement suit une roadmap en neuf itérations (Sprints~0 à~8) :
+\begin{table}[H]
+  \centering
+  \caption{Avancement vérifié des sprints du projet LocaVite (source : \texttt{README.md}).}
+  \label{tab:sprints}
+  \begin{tabularx}{\textwidth}{l l X}
+    \toprule
+    \textbf{Sprint} & \textbf{Statut} & \textbf{Objectifs et livrables principaux} \\
+    \midrule
+    Sprint 0 & Terminé & Initialisation du dépôt, architecture, CI GitHub Actions, SonarCloud, Docker Compose \\
+    Sprint 1 & Terminé & Inscription, connexion JWT, profil et rôles \texttt{CLIENT} / \texttt{AGENCE} / \texttt{ADMIN} \\
+    Sprint 2 & Terminé & Gestion de flotte, catalogue, fiches véhicules, photos et filtres \\
+    Sprint 3 & Terminé & Réservations, disponibilités, gestion et annulation \\
+    Sprint 4 & Terminé & Paiements CMI et espèces, factures PDF et remboursements \\
+    Sprint 5 & Terminé & Annonces de vente, demandes de contact et de visite \\
+    Sprint 6 & Terminé & Statistiques, back-office admin, notifications et exports \\
+    Sprint 7 & En cours & Industrialisation CI/CD, conteneurisation, Kubernetes, observabilité et sécurité \\
+    Sprint 8 & À venir & Recette finale, tests de charge complets, documentation et livraison \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ==============================================================================
+% CHAPITRE 2 : ANALYSE ET CONCEPTION
+% ==============================================================================
+\chapter{Analyse et conception}
+
+\section{Architecture globale du système}
+L'architecture réelle vérifiée dans le dépôt repose sur trois couches applicatives principales soutenues par des services d'infrastructure conteneurisés~\cite{locavite_repo,spring_boot_docs,angular_docs} :
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Frontend SPA / PWA} : application Angular~20.3.36 servie derrière Nginx en environnement staging/production (ou via proxy \texttt{/api} vers le port 8081 en développement local).
+  \item \textbf{Backend monolithe modulaire} : application Spring Boot~3.3.4 (Java~21) exposant une API REST documentée par OpenAPI/Swagger (\texttt{springdoc-openapi}), organisée en 17~packages métier/techniques sous \texttt{ma.locavite.*}.
+  \item \textbf{Microservice ML dédié} : service Python FastAPI (\texttt{ml/}, port~8000) entraînant et servant le modèle de prédiction de prix des véhicules d'occasion, invoqué par le backend via \texttt{RestClient} sous protection Resilience4j.
+  \item \textbf{Services de persistance et d'intégration} : PostgreSQL~16 (données relationnelles), Redis~7 (cache applicatif, refresh tokens, limitation de débit), MinIO (stockage objet S3 pour photos et documents KYC), MailHog (capture SMTP locale), WireMock (simulation de la passerelle CMI en développement et en tests E2E) et Twilio (SMS/WhatsApp).
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+    node distance=0.85cm and 1.1cm,
+    box/.style={rectangle, rounded corners=4pt, draw=umpBlue, fill=lightBg, thick, minimum width=3.1cm, minimum height=0.95cm, align=center, font=\footnotesize\bfseries},
+    db/.style={cylinder, shape border rotate=90, aspect=0.25, draw=umpBlue!85, fill=white, thick, minimum width=2.4cm, minimum height=1.0cm, align=center, font=\footnotesize},
+    ext/.style={rectangle, rounded corners=4pt, draw=accentColor, fill=accentColor!10, thick, minimum width=2.7cm, minimum height=0.85cm, align=center, font=\footnotesize},
+    arr/.style={-{Stealth[length=2.2mm]}, thick, color=umpBlue!80}
+  ]
+    % Client & Proxy
+    \node[box, minimum width=3.6cm] (client) {Navigateur / PWA\\Angular 20.3 (FR/EN/AR)};
+    \node[box, below=0.8cm of client, minimum width=3.6cm] (nginx) {Reverse Proxy Nginx\\TLS / En-têtes sécurité};
+
+    % Backend
+    \node[box, below=0.95cm of nginx, minimum width=6.6cm, minimum height=1.45cm, fill=umpBlue!10] (backend) {%
+      Backend Spring Boot 3.3.4 (Java 21) --- Port 8081\\
+      {\scriptsize\normalfont Monolithe modulaire (17 packages : auth, vehicle, reservation,}\\
+      {\scriptsize\normalfont payment, sale, admin, document, ocr, chatbot, iot, notification, ...)}};
+
+    % Data stores
+    \node[db, below left=1.2cm and 1.1cm of backend] (pg) {PostgreSQL 16\\{\scriptsize 40 migrations Flyway}};
+    \node[db, below=1.2cm of backend] (redis) {Redis 7\\{\scriptsize Cache, JWT, Rate Limit}};
+    \node[db, below right=1.2cm and 1.1cm of backend] (minio) {MinIO (S3)\\{\scriptsize Photos \& Docs KYC}};
+
+    % External / Auxiliary services
+    \node[ext, right=1.35cm of nginx] (ml) {Microservice ML\\{\scriptsize FastAPI + XGBoost/RF}};
+    \node[ext, right=1.35cm of backend] (cmi) {Passerelle CMI /\\{\scriptsize WireMock (HMAC-SHA512)}};
+    \node[ext, left=1.2cm of nginx] (notif) {MailHog / SMTP\\{\scriptsize Twilio \& Web Push}};
+
+    % Arrows
+    \draw[arr] (client) -- node[right, font=\scriptsize] {HTTPS} (nginx);
+    \draw[arr] (nginx) -- node[right, font=\scriptsize] {\texttt{/api/**}} (backend);
+    \draw[arr] (backend) -- (pg);
+    \draw[arr] (backend) -- (redis);
+    \draw[arr] (backend) -- (minio);
+    \draw[arr] (backend.east) -- node[above, font=\scriptsize] {HTTP} (cmi.west);
+    \draw[arr] (backend.north east) -| node[pos=0.75, right, font=\scriptsize] {Resilience4j} (ml.south);
+    \draw[arr] (backend.north west) -| node[pos=0.75, left, font=\scriptsize] {Async} (notif.south);
+  \end{tikzpicture}%
+  }
+  \caption{Architecture technique réelle du système LocaVite vérifiée dans le dépôt.}
+  \label{fig:architecture}
+\end{figure}
+
+\section{Décisions d'architecture documentées (ADR)}
+L'équipe a formalisé six \textit{Architecture Decision Records} dans \texttt{docs/adr/}. Le tableau~\ref{tab:adr} synthétise ces choix et leurs motivations.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Synthèse des décisions d'architecture (ADR~0001 à ADR~0006) du dépôt.}
+  \label{tab:adr}
+  \begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}p{4.3cm} Y}
+    \toprule
+    \textbf{ADR} & \textbf{Décision} & \textbf{Motivation principale} \\
+    \midrule
+    ADR 0001 & Monolithe modulaire Spring Boot~3 & Maîtriser la complexité pour une équipe de 5~personnes tout en préservant des frontières métier claires pour une éventuelle extraction future. \\
+    ADR 0002 & Gestionnaires natifs et versions épinglées & Assurer la reproductibilité des builds (Maven, npm, images Docker versionnées, \texttt{.tool-versions}). \\
+    ADR 0003 & OCR local via Tesseract / Tess4J & Coût nul, souveraineté des pièces d'identité (aucun envoi vers un cloud tiers), découplage via l'interface \texttt{OcrEngine}. \\
+    ADR 0004 & Chatbot FAQ déterministe (Cosinus + Jaro-Winkler) & Zéro hallucination sur les règles tarifaires, latence~$< 50$~ms, support FR/EN/AR et escalade humaine sous le seuil de confiance~0,35. \\
+    ADR 0005 & Microservice Python FastAPI (RF / XGBoost) & Exploiter l'écosystème Data Science Python pour les données tabulaires tout en protégeant le backend Java par Circuit Breaker Resilience4j et fallback heuristique. \\
+    ADR 0006 & SPA Angular~20 + TypeScript~5.8 & Architecture structurée et typée adaptée aux formulaires multi-étapes, guards RBAC, PWA, i18n, Chart.js et Leaflet. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Modèle de données et migrations}
+La persistance relationnelle s'appuie sur PostgreSQL~16~\cite{postgresql_docs} avec une gestion stricte du schéma par \textbf{40~migrations SQL Flyway}~\cite{flyway_docs} (\code{backend/src/main/resources/db/migration/V1__create_users.sql} à \code{V40__add_performance_indexes.sql}). Les entités majeures couvrent :
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Utilisateurs et sécurité} : \texttt{users}, rôles (\texttt{CLIENT}, \texttt{AGENCE}, \texttt{ADMIN}), \texttt{documents} (KYC), \texttt{ocr\_results}, \texttt{audit\_log}.
+  \item \textbf{Flotte et catalogue} : \texttt{brands}, \texttt{categories}, \texttt{vehicles}, \texttt{vehicle\_photos}, \texttt{fleet\_status\_history}, \texttt{maintenances}, tables IoT (\texttt{V38}).
+  \item \textbf{Location et tarification} : \texttt{reservations}, \texttt{seasons}, options, \texttt{discounts}, \texttt{reservation\_contracts}, \texttt{caution\_transactions}, \texttt{reservation\_extensions}.
+  \item \textbf{Paiement et facturation} : \texttt{payments}, \texttt{invoices}, \texttt{refunds}, \texttt{webhook\_events}, \texttt{idempotency\_keys}.
+  \item \textbf{Vente, notifications et interactions} : \texttt{sale\_listings}, \texttt{vehicle\_history}, \texttt{contact\_requests}, \texttt{visit\_requests}, \texttt{email\_logs}, \texttt{notification\_logs}, \texttt{admin\_notifications}, \texttt{admin\_export\_jobs}, \texttt{faq\_chatbot}, \texttt{vehicle\_interactions}, \texttt{push\_subscriptions}.
+\end{itemize}
+
+\section{Parcours métier clés}
+
+\subsection{Recherche catalogue et consultation}
+Le catalogue public interroge l'API Spring Boot avec critères dynamiques (\code{JpaSpecificationExecutor}). Pour éviter les requêtes N+1 et accélérer les lectures répétées, les associations \code{brand} et \code{category} sont chargées via \code{@EntityGraph} et les résultats sont mis en cache dans Redis~7 (\code{vehicleSearch} TTL~5~min, \code{vehicles} TTL~10~min, \code{seasons} TTL~24~h)~\cite{redis_docs}.
+
+\subsection{Réservation et prévention du surbooking}
+Lors de la création d'une réservation (\code{POST /api/reservations}), le système vérifie la validité des pièces KYC, acquiert un verrou pessimiste en base (\code{@Lock(LockModeType.PESSIMISTIC_WRITE)} via \code{VehicleRepository.findByIdWithLock}) et contrôle l'absence de chevauchement de dates avant de calculer le tarif (saisons, options, remises) et de générer le contrat PDF.
+
+\subsection{Paiement CMI sécurisé et idempotence}
+Le parcours de paiement CMI suit une architecture défensive :
+\begin{enumerate}[leftmargin=1.5em]
+  \item Initiation côté serveur avec clé d'idempotence (\texttt{IdempotencyFilter} et table \texttt{idempotency\_keys}) pour empêcher les doubles débits.
+  \item Calcul de la signature cryptographique \textbf{HMAC-SHA512} (\texttt{CmiHashService}) sur les paramètres triés de façon insensible à la casse.
+  \item Réception du webhook CMI filtrée par liste blanche d'adresses IP (\texttt{CmiIpWhitelistService}), limitation de débit (\texttt{CmiWebhookRateLimiter}), vérification de signature et déduplication dans \texttt{webhook\_events}.
+  \item Génération de la facture PDF avec QR code de vérification (\texttt{PublicInvoiceController}).
+\end{enumerate}
+
+% ==============================================================================
+% CHAPITRE 3 : RÉALISATION ET IMPLÉMENTATION
+% ==============================================================================
+\chapter{Réalisation et implémentation}
+
+\section{Stack technologique réellement vérifiée}
+Toutes les versions mentionnées dans le tableau~\ref{tab:stack} ont été vérifiées directement dans \texttt{backend/pom.xml}, \texttt{frontend/package.json}, \texttt{ml/requirements.txt} et \texttt{infra/docker/docker-compose.yml}.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Technologies et versions vérifiées dans les fichiers de configuration du dépôt.}
+  \label{tab:stack}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{3.9cm} Y}
+    \toprule
+    \textbf{Couche} & \textbf{Technologie} & \textbf{Version vérifiée / Usage réel} \\
+    \midrule
+    Backend & Java / Spring Boot & Java 21, Spring Boot 3.3.4, Spring Security 6.3.3 \\
+    Sécurité \& API & JJWT, SpringDoc, Tika & JJWT 0.12.6, SpringDoc OpenAPI 2.6.0, Apache Tika 2.9.2 \\
+    Documents \& PDF & iText, PDFBox, POI, ZXing & iText 8.0.5, PDFBox 3.0.3, Apache POI 5.2.5, ZXing 3.5.3 \\
+    Résilience \& OCR & Resilience4j, Tess4J, OpenCV & Resilience4j 2.2.0, Tess4J 5.11.0, OpenCV 4.9.0-0 \\
+    Notifications & Twilio, Web-Push, Thymeleaf & Twilio 10.5.0, Web-Push 5.1.1 (VAPID), Mail SMTP \\
+    Frontend & Angular / TypeScript & Angular 20.3.36, Angular Material 20.2.14, TypeScript 5.8.3 \\
+    UI, Cartes \& PWA & Chart.js, Leaflet, ngx-translate & Chart.js 4.4.4, Leaflet 1.9.4, ngx-translate 16.0.4, PWA 20.3 \\
+    Microservice ML & Python / FastAPI / ML & FastAPI 0.115.0, scikit-learn 1.5.1, XGBoost 2.1.1, Pandas 2.2.2 \\
+    Infrastructure & Docker, Postgres, Redis, MinIO & \texttt{postgres:16-alpine}, \texttt{redis:7-alpine}, MinIO, MailHog, WireMock 3.9.1 \\
+    Tests & JUnit, Testcontainers, Karma, Cypress, k6 & Testcontainers 1.20.2, JaCoCo 0.8.12, Cypress 13.15.0, Grafana k6 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Implémentation du frontend (Angular 20)}
+L'application frontend (\texttt{frontend/src/app/}) suit une architecture modulaire en composants autonomes (\textit{standalone components}) chargés paresseusement (\texttt{loadComponent}) dans \texttt{app.routes.ts}~\cite{angular_docs} :
+\begin{itemize}[leftmargin=1.5em]
+  \item \texttt{core/} : services d'authentification, guards (\texttt{authGuard}, \texttt{roleGuard}), intercepteurs HTTP, configuration i18n (FR / EN / AR) et services transverses.
+  \item \texttt{features/} : 13~modules métier (\texttt{auth}, \texttt{vehicles}, \texttt{reservations}, \texttt{payments}, \texttt{sale}, \texttt{profile}, \texttt{dashboard}, \texttt{fleet}, \texttt{maintenance}, \texttt{pricing}, \texttt{admin-users}, \texttt{admin-statistics}, \texttt{offline}).
+  \item \texttt{shared/components/} : composants réutilisables, dont le widget flottant du chatbot FAQ.
+\end{itemize}
+
+\subsection{Contrôle d'accès par rôle côté frontend}
+L'extrait~\ref{lst:roleguard} présente le guard fonctionnel Angular qui protège les routes client, agence et administrateur en s'appuyant sur \texttt{AuthService}.
+
+\begin{lstlisting}[language=TypeScript, caption={Guard fonctionnel RBAC côté Angular (\code{frontend/src/app/core/auth/role.guard.ts}).}, label={lst:roleguard}]
+export type UserRole = 'CLIENT' | 'AGENCE' | 'ADMIN';
+
+export const roleGuard: CanActivateFn = (
+  route: ActivatedRouteSnapshot,
+  state: RouterStateSnapshot,
+) => {
+  const authService = inject(AuthService);
+  const router = inject(Router);
+
+  if (!authService.isAuthenticated()) {
+    return router.createUrlTree(['/login'], {
+      queryParams: state?.url ? { returnUrl: state.url } : undefined,
+    });
+  }
+
+  const expectedRoles: string[] =
+    route.data?.['roles'] ?? (route.data?.['role'] ? [route.data['role']] : []);
+
+  if (expectedRoles.length === 0 || authService.hasAnyRole(expectedRoles)) {
+    return true;
+  }
+
+  return router.createUrlTree(['/login']);
+};
+\end{lstlisting}
+
+\subsection{Captures d'écran des interfaces frontend}
+Les figures~\ref{fig:auth-screens} à~\ref{fig:admin-fleet} présentent de véritables captures d'écran de l'application Angular~20 LocaVite connectée au backend Spring Boot local et à sa base de données PostgreSQL peuplée de données de démonstration. On y retrouve notamment le sélecteur de langue trilingue (\texttt{FR / EN / AR}), la bannière d'installation PWA, les filtres dynamiques, le parcours de réservation multi-étapes et l'espace d'administration.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.45\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=10.8cm,keepaspectratio]{figures/login.png}
+    \caption{Page de connexion (\code{/login}).}
+    \label{fig:login}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.45\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=10.8cm,keepaspectratio]{figures/register.png}
+    \caption{Page d'inscription (\code{/register}).}
+    \label{fig:register}
+  \end{subfigure}
+  \caption{Interfaces réelles d'authentification de LocaVite.}
+  \label{fig:auth-screens}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/vehicles.png}
+  \caption{Catalogue public des véhicules (\code{/vehicles}) avec filtres multi-critères (ville, catégorie, marque, carburant, transmission, dates, prix journalier en DH) et grille de véhicules de démonstration.}
+  \label{fig:vehicles}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/vehicle-detail.png}
+  \caption{Fiche détaillée d'un véhicule (\code{/vehicles/3}) affichant la photo principale, les tarifs de location et de vente, les caractéristiques techniques et les actions de réservation ou de contact agence.}
+  \label{fig:vehicle-detail}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/reservation.png}
+  \caption{Parcours de réservation multi-étapes côté client (\code{/reservation/3}) structuré en cinq étapes : dates, lieux, options, récapitulatif et confirmation.}
+  \label{fig:reservation}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/payment.png}
+  \caption{Espace de suivi des paiements et factures côté client (\code{/my-payments}) avec filtres par statut, méthode et date.}
+  \label{fig:payment}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/sale.png}
+  \caption{Catalogue public des voitures à vendre (\code{/sale}) avec filtres par état, marque, catégorie, fourchette de prix, année, kilométrage, carburant et ville.}
+  \label{fig:sale}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/admin-dashboard.png}
+  \caption{Tableau de bord d'administration (\code{/admin/dashboard}) présentant la vue d'ensemble KPI, les sélecteurs de période et l'export PDF.}
+  \label{fig:admin-dashboard}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/admin-fleet.png}
+  \caption{Interface d'administration de la flotte (\code{/admin/fleet}) avec compteurs de disponibilité, vues tableau/grille/calendrier, taux d'occupation et export CSV.}
+  \label{fig:admin-fleet}
+\end{figure}
+
+\section{Implémentation du backend (Spring Boot 3.3.4)}
+Le backend représente \textbf{495~fichiers sources Java} répartis en 17~packages sous \texttt{ma.locavite.*}. L'architecture respecte une séparation nette entre contrôleurs REST, services métier, mappers MapStruct, entités JPA et dépôts Spring Data.
+
+\subsection{Configuration de sécurité Spring Security}
+L'extrait~\ref{lst:securityconfig} montre la configuration du hachage BCrypt (coût~12), des sessions stateless, du cookie CSRF \texttt{SameSite=Strict} et des en-têtes HTTP de protection contre le clickjacking et le MIME sniffing~\cite{spring_security_docs}.
+
+\begin{lstlisting}[language=Java, caption={Extrait de la configuration Spring Security (\code{backend/src/main/java/ma/locavite/auth/config/SecurityConfig.java}).}, label={lst:securityconfig}]
+@Bean
+public PasswordEncoder passwordEncoder() {
+    return new BCryptPasswordEncoder(12);
+}
+
+@Bean
+public SecurityFilterChain securityFilterChain(
+        HttpSecurity http,
+        JwtAuthenticationFilter jwtAuthenticationFilter,
+        CmiWebhookFilter cmiWebhookFilter,
+        IdempotencyFilter idempotencyFilter,
+        SensitiveEndpointRateLimitFilter sensitiveEndpointRateLimitFilter,
+        CsrfOriginCheckFilter csrfOriginCheckFilter) throws Exception {
+
+    CookieCsrfTokenRepository csrfTokenRepository =
+            CookieCsrfTokenRepository.withHttpOnlyFalse();
+    csrfTokenRepository.setCookieCustomizer(cookie -> cookie
+            .sameSite("Strict")
+            .secure(hardeningProperties.isRequireHttps())
+            .path("/"));
+
+    http.cors(Customizer.withDefaults())
+        .sessionManagement(session ->
+            session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+        .authenticationProvider(authenticationProvider())
+        .headers(headers -> {
+            headers.contentTypeOptions(Customizer.withDefaults());
+            headers.frameOptions(HeadersConfigurer.FrameOptionsConfig::deny);
+            headers.referrerPolicy(referrer -> referrer.policy(
+                ReferrerPolicyHeaderWriter.ReferrerPolicy
+                    .STRICT_ORIGIN_WHEN_CROSS_ORIGIN));
+        });
+    // ... filtres JWT, CMI, idempotence et règles d'autorisation RBAC
+}
+\end{lstlisting}
+
+\subsection{Optimisation JPA et verrou pessimiste sur la flotte}
+Pour éliminer les requêtes N+1 identifiées lors de l'audit de charge et sécuriser les réservations concurrentes, \texttt{VehicleRepository} combine \texttt{@EntityGraph} et \texttt{@Lock(LockModeType.PESSIMISTIC\_WRITE)} (extrait~\ref{lst:vehiclerepo}).
+
+\begin{lstlisting}[language=Java, caption={Chargement optimisé et verrouillage pessimiste (\code{backend/src/main/java/ma/locavite/vehicle/repository/VehicleRepository.java}).}, label={lst:vehiclerepo}]
+public interface VehicleRepository
+        extends JpaRepository<Vehicle, Long>, JpaSpecificationExecutor<Vehicle> {
+
+    @Override
+    @EntityGraph(attributePaths = {"brand", "category"})
+    Page<Vehicle> findAll(@Nullable Specification<Vehicle> spec, Pageable pageable);
+
+    @Override
+    @EntityGraph(attributePaths = {"brand", "category"})
+    Optional<Vehicle> findById(Long id);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT v FROM Vehicle v WHERE v.id = :id")
+    Optional<Vehicle> findByIdWithLock(@Param("id") Long id);
+}
+\end{lstlisting}
+
+Cette optimisation est complétée côté base de données par la migration Flyway \texttt{V40} créant quatre index composites sur les tables les plus sollicitées (extrait~\ref{lst:v40sql}).
+
+\begin{lstlisting}[language=SQL, caption={Index composites de performance (\code{backend/src/main/resources/db/migration/V40__add_performance_indexes.sql}).}, label={lst:v40sql}]
+CREATE INDEX IF NOT EXISTS idx_vehicles_statut_ville_prix
+    ON vehicles (statut, ville, prix_jour);
+
+CREATE INDEX IF NOT EXISTS idx_reservations_vehicle_statut_dates
+    ON reservations (vehicle_id, statut, date_debut, date_fin);
+
+CREATE INDEX IF NOT EXISTS idx_payments_reservation_statut
+    ON payments (reservation_id, statut);
+
+CREATE INDEX IF NOT EXISTS idx_documents_user_type_status
+    ON documents (user_id, type, status);
+\end{lstlisting}
+
+\subsection{Signature cryptographique des paiements CMI}
+L'extrait~\ref{lst:cmihash} illustre le calcul HMAC-SHA512 encodé en Base64 utilisé pour signer les requêtes d'initiation et valider les retours de la passerelle CMI.
+
+\begin{lstlisting}[language=Java, caption={Génération de signature HMAC-SHA512 pour CMI (\code{backend/src/main/java/ma/locavite/payment/cmi/service/CmiHashService.java}).}, label={lst:cmihash}]
+public String generateInitiateHash(
+        Map<String, String> params, String secretKey, String algorithm) {
+    String data = buildSortedData(params);
+    if ("SHA512".equalsIgnoreCase(algorithm)) {
+        return generateSha512(data + secretKey);
+    }
+    return generateHmacSha512(data, secretKey);
+}
+
+public String generateHmacSha512(String data, String key) {
+    try {
+        Mac mac = Mac.getInstance("HmacSHA512");
+        SecretKeySpec secretKeySpec =
+            new SecretKeySpec(key.getBytes(StandardCharsets.UTF_8), "HmacSHA512");
+        mac.init(secretKeySpec);
+        byte[] hmacBytes = mac.doFinal(data.getBytes(StandardCharsets.UTF_8));
+        return Base64.getEncoder().encodeToString(hmacBytes);
+    } catch (Exception e) {
+        throw new IllegalStateException(
+            "Erreur lors de la génération de la signature HMAC-SHA512", e);
+    }
+}
+\end{lstlisting}
+
+\section{Innovations intégrées au produit et microservice ML}
+Quatre fonctionnalités avancées sont directement intégrées au produit LocaVite (\texttt{docs/innovations.md}) :
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{OCR pour documents KYC (\texttt{ma.locavite.ocr})} : extraction automatique des champs de la CIN et du permis de conduire via Tess4J (Tesseract OCR) et prétraitement OpenCV, avec calcul d'un score de confiance et interface de validation croisée côté profil Angular (\texttt{OcrResultComponent}).
+  \item \textbf{Chatbot FAQ trilingue (\texttt{ma.locavite.chatbot})} : moteur déterministe combinant normalisation Unicode (accents français et diacritiques arabes), filtrage de \textit{stopwords} FR/EN/AR et similarité hybride Cosinus + Jaro-Winkler (\texttt{commons-text}), avec escalade humaine sous le seuil de confiance~0,35.
+  \item \textbf{Estimation de prix ML (\texttt{ml/})} : microservice Python FastAPI~\cite{fastapi_docs} entraînant et comparant \texttt{LinearRegression}, \texttt{RandomForestRegressor}~\cite{scikit_learn_paper} et \texttt{XGBoost}~\cite{xgboost_paper} sur un jeu de données initial de 400~véhicules calibré pour le marché marocain (\texttt{ml/training/data/used\_cars.csv}), avec sélection automatique du meilleur modèle (critère \texttt{MAE < 15\%}) et exposition des endpoints \texttt{/health}, \texttt{/ml/estimate} et \texttt{/ml/retrain} (extrait~\ref{lst:mlmain}). Côté Spring Boot, les appels sont protégés par un Circuit Breaker Resilience4j~\cite{resilience4j_docs} avec repli heuristique.
+  \item \textbf{Suivi GPS / IoT de flotte (\texttt{ma.locavite.iot})} : enregistrement de boîtiers authentifiés par en-tête \texttt{X-Device-Token} stocké sous forme hachée, ingestion de positions (\texttt{POST /api/iot/location}), alertes de sortie de zone (\texttt{GEOFENCE\_EXIT}), survitesse (\texttt{SPEED\_LIMIT}) et immobilisation (\texttt{STATIONARY}), simulateur intégré et affichage cartographique Leaflet/OpenStreetMap.
+\end{enumerate}
+
+\begin{lstlisting}[language=Python, caption={Endpoints du microservice ML d'estimation de prix (\texttt{ml/app/main.py}).}, label={lst:mlmain}]
+@app.get("/health")
+def health() -> dict[str, Any]:
+    bundle = registry.get_bundle()
+    return {
+        "status": "UP",
+        "modelLoaded": True,
+        "modelName": bundle.get("model_name"),
+        "datasetSize": bundle.get("dataset_size"),
+        "metrics": bundle.get("metrics"),
+    }
+
+@app.post("/ml/estimate", response_model=EstimateResponse)
+def estimate_price(request: EstimateRequest) -> EstimateResponse:
+    bundle = registry.get_bundle()
+    return predict_vehicle_price(request, bundle)
+
+@app.post("/ml/retrain", response_model=RetrainResponse)
+def retrain_model(request: RetrainRequest | None = None) -> RetrainResponse:
+    req = request or RetrainRequest()
+    bundle = registry.reload(
+        regenerate_synthetic=req.regenerateSynthetic,
+        n_samples=req.nSamples,
+    )
+    return RetrainResponse(
+        status="RETRAINED",
+        modelName=str(bundle["model_name"]),
+        datasetSize=int(bundle["dataset_size"]),
+        metrics=dict(bundle["metrics"]),
+        allModelsMetrics=dict(bundle["all_models_metrics"]),
+        trainedAt=str(bundle["trained_at"]),
+    )
+\end{lstlisting}
+
+\section{Outils et assistance par l'intelligence artificielle}
+\label{sec:outils-ia}
+
+Il convient de distinguer strictement les \textbf{fonctionnalités d'IA/ML intégrées au produit LocaVite} (décrites à la section précédente : OCR Tesseract, chatbot FAQ déterministe et microservice ML d'estimation de prix) des \textbf{outils d'assistance par l'intelligence artificielle utilisés par l'équipe pendant la réalisation du projet}. Ces derniers constituent uniquement des moyens de travail externes pour accompagner la productivité de l'équipe et ne font partie ni de l'architecture d'exécution ni des dépendances logicielles de l'application.
+
+Le tableau~\ref{tab:outils-ia} synthétise les principaux outils d'assistance par l'intelligence artificielle utilisés par les membres de l'équipe durant le cycle de vie du projet (\textbf{Antigravity}, \textbf{DeepSeek}, \textbf{GitHub Copilot}, \textbf{Claude}, \textbf{Codex} et \textbf{Gemini}), leurs usages généraux, les étapes concernées et les mécanismes de vérification humaine appliqués.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Outils d'assistance par l'IA utilisés par l'équipe comme moyens de travail durant le projet.}
+  \label{tab:outils-ia}
+  \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{2.4cm} Y Y Y}
+    \toprule
+    Outil & Usage dans le projet & Étapes concernées & Vérification humaine \\
+    \midrule
+    Antigravity & Assistance au développement agentique, à l'analyse du dépôt, à l'intégration documentaire et à la rédaction du rapport LaTeX. & Analyse, développement, tests et rédaction documentaire. & Relecture, vérification factuelle par rapport au code du dépôt et validation par l'équipe. \\
+    \addlinespace
+    DeepSeek & Aide à la génération, la reformulation et l'organisation de tickets Jira et de spécifications techniques. & Cadrage agile, backlog Jira et conception. & Relecture, adaptation au périmètre des sprints et validation par le Scrum Master et l'équipe. \\
+    \addlinespace
+    GitHub Copilot & Assistance à la programmation, complétion de code, refactoring et écriture de tests unitaires/E2E. & Implémentation backend/frontend et tests. & Relecture systématique, exécution de la CI et revue de Pull Request par les membres. \\
+    \addlinespace
+    Claude & Aide à la conception architecturale, au débogage complexe, à la revue de sécurité et à la documentation technique. & Architecture, backend/frontend, sécurité et documentation. & Vérification manuelle dans le code, exécution des tests et validation par l'équipe. \\
+    \addlinespace
+    Codex & Assistance à la génération ciblée de code, aux scripts d'automatisation et aux corrections techniques. & Développement et outillage DevOps. & Contrôle ligne par ligne, tests locaux et validation en revue de code. \\
+    \addlinespace
+    Gemini & Recherche technique, explication de concepts, aide à la structuration documentaire et comparaison d'approches. & Veille technique, conception et rédaction. & Recoupement avec les documentations officielles et validation par l'équipe. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+L'équipe confirme que l'ensemble des propositions générées par ces outils d'IA (code source, tickets Jira, scripts ou texte documentaire) ont été relues, adaptées au contexte du projet et validées humainement ainsi que par les garde-fous automatisés de la CI (compilation, linter, tests unitaires, tests E2E et scans de sécurité).
+
+% ==============================================================================
+% CHAPITRE 4 : TESTS, SÉCURITÉ, DÉPLOIEMENT ET RÉSULTATS VÉRIFIABLES
+% ==============================================================================
+\chapter[Tests, sécurité et déploiement]{Tests, sécurité, déploiement et résultats vérifiables}
+
+\section{Stratégie et couverture de tests présentes dans le dépôt}
+L'inspection directe du dépôt met en évidence une pyramide de tests structurée sur quatre niveaux :
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Tests backend (JUnit~5, Spring Boot Test, H2, Testcontainers)} : \textbf{115~fichiers de tests Java} dans \texttt{backend/src/test/java/}, exécutés via \texttt{mvn clean verify} avec rapport de couverture JaCoCo~0.8.12.
+  \item \textbf{Tests unitaires frontend (Jasmine / Karma)} : \textbf{68~fichiers \texttt{.spec.ts}} dans \texttt{frontend/src/}, exécutés en mode headless (\texttt{npm run test:ci}) avec couverture de code et linting ESLint.
+  \item \textbf{Tests End-to-End (Cypress~13.15.0)} : \textbf{33~scénarios \texttt{.cy.ts}} dans \texttt{frontend/cypress/e2e/}~\cite{cypress_docs}, regroupés par domaine fonctionnel : catalogue véhicules (4~specs), réservations (4~specs), paiements et factures avec WireMock (6~specs), vente (7~specs), back-office admin (7~specs) et innovations OCR/chatbot/recommandation/push/offline (5~specs), générant des rapports HTML Mochawesome.
+  \item \textbf{Tests du microservice ML (\texttt{pytest})} : suite de tests automatisés dans \texttt{ml/tests/test\_ml\_service.py}.
+\end{itemize}
+
+\noindent\textit{Note de rigueur :} les suites Maven, Karma et Cypress n'ayant pas été exécutées localement pendant la rédaction de ce document (en l'absence de Docker Desktop démarré), aucun taux exact de couverture ou nombre de tests réussis en direct n'est inventé ici ; les chiffres ci-dessus correspondent strictement aux fichiers vérifiés dans le dépôt.
+
+\section{Résultats vérifiables des tests de charge (k6)}
+Le dossier \texttt{infra/load-tests/} contient cinq scripts Grafana k6~\cite{k6_docs} accompagnés des rapports JSON et HTML déjà produits dans \texttt{infra/load-tests/results/*-summary.json}. Le tableau~\ref{tab:k6} restitue fidèlement les métriques enregistrées dans ces fichiers JSON.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Métriques extraites des fichiers \code{infra/load-tests/results/*-summary.json}.}
+  \label{tab:k6}
+  \begin{tabularx}{\textwidth}{Y r r r r r}
+    \toprule
+    \textbf{Scénario k6} & \textbf{Requêtes} & \textbf{Débit (req/s)} & \textbf{Moy. (ms)} & \textbf{P95 (ms)} & \textbf{Erreurs} \\
+    \midrule
+    1 --- Recherche véhicules & 2\,809 & 306,02 & 1,07 & 4,00 & 0,00 \% \\
+    2 --- Réservations concurrentes & 1\,020 & 124,32 & 0,64 & 1,36 & 0,00 \% \\
+    3 --- Paiement CMI & 413 & 50,57 & 0,68 & 1,37 & 0,00 \% \\
+    4 --- Pic de charge (Spike) & 19\,174 & 1\,723,11 & 2,50 & 12,84 & 0,00 \% \\
+    5 --- Endurance (Soak) & 2\,891 & 311,98 & 0,59 & 1,67 & 0,00 \% \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Les latences très faibles observées dans ces exports JSON (P95 entre 1,36~ms et 12,84~ms, 0~\% d'erreur) reflètent une exécution en environnement local/contrôlé de courte durée (mode smoke/CI) et bénéficient des quatre optimisations documentées dans \texttt{infra/load-tests/README.md} : suppression des requêtes N+1 via \texttt{@EntityGraph}, ajout des 4~index composites (\texttt{V40}), dimensionnement du pool HikariCP (jusqu'à 30~connexions, batching Hibernate à~25) et mise en cache Redis. Une campagne complète de longue durée sur environnement staging distant reste prévue au Sprint~8.
+
+\section{Sécurité applicative et infrastructure}
+La sécurité de LocaVite est conçue selon une approche de défense en profondeur (\texttt{docs/architecture/security.md}, \texttt{docs/security/}) :
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Authentification et sessions} : mots de passe hachés avec BCrypt (coût~12), jetons JWT (RFC~7519~\cite{rfc7519_jwt}) et rotation/révocation des refresh tokens dans Redis.
+  \item \textbf{Protection API et fichiers} : validation Bean Validation, protection CSRF par cookie \texttt{SameSite=Strict} et vérification d'origine (\texttt{CsrfOriginCheckFilter}), limitation de débit sur les endpoints sensibles (\texttt{SensitiveEndpointRateLimitFilter}), détection du type MIME réel par Apache Tika et stockage isolé dans des buckets MinIO privés.
+  \item \textbf{Sécurité des paiements CMI} : signature HMAC-SHA512, liste blanche IP, idempotence, aucune persistance de numéro de carte bancaire, alertes de sécurité dédiées (\texttt{CmiSecurityAlertService}) et documentation de conformité PCI-DSS (\texttt{docs/security/pci-dss.md}).
+  \item \textbf{Durcissement infrastructure et DevSecOps} : configuration TLS Nginx (\texttt{infra/nginx/locavite-tls.conf}), politique PostgreSQL à privilèges minimaux (\texttt{infra/database/init-least-privilege.sql}), règles Fail2ban (\texttt{infra/security/fail2ban/}), gestion de secrets HashiCorp Vault (\texttt{infra/vault/}) et scans automatisés Trivy, OWASP Dependency-Check et OWASP ZAP~\cite{owasp_zap_docs}.
+\end{itemize}
+
+\section{Intégration continue, conteneurisation et déploiement}
+Le dépôt automatise la qualité et la livraison à travers \textbf{sept workflows GitHub Actions} dans \texttt{.github/workflows/} :
+\begin{enumerate}[leftmargin=1.5em]
+  \item \texttt{backend-ci.yml} : build Maven, tests unitaires/intégration, JaCoCo, SonarCloud, Trivy et OWASP Dependency-Check.
+  \item \texttt{frontend-ci.yml} : lint ESLint, tests Karma, SonarCloud, build de production et 6~jobs Cypress E2E adossés à Docker Compose.
+  \item \texttt{deploy-staging.yml} : vérification CI, build et publication des images Docker sur GHCR, déploiement SSH sur VPS via \texttt{docker-compose.staging.yml} et health checks.
+  \item \texttt{helm-ci.yml} : validation \texttt{helm lint} et rendu des templates du chart \texttt{infra/helm/locavite/}.
+  \item \texttt{security-scan.yml} et \texttt{owasp-zap.yml} : scans conteneurs Trivy et analyse dynamique OWASP ZAP.
+  \item \texttt{backup-drill.yml} : exercice automatisé de sauvegarde et restauration.
+\end{enumerate}
+
+L'extrait~\ref{lst:dockerfile} illustre le \texttt{Dockerfile} multi-stage du backend : séparation de la phase de compilation Maven et de l'image d'exécution Alpine JRE~21, exécution sous utilisateur non-root \texttt{locavite} et sonde de santé Spring Boot Actuator~\cite{docker_docs}.
+
+\begin{lstlisting}[language=Dockerfile, caption={Build multi-stage sécurisé du backend (\texttt{backend/Dockerfile}).}, label={lst:dockerfile}]
+FROM maven:3.9.8-eclipse-temurin-21-alpine AS builder
+WORKDIR /build
+COPY pom.xml ./
+RUN mvn dependency:go-offline -B || true
+COPY src ./src
+RUN mvn clean package -DskipTests -B
+
+FROM eclipse-temurin:21-jre-alpine
+RUN apk update && apk upgrade --no-cache && apk add --no-cache curl tzdata \
+    && rm -rf /var/cache/apk/*
+RUN addgroup -S locavite && adduser -S locavite -G locavite
+WORKDIR /app
+COPY --from=builder /build/target/locavite-backend-*.jar app.jar
+RUN chown -R locavite:locavite /app
+USER locavite:locavite
+EXPOSE 8081
+HEALTHCHECK --interval=15s --timeout=5s --retries=5 --start-period=30s \
+    CMD curl -f http://localhost:${PORT}/actuator/health || exit 1
+ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]
+\end{lstlisting}
+
+Pour l'orchestration cible, le dépôt fournit à la fois des manifests Kubernetes natifs (\texttt{infra/kubernetes/}) et un chart Helm paramétrable par environnement (\texttt{values-dev.yaml}, \texttt{values-staging.yaml}, \texttt{values-prod.yaml}) intégrant \texttt{Deployment}, \texttt{HPA}, \texttt{PDB}, \texttt{Ingress}, \texttt{NetworkPolicy} et \texttt{SealedSecret}~\cite{kubernetes_helm_docs}, complétés par 10~runbooks d'exploitation (\texttt{docs/ops/runbooks/}) et des règles d'alerte Prometheus (\texttt{infra/monitoring/}).
+
+\section{Divergences constatées entre documentation et code, et limites}
+Un examen rigoureux du dépôt a permis d'identifier plusieurs écarts entre certains documents de cadrage et l'état réel du code (tableau~\ref{tab:divergences}). Les signaler contribue à la fiabilité de la livraison finale.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Divergences vérifiées entre la documentation et le code réel du dépôt.}
+  \label{tab:divergences}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.9cm} Y Y}
+    \toprule
+    \textbf{Point} & \textbf{Documentation} & \textbf{État réel vérifié dans le dépôt} \\
+    \midrule
+    Version Angular & \texttt{README.md} et ADR~0002 mentionnent Angular~18. & \texttt{frontend/package.json} et ADR~0006 utilisent \textbf{Angular~20.3.36} et TypeScript~5.8.3. \\
+    SonarCloud Quality Gate & \texttt{README.md} indique \texttt{sonar.qualitygate.wait=true} bloquant les PR. & \texttt{backend/pom.xml}, \texttt{backend-ci.yml} et \texttt{frontend-ci.yml} utilisent \texttt{wait=false} avec \texttt{continue-on-error: true}. \\
+    Structure Maven & ADR~0001 évoque des sous-modules \texttt{app-web} et \texttt{module-common}. & Artefact Maven unique (\texttt{locavite-backend}) structuré en 17~packages Java sous \texttt{ma.locavite.*}. \\
+    Dossier \texttt{ml/} & Absent du schéma d'arborescence du \texttt{README.md}. & Microservice FastAPI bien présent dans \texttt{ml/} et intégré à \texttt{docker-compose.yml}. \\
+    Terraform / Ansible & Cités dans \texttt{README.md} sous \texttt{infra/}. & \texttt{infra/} contient Docker, Kubernetes, Helm, Nginx, Vault, WireMock, k6 et scripts shell, sans fichiers Terraform ni Ansible. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Enfin, les principales limites actuelles recensées sont : (i) l'utilisation d'un jeu de données synthétique initial de 400~véhicules pour le modèle ML d'estimation de prix, nécessitant un réentraînement progressif sur données réelles ; (ii) la sensibilité de l'OCR Tesseract aux reflets et à l'inclinaison des pièces d'identité ; (iii) la simulation de la passerelle CMI par WireMock en l'absence d'identifiants marchands CMI de production ; et (iv) l'achèvement en cours du Sprint~7 et de la recette finale prévue au Sprint~8.
+
+% ==============================================================================
+% CONCLUSION GÉNÉRALE ET PERSPECTIVES
+% ==============================================================================
+\chapter*{Conclusion générale et perspectives}
+\addcontentsline{toc}{chapter}{Conclusion générale et perspectives}
+\markboth{Conclusion générale et perspectives}{Conclusion générale et perspectives}
+
+Le projet \textbf{LocaVite} démontre la faisabilité d'une plateforme web complète de location et de vente de véhicules adaptée au marché marocain, construite selon des pratiques rigoureuses de génie logiciel. Le choix d'un monolithe modulaire Spring Boot~3.3.4 couplé à une SPA/PWA Angular~20.3.36 et à un microservice ML Python FastAPI a permis à une équipe de cinq étudiants de couvrir un périmètre fonctionnel étendu tout en maintenant une base de code claire, testée et sécurisée.
+
+Les réalisations vérifiées dans le dépôt couvrent l'ensemble des parcours critiques --- authentification JWT/RBAC, vérification documentaire KYC assistée par OCR, catalogue filtrable et optimisé, réservation anti-surbooking, paiement CMI signé HMAC-SHA512 et espèces, facturation PDF, ventes avec estimation ML, chatbot FAQ trilingue, suivi GPS/IoT et back-office analytique --- ainsi qu'un socle DevSecOps avancé (7~workflows GitHub Actions, Docker, Kubernetes/Helm, tests k6 et runbooks d'exploitation).
+
+Plusieurs perspectives d'évolution se dégagent pour la suite du projet (Sprint~8 et au-delà) :
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Mise en cohérence documentaire et blocage Quality Gate} : aligner \texttt{README.md} sur l'état réel (Angular~20, dossier \texttt{ml/}) et activer \texttt{sonar.qualitygate.wait=true} en CI après stabilisation des métriques.
+  \item \textbf{Recette finale et charge réelle} : exécuter la campagne k6 complète (endurance 1~heure et pic à 500~utilisateurs virtuels) sur l'environnement staging avec suivi Prometheus/Grafana.
+  \item \textbf{Amélioration continue des modules IA} : réentraîner le modèle d'estimation de prix sur des transactions réelles via \texttt{/ml/retrain}, ajouter le redressement automatique d'image (deskew OpenCV) pour l'OCR et enrichir le chatbot avec une recherche sémantique légère.
+  \item \textbf{Intégration CMI de production} : basculer de la simulation WireMock vers un environnement marchand CMI certifié lors d'une éventuelle mise en production réelle.
+\end{itemize}
+
+% ==============================================================================
+% BIBLIOGRAPHIE
+% ==============================================================================
+\printbibliography[heading=bibintoc,title={Bibliographie}]
+
+% ==============================================================================
+% ANNEXES
+% ==============================================================================
+\appendix
+
+\chapter[Modules backend et routes frontend]{Inventaire des modules backend et des routes frontend}
+
+\section{Modules du monolithe backend (\texttt{ma.locavite.*})}
+Le tableau~\ref{tab:annexe-modules} recense les 17~packages Java vérifiés dans \texttt{backend/src/main/java/ma/locavite/}.
+
+\begin{table}[H]
+  \centering
+  \caption{Répartition des 495~fichiers Java dans les 17~packages du backend LocaVite.}
+  \label{tab:annexe-modules}
+  \begin{tabularx}{\textwidth}{l r X}
+    \toprule
+    \textbf{Package} & \textbf{Fichiers} & \textbf{Rôle principal} \\
+    \midrule
+    \texttt{reservation} & 78 & Réservations, disponibilités, tarifs saisonniers, cautions, contrats PDF \\
+    \texttt{payment} & 65 & Paiements CMI (HMAC, webhooks, idempotence), espèces, factures, remboursements \\
+    \texttt{admin} & 64 & Back-office (flotte, maintenance, utilisateurs, statistiques, audit, exports) \\
+    \texttt{sale} & 63 & Annonces de vente, historique véhicule, demandes de contact et visites \\
+    \texttt{vehicle} & 57 & Gestion de flotte, photos, marques, catégories et recherche \\
+    \texttt{notification} & 32 & Notifications multi-canaux (Email, WhatsApp/SMS Twilio, Web Push VAPID) \\
+    \texttt{auth} & 24 & Authentification JWT, refresh tokens Redis, Spring Security, rôles \\
+    \texttt{ocr} & 22 & Extraction OCR CIN/permis (Tess4J / OpenCV) et validation croisée \\
+    \texttt{iot} & 18 & Enregistrement boîtiers GPS, ingestion télémétrie, geofencing et alertes \\
+    \texttt{document} & 15 & Téléversement sécurisé KYC (Apache Tika) et stockage MinIO \\
+    \texttt{catalog} & 13 & Endpoints publics du catalogue \\
+    \texttt{chatbot} & 12 & Moteur FAQ trilingue (Cosinus + Jaro-Winkler) et escalade \\
+    \texttt{common} & 12 & Filtres transverses (CSRF, rate limit), exceptions globales, utilitaires \\
+    \texttt{audit} & 7 & Traçabilité et persistance des journaux d'audit \\
+    \texttt{recommendation} & 7 & Recommandations personnalisées de véhicules \\
+    \texttt{user} & 4 & Gestion du profil utilisateur \\
+    \texttt{mail} & 2 & Infrastructure d'envoi SMTP / Thymeleaf \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Principales routes de l'application frontend}
+Le tableau~\ref{tab:annexe-routes} résume les routes vérifiées dans \texttt{frontend/src/app/app.routes.ts}.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Cartographie des principales routes Angular et contrôle d'accès associé.}
+  \label{tab:annexe-routes}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{2.6cm} Y}
+    \toprule
+    \textbf{Route} & \textbf{Accès} & \textbf{Vue / Fonctionnalité} \\
+    \midrule
+    \texttt{/login}, \texttt{/register} & Public & Connexion et création de compte client \\
+    \texttt{/vehicles}, \texttt{/vehicles/:id} & Public & Catalogue de location filtrable et fiche détaillée véhicule \\
+    \texttt{/sale}, \texttt{/sale/:id} & Public & Catalogue de vente et fiche véhicule d'occasion \\
+    \texttt{/offline} & Public & Écran de repli PWA hors connexion \\
+    \texttt{/profile} & Authentifié & Profil utilisateur, documents KYC et résultats OCR \\
+    \texttt{/reservation/:vehicleId} & \texttt{CLIENT} & Formulaire de réservation multi-étapes \\
+    \texttt{/my-reservations}, \texttt{/my-payments} & \texttt{CLIENT} & Suivi des réservations, paiements et factures PDF \\
+    \texttt{/payment/:reservationId} & \texttt{CLIENT} & Paiement CMI / espèces et pages de succès/échec \\
+    \texttt{/admin/dashboard}, \texttt{/admin/fleet} & \texttt{AGENCE}, \texttt{ADMIN} & Tableau de bord KPI, gestion flotte et carte IoT \\
+    \texttt{/admin/vehicles}, \texttt{/admin/pricing} & \texttt{AGENCE}, \texttt{ADMIN} & Gestion des véhicules, tarifs saisonniers et remises \\
+    \texttt{/admin/maintenance}, \texttt{/admin/sale} & \texttt{AGENCE}, \texttt{ADMIN} & Planification maintenance et gestion des ventes \\
+    \texttt{/admin/reservations}, \texttt{/admin/payments} & \texttt{AGENCE}, \texttt{ADMIN} & Validation réservations, paiements et remboursements \\
+    \texttt{/admin/users}, \texttt{/admin/statistics} & \texttt{ADMIN} & Gestion des utilisateurs/rôles et statistiques avancées \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\end{document}
