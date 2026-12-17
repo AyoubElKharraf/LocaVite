@@ -78,6 +78,7 @@ describe('errorInterceptor', () => {
   });
 
   it('devrait déconnecter l\'utilisateur si 401 et aucun refresh token n\'est disponible', () => {
+    authServiceSpy.getToken.and.returnValue('expired-access-token');
     authServiceSpy.getRefreshToken.and.returnValue(null);
 
     let caughtError: unknown = null;
@@ -91,6 +92,25 @@ describe('errorInterceptor', () => {
     req.flush('Unauthorized', { status: 401, statusText: 'Unauthorized' });
 
     expect(authServiceSpy.logout).toHaveBeenCalled();
+    expect(authServiceSpy.refreshToken).not.toHaveBeenCalled();
+    expect(caughtError).toBeTruthy();
+  });
+
+  it('ne devrait pas déconnecter un visiteur anonyme (aucun token) en cas de 401', () => {
+    authServiceSpy.getToken.and.returnValue(null);
+    authServiceSpy.getRefreshToken.and.returnValue(null);
+
+    let caughtError: unknown = null;
+    http.get('/api/recommendations/similar/7').subscribe({
+      error: (err) => {
+        caughtError = err;
+      },
+    });
+
+    const req = httpMock.expectOne('/api/recommendations/similar/7');
+    req.flush('Unauthorized', { status: 401, statusText: 'Unauthorized' });
+
+    expect(authServiceSpy.logout).not.toHaveBeenCalled();
     expect(authServiceSpy.refreshToken).not.toHaveBeenCalled();
     expect(caughtError).toBeTruthy();
   });
