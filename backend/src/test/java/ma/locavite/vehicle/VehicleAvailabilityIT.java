@@ -186,9 +186,25 @@ class VehicleAvailabilityIT {
     }
 
     @Test
-    @DisplayName("Test : dates manquantes → 400 Bad Request")
-    void getAvailability_missingDates_returns400() throws Exception {
+    @DisplayName("Test : dates manquantes → 200 OK avec plage par défaut (aujourd'hui à +90 jours)")
+    void getAvailability_missingDates_returnsDefaultWindow() throws Exception {
+        when(reservationProvider.getUnavailablePeriods(any(), any(), any()))
+                .thenReturn(List.of());
+
+        LocalDate today = LocalDate.now();
         mockMvc.perform(get("/api/vehicles/" + vehicle.getId() + "/availability"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.available", hasSize(1)))
+                .andExpect(jsonPath("$.available[0].from").value(today.toString()))
+                .andExpect(jsonPath("$.available[0].to").value(today.plusDays(90).toString()));
+    }
+
+    @Test
+    @DisplayName("Test : date de fin antérieure à date de début → 400 Bad Request")
+    void getAvailability_invalidRange_returns400() throws Exception {
+        mockMvc.perform(get("/api/vehicles/" + vehicle.getId() + "/availability")
+                        .param("from", "2026-06-10")
+                        .param("to", "2026-06-01"))
                 .andExpect(status().isBadRequest());
     }
 }

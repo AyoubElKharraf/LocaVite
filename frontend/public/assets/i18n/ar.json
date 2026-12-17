@@ -15,7 +15,10 @@
     "SAVE": "حفظ",
     "SAVING": "جاري الحفظ…",
     "CANCEL": "إلغاء",
-    "CURRENCY_MAD": "درهم"
+    "CURRENCY_MAD": "درهم",
+    "ALL": "الكل",
+    "ACTIONS": "الإجراءات",
+    "DELETE": "حذف"
   },
   "LANDING": {
     "NAV_LABEL": "التنقل الرئيسي",
@@ -101,7 +104,11 @@
     "REGISTER": "إنشاء حساب",
     "LOGOUT": "تسجيل الخروج",
     "MENU_TOGGLE": "فتح القائمة",
-    "QUICK_ACCESS": "وصول سريع"
+    "QUICK_ACCESS": "وصول سريع",
+    "ADMIN_STATISTICS": "الإحصائيات",
+    "ADMIN_MAINTENANCE": "الصيانة",
+    "ADMIN_PRICING": "التسعير",
+    "ADMIN_USERS": "المستخدمون"
   },
   "AUTH": {
     "PROMO": {
@@ -175,7 +182,9 @@
       "ALREADY_HAVE_ACCOUNT_BTN": "لدي حساب بالفعل · تسجيل الدخول",
       "SUCCESS": "تم إنشاء حسابك بنجاح !",
       "ERROR_EMAIL_EXISTS": "هذا البريد الإلكتروني مستخدم بالفعل.",
-      "ERROR_GENERIC": "حدث خطأ أثناء إنشاء الحساب."
+      "ERROR_GENERIC": "حدث خطأ أثناء إنشاء الحساب.",
+      "CONFIRM_REQUIRED": "يرجى تأكيد كلمة المرور.",
+      "CONFIRM_MISMATCH": "كلمتا المرور غير متطابقتين."
     }
   },
   "PROFILE": {
@@ -217,7 +226,17 @@
     "FORMAT_ERROR": "صيغة غير مدعومة. الصيغ المقبولة: PDF, JPG, PNG.",
     "SIZE_ERROR": "حجم الملف يتجاوز الحد الأقصى المسموح به وهو 5 ميغابايت.",
     "UPLOAD_SUCCESS": "تم إرسال الوثيقة بنجاح.",
-    "UPLOAD_ERROR": "فشل إرسال الوثيقة."
+    "UPLOAD_ERROR": "فشل إرسال الوثيقة.",
+    "NOTIFICATION_CHANNEL": "قناة الإشعارات",
+    "CHANNEL_SMS": "رسائل نصية",
+    "CHANNEL_WHATSAPP": "واتساب",
+    "CHANNEL_EMAIL": "البريد الإلكتروني",
+    "CHANNEL_NONE": "بدون إشعارات",
+    "NOTIFICATION_LANGUAGE": "لغة الإشعارات",
+    "LANGUAGE_FR": "الفرنسية",
+    "LANGUAGE_AR": "العربية",
+    "LANGUAGE_EN": "الإنجليزية",
+    "NOTIFICATION_OPT_IN": "أوافق على تلقي الإشعارات عبر القناة المحددة."
   },
   "FOOTER": {
     "SLOGAN": "لوكافيت · استأجر. اشترِ. انطلق على الطريق.",
@@ -265,8 +284,16 @@
       "PRICE_DESC": "السعر من الأعلى للأقل",
       "YEAR": "الأحدث سنة",
       "POPULARITY": "الشعبية",
-      "FUELS": { "ESSENCE": "بنزين", "DIESEL": "ديزل", "HYBRIDE": "هجين", "ELECTRIQUE": "كهربائي" },
-      "TRANSMISSIONS": { "MANUELLE": "يدوي", "AUTOMATIQUE": "أوتوماتيكي" }
+      "FUELS": {
+        "ESSENCE": "بنزين",
+        "DIESEL": "ديزل",
+        "HYBRIDE": "هجين",
+        "ELECTRIQUE": "كهربائي"
+      },
+      "TRANSMISSIONS": {
+        "MANUELLE": "يدوي",
+        "AUTOMATIQUE": "أوتوماتيكي"
+      }
     },
     "PAGINATION": {
       "ITEMS_PER_PAGE": "المركبات في الصفحة:",
@@ -331,12 +358,94 @@
         "SEND": "Envoyer ma demande",
         "SENDING": "Envoi…",
         "SUCCESS": "Votre message a bien été transmis à notre agence ! Nous vous répondrons sous 2h.",
-        "CALL_US": "Ou appelez directement notre agence"
+        "CALL_US": "Ou appelez directement notre agence",
+        "SEND_ERROR": "تعذر إرسال الطلب. يرجى المحاولة مرة أخرى.",
+        "LISTING_NOT_FOUND": "لا يوجد إعلان بيع منشور مرتبط بهذه المركبة."
       },
       "SIMILAR_TITLE": "Véhicules similaires",
       "SIMILAR_SUBTITLE": "D’autres modèles de la même catégorie qui pourraient vous intéresser",
       "NOT_FOUND_TITLE": "Véhicule introuvable",
-      "NOT_FOUND_MSG": "Le véhicule demandé n’existe pas ou a été désactivé."
+      "NOT_FOUND_MSG": "Le véhicule demandé n’existe pas ou a été désactivé.",
+      "HISTORY": {
+        "TITLE": "سجل المركبة",
+        "SUBTITLE": "الأحداث المصرح بها لهذه المركبة المستعملة",
+        "LOADING": "جارٍ تحميل السجل…",
+        "ERROR": "تعذر تحميل سجل المركبة.",
+        "EMPTY": "لا توجد أحداث مسجلة حالياً.",
+        "MILEAGE": "كم",
+        "DOCUMENT": "عرض المستند الداعم",
+        "VERIFIED": "تم التحقق من LocaVite",
+        "UNVERIFIED": "مصرح به من الوكالة، غير مُتحقق منه",
+        "EVENTS": {
+          "MAINTENANCE": "صيانة",
+          "REPARATION": "إصلاح",
+          "ACCIDENT": "حادث",
+          "CONTROLE_TECHNIQUE": "فحص تقني",
+          "VIDANGE": "تغيير الزيت",
+          "CHANGEMENT_PNEUS": "تغيير الإطارات",
+          "AUTRE": "حدث آخر"
+        }
+      }
+    },
+    "RECOMMENDATIONS": {
+      "TITLE": "موصى به لك",
+      "SUBTITLE": "مجموعة مختارة بناءً على حجوزاتك وتفضيلاتك.",
+      "ERROR": "التوصيات غير متاحة حالياً."
+    },
+    "ADMIN": {
+      "FORM": {
+        "PAGE_TITLE": "إضافة مركبة",
+        "TITLE": "مركبة جديدة",
+        "SUBTITLE": "أدخل معلومات المركبة لنشرها في الأسطول.",
+        "SECTIONS": {
+          "IDENTITY": "هوية المركبة",
+          "FEATURES": "المواصفات",
+          "PRICING": "التسعير",
+          "LOCATION": "الموقع",
+          "PHOTOS": "الصور"
+        },
+        "FIELDS": {
+          "BRAND": "العلامة التجارية",
+          "MODEL": "الموديل",
+          "YEAR": "السنة",
+          "CATEGORY": "الفئة",
+          "FUEL": "الوقود",
+          "TRANSMISSION": "ناقل الحركة",
+          "SEATS": "عدد المقاعد",
+          "LICENSE_PLATE": "رقم اللوحة",
+          "DESCRIPTION": "الوصف",
+          "PRICE_PER_DAY": "السعر اليومي (درهم)",
+          "SALE_PRICE": "سعر البيع (درهم)",
+          "CITY": "المدينة"
+        },
+        "RADIO": {
+          "ESSENCE": "بنزين",
+          "DIESEL": "ديزل",
+          "HYBRIDE": "هجين",
+          "ELECTRIQUE": "كهربائي",
+          "MANUELLE": "يدوي",
+          "AUTOMATIQUE": "أوتوماتيكي"
+        },
+        "PHOTOS": {
+          "TITLE": "معرض الصور",
+          "DROP_TEXT": "اسحب وأفلت الصور هنا",
+          "BROWSE": "تصفح",
+          "HINT": "JPG أو PNG أو WEBP — بحد أقصى 5 ميغابايت لكل صورة",
+          "PRIMARY_BADGE": "رئيسية",
+          "PRIMARY_HINT": "انقر على النجمة لتعيين الصورة الرئيسية.",
+          "SET_PRIMARY": "تعيين كرئيسية"
+        },
+        "ACTIONS": {
+          "CANCEL": "إلغاء",
+          "SAVE_DRAFT": "حفظ كمسودة",
+          "PUBLISH": "نشر المركبة"
+        },
+        "VALIDATION": {
+          "REQUIRED": "هذا الحقل مطلوب.",
+          "POSITIVE": "يجب أن تكون القيمة موجبة.",
+          "SEATS_RANGE": "بين 2 و 9 مقاعد."
+        }
+      }
     }
   },
   "SALE": {
@@ -349,7 +458,10 @@
     "ERROR": "تعذر تحميل إعلانات البيع.",
     "DETAILS": "عرض السيارة",
     "KM": "كم",
-    "CONDITION": { "NEW": "جديدة", "USED": "مستعملة" },
+    "CONDITION": {
+      "NEW": "جديدة",
+      "USED": "مستعملة"
+    },
     "FILTERS": {
       "TITLE": "الفلاتر",
       "CATALOG_ERROR": "تعذر تحميل الماركات والفئات.",
@@ -491,6 +603,11 @@
       "CONTACTS": "طلبات التواصل",
       "VISITS": "الزيارات والتجارب",
       "DAYS_ONLINE": "المدة على المنصة"
+    },
+    "STATUS": {
+      "DRAFT": "مسودة",
+      "PUBLISHED": "منشورة",
+      "SOLD": "مباعة"
     }
   },
   "PAYMENT": {
@@ -728,6 +845,116 @@
     "SHOW_RAW_TEXT": "عرض النص الخام",
     "HIDE_RAW_TEXT": "إخفاء النص الخام",
     "CONFIRMED_LABEL": "تم تأكيد المعلومات",
-    "READ_ERROR": "المستند غير مقروء أو غير معروف. مراجعة يدوية مطلوبة."
+    "READ_ERROR": "المستند غير مقروء أو غير معروف. مراجعة يدوية مطلوبة.",
+    "CONFIRM_LOCAL": "تم تأكيد البيانات محلياً.",
+    "CONFIRM_SUCCESS": "تم تأكيد البيانات المستخرجة بنجاح.",
+    "FIELD_NOM": "النسب",
+    "FIELD_PRENOM": "الاسم الشخصي",
+    "FIELD_NUMERO_CIN": "رقم البطاقة الوطنية",
+    "FIELD_NUMERO_PERMIS": "رقم رخصة السياقة",
+    "FIELD_NUMERO_PASSEPORT": "رقم جواز السفر",
+    "FIELD_DATE_NAISSANCE": "تاريخ الازدياد",
+    "FIELD_LIEU_NAISSANCE": "مكان الازدياد",
+    "FIELD_NATIONALITE": "الجنسية",
+    "FIELD_DATE_DELIVRANCE": "تاريخ الإصدار",
+    "FIELD_DATE_EXPIRATION": "تاريخ انتهاء الصلاحية",
+    "FIELD_CATEGORIES": "الأصناف"
+  },
+  "PWA": {
+    "INSTALL_TITLE": "تثبيت LocaVite",
+    "INSTALL_DESC": "وصول أسرع إلى حجوزاتك والكتالوج، حتى بدون إنترنت.",
+    "LATER": "لاحقاً",
+    "INSTALL_BTN": "تثبيت"
+  },
+  "CHATBOT": {
+    "TITLE": "مساعد LocaVite",
+    "SUBTITLE": "إجابات فورية على مدار الساعة",
+    "WELCOME": "مرحباً! كيف يمكنني مساعدتك اليوم؟",
+    "OPEN_LABEL": "فتح المساعد",
+    "CLOSE_LABEL": "إغلاق المساعد",
+    "MINIMIZE_LABEL": "تصغير المساعد",
+    "INPUT_LABEL": "سؤالك",
+    "INPUT_PLACEHOLDER": "اطرح سؤالك...",
+    "SEND_LABEL": "إرسال",
+    "TYPING": "المساعد يكتب الإجابة...",
+    "ERROR_REPLY": "عذراً، حدث خطأ. يرجى المحاولة مرة أخرى.",
+    "TALK_TO_HUMAN": "التحدث مع مستشار",
+    "HUMAN_TITLE": "التواصل مع مستشار",
+    "HUMAN_EMAIL_LABEL": "البريد الإلكتروني",
+    "HUMAN_EMAIL_PLACEHOLDER": "your@email.com",
+    "HUMAN_PHONE_LABEL": "الهاتف",
+    "HUMAN_PHONE_PLACEHOLDER": "+212 6 00 00 00 00",
+    "HUMAN_PHONE_INVALID": "رقم الهاتف غير صالح.",
+    "HUMAN_MSG_LABEL": "رسالتك",
+    "HUMAN_WHATSAPP_OPT_IN": "استلام الرد عبر واتساب",
+    "HUMAN_SEND": "إرسال الطلب",
+    "HUMAN_CANCEL": "إلغاء",
+    "HUMAN_SENT_FALLBACK": "تم إرسال طلبك إلى فريقنا بنجاح."
+  },
+  "ADMIN_STATS": {
+    "TITLE": "الإحصائيات المتقدمة",
+    "SUBTITLE": "تحليل أداء الكراء والبيع ونسبة الإشغال.",
+    "ACTIONS": {
+      "EXPORT": "تصدير",
+      "EXPORT_CSV": "تصدير CSV",
+      "EXPORT_EXCEL": "تصدير Excel",
+      "EXPORT_PDF": "تصدير PDF",
+      "PRINT": "طباعة",
+      "REFRESH": "تحديث"
+    },
+    "PERIOD": {
+      "D7": "7 أيام",
+      "D30": "30 يوماً",
+      "D90": "90 يوماً",
+      "Y1": "سنة",
+      "CUSTOM": "مخصص",
+      "DAY": "يوم",
+      "WEEK": "أسبوع",
+      "MONTH": "شهر",
+      "FROM": "من",
+      "TO": "إلى",
+      "APPLY": "تطبيق"
+    },
+    "KPI": {
+      "REVENUE": "رقم المعاملات",
+      "RESERVATIONS": "الحجوزات",
+      "OCCUPANCY": "نسبة الإشغال",
+      "CUSTOMERS": "العملاء",
+      "SALES": "المبيعات",
+      "AVG_DURATION": "متوسط المدة",
+      "AVG_SALE": "متوسط سعر البيع",
+      "AVG_DELAY": "متوسط التأخير",
+      "CANCEL_RATE": "نسبة الإلغاء",
+      "ACTIVE_NEW": "نشطون / جدد",
+      "VEHICLES_COUNT": "المركبات",
+      "VS_LAST_YEAR": "مقارنة بالعام الماضي"
+    },
+    "CHARTS": {
+      "REVENUE_EVOLUTION": "تطور الإيرادات",
+      "RESERVATIONS_STATUS": "الحجوزات حسب الحالة",
+      "OCCUPANCY_MONTHLY": "الإشغال الشهري",
+      "SALES_MONTHLY": "المبيعات الشهرية",
+      "SEASONAL_COMPARISON": "المقارنة الموسمية",
+      "TOP_VEHICLES": "أفضل المركبات",
+      "TOP_CUSTOMERS": "أفضل العملاء",
+      "CURRENT_YEAR": "السنة الحالية",
+      "PREVIOUS_YEAR": "السنة الماضية",
+      "NO_DATA": "لا توجد بيانات متاحة"
+    },
+    "TABLES": {
+      "VEHICLE": "المركبة",
+      "CATEGORY": "الفئة",
+      "RESERVATIONS": "الحجوزات",
+      "REVENUE": "الإيرادات",
+      "REVENUE_BY_VEHICLE": "الإيرادات حسب المركبة",
+      "RESERVATIONS_BY_CATEGORY": "الحجوزات حسب الفئة"
+    },
+    "MESSAGES": {
+      "LOAD_ERROR": "تعذر تحميل الإحصائيات.",
+      "INVALID_DATES": "نطاق التواريخ غير صالح.",
+      "EXPORT_SUCCESS": "تم إنشاء التصدير بنجاح.",
+      "EXPORT_QUEUED": "تمت إضافة التصدير إلى قائمة الانتظار.",
+      "EXPORT_ERROR": "حدث خطأ أثناء التصدير."
+    }
   }
 }

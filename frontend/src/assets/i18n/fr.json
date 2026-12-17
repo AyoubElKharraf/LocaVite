@@ -1,7 +1,7 @@
 {
   "COMMON": {
     "APP_NAME": "LOCAVITE",
-    "TAGLINE": "Location & vente de voitures au Maroc",
+    "TAGLINE": "Location de véhicules simple et rapide au Maroc",
     "LANGUAGE": "Langue",
     "FR": "FR",
     "EN": "EN",
@@ -15,7 +15,74 @@
     "SAVE": "Enregistrer",
     "SAVING": "Enregistrement…",
     "CANCEL": "Annuler",
-    "CURRENCY_MAD": "MAD"
+    "CURRENCY_MAD": "DH",
+    "ALL": "Tous",
+    "ACTIONS": "Actions",
+    "DELETE": "Supprimer"
+  },
+  "LANDING": {
+    "NAV_LABEL": "Navigation principale",
+    "SIGN_IN": "Connexion",
+    "GET_STARTED": "Commencer",
+    "EYEBROW": "La route vous appartient",
+    "TITLE": "La bonne voiture. Le bon voyage.",
+    "DESCRIPTION": "LocaVite simplifie la location et l’achat de voitures au Maroc. Comparez les véhicules, réservez en quelques clics et prenez la route en toute confiance.",
+    "PRIMARY_CTA": "Découvrir LocaVite",
+    "SECONDARY_CTA": "Voir les véhicules",
+    "MOUNTAIN_CAR_ALT": "Une voiture prête à partir sur une route de montagne au Maroc",
+    "COAST_CAR_ALT": "Une voiture longe la côte marocaine",
+    "FLOATING_NOTE": "Louez ou achetez, tout simplement.",
+    "BENEFITS_LABEL": "Les services LocaVite",
+    "RENT_TITLE": "Louer en toute liberté",
+    "RENT_DESCRIPTION": "Trouvez le véhicule adapté à votre séjour et réservez facilement.",
+    "BUY_TITLE": "Trouver votre prochaine voiture",
+    "BUY_DESCRIPTION": "Parcourez des annonces de véhicules et contactez les vendeurs.",
+    "AGENCIES_TITLE": "Un espace pour les agences",
+    "AGENCIES_DESCRIPTION": "Gérez votre flotte, vos tarifs et vos réservations au même endroit.",
+    "FOOTER": "Location et vente de voitures au Maroc",
+    "FOOTER_CTA": "Accéder à mon espace"
+  },
+  "OFFLINE": {
+    "BANNER_MSG": "Mode hors-ligne — consultation des données en cache",
+    "LEARN_MORE": "Voir mes données hors-ligne",
+    "PENDING_SHORT": "en attente",
+    "SYNCING_MSG": "Synchronisation des actions en attente…",
+    "UPDATE_AVAILABLE": "Une nouvelle version de LocaVite est disponible.",
+    "RELOAD_NOW": "Mettre à jour",
+    "STATUS_ONLINE": "En ligne",
+    "STATUS_OFFLINE": "Hors-ligne",
+    "TITLE": "Vous êtes hors-ligne",
+    "DESC": "Pas de connexion Internet. Vos réservations, votre profil et vos favoris mis en cache restent consultables ci-dessous.",
+    "BACK_ONLINE_TITLE": "Connexion rétablie",
+    "BACK_ONLINE_DESC": "Vous êtes de nouveau connecté. Vos actions en attente sont synchronisées automatiquement.",
+    "RETRY_BTN": "Vérifier la connexion",
+    "HOME_BTN": "Retour à l'accueil",
+    "CACHED_RESERVATIONS": "Mes réservations en cache",
+    "NO_CACHED_RESERVATIONS": "Aucune réservation mise en cache pour le moment.",
+    "CACHED_PROFILE": "Mon profil en cache",
+    "CACHED_FAVORITES": "Mes favoris en cache",
+    "PENDING_ACTIONS": "Actions en attente de synchronisation",
+    "NO_PENDING_ACTIONS": "Aucune action en attente.",
+    "SYNC_NOW": "Synchroniser",
+    "CONFLICT_TITLE": "Conflit de synchronisation détecté",
+    "CONFLICT_KEEP_SERVER": "Conserver la version serveur",
+    "CONFLICT_KEEP_LOCAL": "Forcer mon action locale"
+  },
+  "PUSH": {
+    "PROMPT_TITLE": "Activer les notifications push",
+    "PROMPT_BODY": "Recevez vos confirmations de réservation, rappels J-1, fins de location, réponses chatbot et nouvelles annonces favorites même quand l'app est fermée.",
+    "ENABLE_BTN": "Activer",
+    "DISABLE_BTN": "Désactiver les push",
+    "OPT_OUT_BTN": "Ne plus demander",
+    "DISMISS": "Fermer",
+    "NOTIFICATIONS_LABEL": "Notifications push",
+    "MARK_ALL_READ": "Tout marquer lu",
+    "EMPTY": "Aucune notification récente",
+    "SECTION_TITLE": "Notifications push PWA",
+    "STATUS_SUBSCRIBED": "Activées sur cet appareil",
+    "STATUS_OPTED_OUT": "Désactivées (opt-out)",
+    "STATUS_DENIED": "Bloquées dans les paramètres du navigateur",
+    "STATUS_INACTIVE": "Non activées sur cet appareil"
   },
   "NAV": {
     "RENT_CAR": "Louer une voiture",
@@ -23,34 +90,39 @@
     "AGENCIES": "Nos agences",
     "HOW_IT_WORKS": "Comment ça marche",
     "MY_SPACE": "Mon espace",
-    "CATALOGUE": "Véhicules",
+    "CATALOGUE": "Catalogue",
     "MY_RESERVATIONS": "Mes réservations",
     "MY_PAYMENTS": "Mes paiements",
-    "ADMIN_VEHICLES": "Flotte",
-    "ADD_VEHICLE": "Ajouter un véhicule",
+    "ADMIN_VEHICLES": "Flotte véhicules",
+    "ADD_VEHICLE": "Ajouter véhicule",
+    "ADMIN_SALES": "Annonces de vente",
+    "ADD_SALE": "Publier une annonce",
     "ADMIN_RESERVATIONS": "Réservations",
     "ADMIN_PAYMENTS": "Paiements",
-    "ADMIN_STATISTICS": "Statistiques",
-    "PROFILE": "Profil",
+    "PROFILE": "Mon profil",
     "LOGIN": "Connexion",
     "REGISTER": "Inscription",
     "LOGOUT": "Déconnexion",
     "MENU_TOGGLE": "Ouvrir le menu",
-    "QUICK_ACCESS": "Accès rapide"
+    "QUICK_ACCESS": "Accès rapide",
+    "ADMIN_STATISTICS": "Statistiques",
+    "ADMIN_MAINTENANCE": "Maintenance",
+    "ADMIN_PRICING": "Tarification",
+    "ADMIN_USERS": "Utilisateurs"
   },
   "AUTH": {
     "PROMO": {
       "TITLE": "Moins de formalités. Plus de liberté.",
-      "DESC": "Vos réservations, documents et contrats au même endroit. En français, anglais ou arabe.",
+      "DESC": "Vos réservations, documents et contrats dans un espace unique. En français, anglais ou arabe.",
       "FEATURES": "Agences vérifiées · Paiement CMI sécurisé · Assistance locale",
       "IMAGE_ALT": "Route côtière au Maroc - LocaVite"
     },
     "SECURITY": {
       "TITLE": "Un espace sécurisé",
-      "DESC": "Nous ne vous demanderons jamais votre mot de passe par WhatsApp ou SMS. Les comptes agences sont créés par un administrateur."
+      "DESC": "Nous ne vous demanderons jamais votre mot de passe par WhatsApp ou SMS. Les comptes agence sont créés par un administrateur."
     },
     "LOGIN": {
-      "PAGE_TITLE": "Bon retour parmi nous.",
+      "PAGE_TITLE": "heureux de vous retrouver.",
       "TITLE": "Connexion",
       "SUBTITLE": "Connectez-vous à votre compte LocaVite",
       "EMAIL": "Adresse e-mail",
@@ -64,15 +136,15 @@
       "HIDE_PASSWORD": "Masquer le mot de passe",
       "REMEMBER_ME": "Rester connecté sur cet appareil",
       "SUBMIT": "Se connecter",
-      "SUBMITTING": "Connexion en cours…",
+      "SUBMITTING": "Connexion…",
       "FORGOT_PASSWORD": "Mot de passe oublié ?",
-      "NO_ACCOUNT": "Pas encore de compte ?",
+      "NO_ACCOUNT": "Vous n'avez pas de compte ?",
       "REGISTER_LINK": "Créer un compte",
-      "ERROR": "E-mail ou mot de passe incorrect.",
-      "SUCCESS_AFTER_REGISTER": "Compte créé avec succès ! Connectez-vous."
+      "ERROR": "Identifiants incorrects",
+      "SUCCESS_AFTER_REGISTER": "Compte créé avec succès ! Veuillez vous connecter."
     },
     "REGISTER": {
-      "PAGE_TITLE": "Votre prochain trajet commence ici.",
+      "PAGE_TITLE": "Votre prochain voyage commence ici.",
       "TITLE": "Créer mon compte",
       "SUBTITLE": "Créez votre compte en quelques instants",
       "NOM": "Nom",
@@ -110,7 +182,9 @@
       "ALREADY_HAVE_ACCOUNT_BTN": "J'ai déjà un compte · Connexion",
       "SUCCESS": "Votre compte a été créé avec succès !",
       "ERROR_EMAIL_EXISTS": "Cette adresse e-mail est déjà utilisée.",
-      "ERROR_GENERIC": "Une erreur est survenue lors de l'inscription."
+      "ERROR_GENERIC": "Une erreur est survenue lors de l'inscription.",
+      "CONFIRM_REQUIRED": "Veuillez confirmer votre mot de passe.",
+      "CONFIRM_MISMATCH": "Les mots de passe ne correspondent pas."
     }
   },
   "PROFILE": {
@@ -148,6 +222,11 @@
     "RETRY": "Réessayer",
     "LOAD_ERROR_TOAST": "Erreur de chargement du profil.",
     "UPDATE_SUCCESS": "Profil mis à jour.",
+    "UPDATE_ERROR": "Échec de la mise à jour.",
+    "FORMAT_ERROR": "Format non autorisé. Formats acceptés : PDF, JPG, PNG.",
+    "SIZE_ERROR": "Le fichier dépasse la taille maximale de 5 Mo.",
+    "UPLOAD_SUCCESS": "Document envoyé.",
+    "UPLOAD_ERROR": "Échec de l'envoi du document.",
     "NOTIFICATION_CHANNEL": "Canal de notification",
     "CHANNEL_SMS": "SMS",
     "CHANNEL_WHATSAPP": "WhatsApp",
@@ -157,25 +236,7 @@
     "LANGUAGE_FR": "Français",
     "LANGUAGE_AR": "Arabe",
     "LANGUAGE_EN": "Anglais",
-    "NOTIFICATION_OPT_IN": "J’accepte de recevoir les notifications sur le canal choisi.",
-    "UPDATE_ERROR": "Échec de la mise à jour.",
-    "FORMAT_ERROR": "Format non autorisé. Formats acceptés : PDF, JPG, PNG.",
-    "SIZE_ERROR": "Le fichier dépasse la taille maximale de 5 Mo.",
-    "UPLOAD_SUCCESS": "Document envoyé.",
-    "UPLOAD_ERROR": "Échec de l'envoi du document."
-  },
-  "OCR": {
-    "ANALYZING": "Analyse en cours...",
-    "EXTRACTED_TITLE": "Données extraites automatiquement (OCR)",
-    "CONFIDENCE": "Confiance",
-    "MANUAL_VERIFICATION_REQUIRED": "Vérification manuelle nécessaire",
-    "CONFIRM_BTN": "Confirmer les informations",
-    "CONFIRMED_LABEL": "Informations confirmées",
-    "CONFIRM_SUCCESS": "Informations confirmées et enregistrées.",
-    "CONFIRM_LOCAL": "Informations confirmées.",
-    "SHOW_RAW_TEXT": "Afficher le texte brut",
-    "HIDE_RAW_TEXT": "Masquer le texte brut",
-    "READ_ERROR": "Document illisible ou non reconnu. Vérification manuelle nécessaire."
+    "NOTIFICATION_OPT_IN": "J’accepte de recevoir les notifications sur le canal choisi."
   },
   "FOOTER": {
     "SLOGAN": "LOCAVITE · Louez. Achetez. Prenez la route.",
@@ -186,11 +247,6 @@
   "VEHICLES": {
     "TITLE": "Véhicules disponibles",
     "SUBTITLE": "Parcourez notre sélection de véhicules vérifiés partout au Maroc",
-    "RECOMMENDATIONS": {
-      "TITLE": "Recommandé pour vous",
-      "SUBTITLE": "Une sélection basée sur vos réservations et vos préférences.",
-      "ERROR": "Les recommandations ne sont pas disponibles pour le moment."
-    },
     "RESULTS_COUNT": "{{count}} véhicule(s) disponible(s)",
     "SEARCH_CITY_PLACEHOLDER": "Filtrer par ville (ex. Casablanca, Marrakech…)",
     "ALL_CITIES": "Toutes les villes",
@@ -226,10 +282,18 @@
       "DEFAULT_SORT": "Pertinence",
       "PRICE_ASC": "Prix croissant",
       "PRICE_DESC": "Prix décroissant",
-      "YEAR": "Plus récents",
+      "YEAR": "Année récente",
       "POPULARITY": "Popularité",
-      "FUELS": { "ESSENCE": "Essence", "DIESEL": "Diesel", "HYBRIDE": "Hybride", "ELECTRIQUE": "Électrique" },
-      "TRANSMISSIONS": { "MANUELLE": "Manuelle", "AUTOMATIQUE": "Automatique" }
+      "FUELS": {
+        "ESSENCE": "Essence",
+        "DIESEL": "Diesel",
+        "HYBRIDE": "Hybride",
+        "ELECTRIQUE": "Électrique"
+      },
+      "TRANSMISSIONS": {
+        "MANUELLE": "Manuelle",
+        "AUTOMATIQUE": "Automatique"
+      }
     },
     "PAGINATION": {
       "ITEMS_PER_PAGE": "Véhicules par page :",
@@ -252,26 +316,6 @@
       "DEFAULT_AGENCY": "LocaVite Agence Principale",
       "DESCRIPTION": "Description",
       "NO_DESCRIPTION": "Aucune description fournie pour ce véhicule.",
-      "HISTORY": {
-        "TITLE": "Historique du véhicule",
-        "SUBTITLE": "Événements déclarés pour ce véhicule d'occasion",
-        "LOADING": "Chargement de l'historique…",
-        "ERROR": "Impossible de charger l'historique du véhicule.",
-        "EMPTY": "Aucun événement enregistré pour le moment.",
-        "MILEAGE": "km",
-        "DOCUMENT": "Voir le justificatif",
-        "VERIFIED": "Vérifié par LocaVite",
-        "UNVERIFIED": "Déclaré par l'agence, non vérifié",
-        "EVENTS": {
-          "MAINTENANCE": "Maintenance",
-          "REPARATION": "Réparation",
-          "ACCIDENT": "Accident",
-          "CONTROLE_TECHNIQUE": "Contrôle technique",
-          "VIDANGE": "Vidange",
-          "CHANGEMENT_PNEUS": "Changement de pneus",
-          "AUTRE": "Autre événement"
-        }
-      },
       "TABS": {
         "SPECS": "Caractéristiques",
         "AVAILABILITY": "Disponibilité",
@@ -314,28 +358,270 @@
         "SEND": "Envoyer ma demande",
         "SENDING": "Envoi…",
         "SUCCESS": "Votre message a bien été transmis à notre agence ! Nous vous répondrons sous 2h.",
+        "CALL_US": "Ou appelez directement notre agence",
         "SEND_ERROR": "La demande n'a pas pu être envoyée. Veuillez réessayer.",
-        "LISTING_NOT_FOUND": "Aucune annonce de vente publiée n'est associée à ce véhicule.",
-        "CALL_US": "Ou appelez directement notre agence"
+        "LISTING_NOT_FOUND": "Aucune annonce de vente publiée n'est associée à ce véhicule."
       },
       "SIMILAR_TITLE": "Véhicules similaires",
       "SIMILAR_SUBTITLE": "D’autres modèles de la même catégorie qui pourraient vous intéresser",
       "NOT_FOUND_TITLE": "Véhicule introuvable",
-      "NOT_FOUND_MSG": "Le véhicule demandé n’existe pas ou a été désactivé."
+      "NOT_FOUND_MSG": "Le véhicule demandé n’existe pas ou a été désactivé.",
+      "HISTORY": {
+        "TITLE": "Historique du véhicule",
+        "SUBTITLE": "Événements déclarés pour ce véhicule d'occasion",
+        "LOADING": "Chargement de l'historique…",
+        "ERROR": "Impossible de charger l'historique du véhicule.",
+        "EMPTY": "Aucun événement enregistré pour le moment.",
+        "MILEAGE": "km",
+        "DOCUMENT": "Voir le justificatif",
+        "VERIFIED": "Vérifié par LocaVite",
+        "UNVERIFIED": "Déclaré par l'agence, non vérifié",
+        "EVENTS": {
+          "MAINTENANCE": "Maintenance",
+          "REPARATION": "Réparation",
+          "ACCIDENT": "Accident",
+          "CONTROLE_TECHNIQUE": "Contrôle technique",
+          "VIDANGE": "Vidange",
+          "CHANGEMENT_PNEUS": "Changement de pneus",
+          "AUTRE": "Autre événement"
+        }
+      }
+    },
+    "RECOMMENDATIONS": {
+      "TITLE": "Recommandé pour vous",
+      "SUBTITLE": "Une sélection basée sur vos réservations et vos préférences.",
+      "ERROR": "Les recommandations ne sont pas disponibles pour le moment."
+    },
+    "ADMIN": {
+      "FORM": {
+        "PAGE_TITLE": "Ajouter un véhicule",
+        "TITLE": "Nouveau véhicule",
+        "SUBTITLE": "Renseignez les informations du véhicule à publier dans la flotte.",
+        "SECTIONS": {
+          "IDENTITY": "Identité du véhicule",
+          "FEATURES": "Caractéristiques",
+          "PRICING": "Tarification",
+          "LOCATION": "Localisation",
+          "PHOTOS": "Photos"
+        },
+        "FIELDS": {
+          "BRAND": "Marque",
+          "MODEL": "Modèle",
+          "YEAR": "Année",
+          "CATEGORY": "Catégorie",
+          "FUEL": "Carburant",
+          "TRANSMISSION": "Transmission",
+          "SEATS": "Nombre de places",
+          "LICENSE_PLATE": "Immatriculation",
+          "DESCRIPTION": "Description",
+          "PRICE_PER_DAY": "Prix par jour (MAD)",
+          "SALE_PRICE": "Prix de vente (MAD)",
+          "CITY": "Ville"
+        },
+        "RADIO": {
+          "ESSENCE": "Essence",
+          "DIESEL": "Diesel",
+          "HYBRIDE": "Hybride",
+          "ELECTRIQUE": "Électrique",
+          "MANUELLE": "Manuelle",
+          "AUTOMATIQUE": "Automatique"
+        },
+        "PHOTOS": {
+          "TITLE": "Galerie photos",
+          "DROP_TEXT": "Glissez-déposez vos photos ici",
+          "BROWSE": "Parcourir",
+          "HINT": "JPG, PNG ou WEBP — max 5 Mo par image",
+          "PRIMARY_BADGE": "Principale",
+          "PRIMARY_HINT": "Cliquez sur l'étoile pour définir la photo principale.",
+          "SET_PRIMARY": "Définir comme principale"
+        },
+        "ACTIONS": {
+          "CANCEL": "Annuler",
+          "SAVE_DRAFT": "Enregistrer en brouillon",
+          "PUBLISH": "Publier le véhicule"
+        },
+        "VALIDATION": {
+          "REQUIRED": "Ce champ est obligatoire.",
+          "POSITIVE": "La valeur doit être positive.",
+          "SEATS_RANGE": "Entre 2 et 9 places."
+        }
+      }
+    }
+  },
+  "SALE": {
+    "TITLE": "Voitures à vendre",
+    "SUBTITLE": "Trouvez votre prochaine voiture parmi les annonces publiées au Maroc.",
+    "RESULTS_COUNT": "{{count}} annonce(s)",
+    "LOADING": "Chargement des annonces…",
+    "EMPTY_TITLE": "Aucune annonce trouvée",
+    "EMPTY_MESSAGE": "Aucune voiture ne correspond à vos critères. Modifiez les filtres ou réinitialisez-les.",
+    "ERROR": "Impossible de charger les annonces de vente.",
+    "DETAILS": "Voir le véhicule",
+    "KM": "km",
+    "CONDITION": {
+      "NEW": "NEUVE",
+      "USED": "OCCASION"
+    },
+    "FILTERS": {
+      "TITLE": "Filtres",
+      "CATALOG_ERROR": "Impossible de charger les marques et catégories.",
+      "OPEN": "Filtres",
+      "CLOSE": "Fermer",
+      "ALL": "Tous",
+      "CONDITION": "État",
+      "BRAND": "Marque",
+      "CATEGORY": "Catégorie",
+      "PRICE": "Prix",
+      "MIN_PRICE": "Min",
+      "MAX_PRICE": "Max",
+      "YEAR_MIN": "Année min.",
+      "YEAR_MAX": "Année max.",
+      "MILEAGE_MAX": "Kilométrage max. (km)",
+      "FUEL": "Carburant",
+      "CITY": "Ville",
+      "SORT": "Trier par",
+      "RESET": "Réinitialiser les filtres"
+    },
+    "SORT": {
+      "PRICE_ASC": "Prix croissant",
+      "PRICE_DESC": "Prix décroissant",
+      "YEAR": "Année récente",
+      "MILEAGE": "Kilométrage croissant",
+      "RECENT": "Plus récentes"
+    },
+    "DETAIL": {
+      "BACK": "Retour aux annonces",
+      "LOADING": "Chargement de l’annonce…",
+      "NOT_FOUND_TITLE": "Annonce introuvable",
+      "NOT_FOUND_MESSAGE": "Cette annonce n’existe pas ou n’est plus disponible.",
+      "SPECIFICATIONS": "Caractéristiques du véhicule",
+      "BRAND_MODEL": "Marque et modèle",
+      "YEAR": "Année",
+      "VIN": "Numéro de châssis (VIN)",
+      "MILEAGE": "Kilométrage",
+      "FUEL": "Carburant",
+      "TRANSMISSION": "Transmission",
+      "POWER": "Puissance",
+      "HORSEPOWER": "ch",
+      "OWNERS": "Nombre de propriétaires",
+      "CONDITION_LABEL": "État",
+      "NOT_PROVIDED": "Non renseigné",
+      "DESCRIPTION": "Description",
+      "NO_DESCRIPTION": "Aucune description disponible.",
+      "KM": "km",
+      "PRICE": "Prix de vente",
+      "NEGOTIABLE": "Prix négociable",
+      "NOT_NEGOTIABLE": "Prix non négociable",
+      "MOROCCO": "Maroc",
+      "SHARE_WHATSAPP": "Partager sur WhatsApp",
+      "COPY_LINK": "Copier le lien",
+      "LINK_COPIED": "Lien copié.",
+      "LINK_COPY_ERROR": "Impossible de copier le lien depuis ce navigateur.",
+      "PHOTOS_ERROR": "Impossible de charger les photos supplémentaires.",
+      "SIMILAR_TITLE": "Véhicules similaires",
+      "SIMILAR_ERROR": "Impossible de charger les annonces similaires.",
+      "HISTORY": {
+        "TITLE": "Historique du véhicule",
+        "SUBTITLE": "Événements et interventions déclarés pour ce véhicule.",
+        "LOADING": "Chargement de l’historique…",
+        "ERROR": "Impossible de charger l’historique.",
+        "EMPTY": "Aucun événement d’historique renseigné.",
+        "KM": "km",
+        "VERIFIED": "Vérifié",
+        "UNVERIFIED": "Non vérifié",
+        "DOCUMENT": "Voir le justificatif"
+      },
+      "CONTACT": {
+        "BUTTON": "Contacter l’agence",
+        "TITLE": "Contacter l’agence",
+        "NAME": "Nom complet",
+        "EMAIL": "Adresse e-mail",
+        "PHONE": "Téléphone",
+        "MESSAGE": "Votre message",
+        "REQUIRED": "Ce champ est obligatoire.",
+        "EMAIL_INVALID": "Saisissez une adresse e-mail valide.",
+        "SEND": "Envoyer le message",
+        "SENDING": "Envoi en cours…",
+        "SUCCESS": "Votre message a été envoyé à l’agence.",
+        "ERROR": "L’envoi a échoué. Veuillez réessayer."
+      },
+      "VISIT": {
+        "BUTTON": "Demander une visite",
+        "TITLE": "Demander une visite",
+        "LOGIN_REQUIRED": "Connectez-vous pour demander une visite.",
+        "LOGIN": "Se connecter",
+        "DATE": "Date souhaitée",
+        "TIME_SLOT": "Créneau horaire",
+        "LOCATION": "Lieu de rendez-vous",
+        "TYPE": "Type de visite",
+        "TYPES": {
+          "VISITE_SIMPLE": "Visite du véhicule",
+          "ESSAI_ROUTIER": "Essai routier",
+          "INSPECTION_MECANIQUE": "Inspection mécanique"
+        },
+        "REQUIRED": "Ce champ est obligatoire.",
+        "SEND": "Envoyer la demande",
+        "SENDING": "Envoi en cours…",
+        "SUCCESS": "Votre demande de visite a été envoyée.",
+        "ERROR": "La demande a échoué. Veuillez réessayer."
+      },
+      "ESTIMATE": {
+        "BUTTON": "Estimer le prix",
+        "LOADING": "Comparaison des annonces similaires…",
+        "RESULT": "Estimation indicative basée sur {{count}} annonce(s) comparable(s).",
+        "EMPTY": "Aucune annonce comparable pour calculer une estimation.",
+        "ERROR": "Impossible de calculer une estimation pour le moment."
+      }
+    },
+    "ADMIN": {
+      "TITLE": "Gestion de mes annonces de vente",
+      "SUBTITLE": "Suivez et gérez les véhicules en vente de votre agence",
+      "NEW_LISTING": "Nouvelle annonce",
+      "EXPORT_CSV": "Exporter CSV",
+      "FILTER_STATUS": "Filtrer par statut",
+      "FILTER_CONDITION": "Filtrer par état",
+      "FILTER_SEARCH": "Rechercher",
+      "TABLE_VIEW": "Vue tableau",
+      "GRID_VIEW": "Vue grille",
+      "EMPTY_TITLE": "Aucune annonce trouvée",
+      "EMPTY_DESC": "Vous n'avez pas encore publié d'annonce de vente correspondant à ces critères.",
+      "COL_PHOTO": "Photo",
+      "COL_TITLE": "Titre",
+      "COL_CONDITION": "État",
+      "COL_PRICE": "Prix",
+      "COL_STATUS": "Statut",
+      "COL_VIEWS": "Vues",
+      "COL_CONTACTS": "Contacts",
+      "COL_ACTIONS": "Actions",
+      "ACTION_STATS": "Statistiques",
+      "ACTION_VIEW": "Voir la fiche",
+      "ACTION_PUBLISH": "Publier l'annonce",
+      "ACTION_UNPUBLISH": "Dépublier (brouillon)",
+      "ACTION_MARK_SOLD": "Marquer comme vendu",
+      "STATS_TITLE": "Statistiques de performance",
+      "VIEWS": "Nombre de vues",
+      "CONTACTS": "Demandes de contact",
+      "VISITS": "Visites & essais",
+      "DAYS_ONLINE": "Temps en ligne"
+    },
+    "STATUS": {
+      "DRAFT": "Brouillon",
+      "PUBLISHED": "Publiée",
+      "SOLD": "Vendue"
     }
   },
   "PAYMENT": {
     "TITLE": "Finaliser votre paiement",
-    "SUBTITLE": "Sélectionnez votre moyen de paiement pour confirmer votre réservation",
+    "SUBTITLE": "Sélectionnez votre mode de paiement préféré pour confirmer votre réservation",
     "LOADING_RESERVATION": "Chargement du récapitulatif de votre réservation…",
-    "CHOOSE_METHOD": "Choisissez votre moyen de paiement",
+    "CHOOSE_METHOD": "Choisissez votre mode de paiement",
     "CHOOSE_METHOD_HINT": "Toutes les transactions sont chiffrées et sécurisées",
     "PROCESSING": "Traitement du paiement en cours…",
-    "SECURITY_NOTE": "Paiement 100% sécurisé via CMI 3D-Secure & chiffrement TLS",
+    "SECURITY_NOTE": "Paiement 100 % sécurisé via CMI 3D-Secure & chiffrement TLS",
     "METHODS": {
       "CMI": {
         "TITLE": "Carte bancaire (CMI)",
-        "DESC": "Paiement en ligne instantané et sécurisé par carte marocaine ou internationale (redirection CMI)",
+        "DESC": "Paiement immédiat sécurisé par carte marocaine ou internationale (redirection vers la page CMI)",
         "BADGE": "Recommandé"
       },
       "CASH_DELIVERY": {
@@ -343,17 +629,17 @@
         "DESC": "Payez en espèces directement à notre agent lors de la remise du véhicule"
       },
       "CASH_AGENCY": {
-        "TITLE": "Espèces en agence",
-        "DESC": "Payez en espèces au guichet de l'agence LocaVite à votre arrivée"
+        "TITLE": "Espèces à l'agence",
+        "DESC": "Réglez en espèces au comptoir de l'agence LocaVite lors de votre arrivée"
       },
       "BANK_TRANSFER": {
         "TITLE": "Virement bancaire",
-        "DESC": "Effectuez un virement sur notre compte bancaire (RIB affiché ci-dessous)"
+        "DESC": "Effectuez un virement sur notre compte bancaire (RIB ci-dessous)"
       }
     },
     "RIB": {
       "TITLE": "Coordonnées bancaires LocaVite (RIB)",
-      "INSTRUCTIONS": "Veuillez indiquer votre code de réservation en référence du virement.",
+      "INSTRUCTIONS": "Veuillez indiquer le code de votre réservation en motif de virement.",
       "BANK": "Banque",
       "HOLDER": "Titulaire du compte",
       "NUMBER": "RIB (24 chiffres)",
@@ -362,13 +648,13 @@
       "COPIED": "RIB copié !"
     },
     "SUMMARY": {
-      "TITLE": "Récapitulatif de réservation",
+      "TITLE": "Récapitulatif de la réservation",
       "CODE": "Réservation",
       "VEHICLE": "Véhicule",
-      "DATES": "Dates",
+      "DATES": "Période",
       "PICKUP": "Prise en charge",
-      "RETURN": "Retour",
-      "TOTAL": "Montant total"
+      "RETURN": "Restitution",
+      "TOTAL": "Montant à payer"
     },
     "ACTIONS": {
       "PAY_CMI": "Payer en ligne via CMI",
@@ -376,9 +662,9 @@
     },
     "SUCCESS": {
       "VERIFYING_TITLE": "Vérification de votre paiement…",
-      "VERIFYING_DESC": "Veuillez patienter pendant la confirmation auprès de la passerelle.",
+      "VERIFYING_DESC": "Veuillez patienter pendant la confirmation auprès de la passerelle bancaire.",
       "TITLE": "Paiement confirmé avec succès !",
-      "MESSAGE": "Votre paiement a été validé. Votre facture officielle est prête au téléchargement.",
+      "MESSAGE": "Votre paiement a bien été pris en compte. Votre facture officielle est prête au téléchargement.",
       "PAYMENT_CODE": "Référence paiement",
       "INVOICE_NUMBER": "Numéro de facture",
       "DOWNLOAD_INVOICE": "Télécharger la facture PDF",
@@ -392,19 +678,19 @@
     "ERRORS": {
       "INVALID_RESERVATION": "Identifiant de réservation invalide.",
       "LOAD_FAILED": "Impossible de charger les détails de la réservation.",
-      "INITIATE_FAILED": "Une erreur est survenue lors de l'initiation du paiement.",
+      "INITIATE_FAILED": "Une erreur est survenue lors de l'initialisation du paiement.",
       "INVOICE_DOWNLOAD_FAILED": "Impossible de télécharger la facture pour le moment."
     },
     "HISTORY": {
       "TITLE": "Historique de mes paiements",
-      "SUBTITLE": "Consultez et suivez toutes vos transactions et factures téléchargeables",
+      "SUBTITLE": "Consultez et suivez l'ensemble de vos règlements et factures téléchargeables",
       "TOTAL_PAYMENTS": "Total des paiements",
       "CONFIRMED_TOTAL": "Total confirmé",
       "TRANSACTIONS_COUNT": "Nombre de paiements",
-      "LOAD_ERROR": "Impossible de charger votre historique de paiements.",
-      "NO_INVOICE": "Indisponible",
+      "LOAD_ERROR": "Impossible de charger l'historique de vos paiements.",
+      "NO_INVOICE": "Non disponible",
       "EMPTY_TITLE": "Aucun paiement trouvé",
-      "EMPTY_DESC": "Aucun paiement ne correspond aux filtres sélectionnés.",
+      "EMPTY_DESC": "Aucun paiement ne correspond aux critères sélectionnés.",
       "COLUMNS": {
         "DATE": "Date",
         "RESERVATION": "Réservation",
@@ -427,19 +713,127 @@
         "PROCESSING": "En cours",
         "FAILED": "Échoué",
         "REFUNDED": "Remboursé",
-        "PARTIALLY_REFUNDED": "Remboursé partiellement",
+        "PARTIALLY_REFUNDED": "Remboursé partiel.",
         "CANCELLED": "Annulé"
       },
       "METHODS": {
         "CMI": "Carte bancaire (CMI)",
         "CASH_DELIVERY": "Espèces à la livraison",
-        "CASH_AGENCY": "Espèces en agence",
+        "CASH_AGENCY": "Espèces à l'agence",
         "BANK_TRANSFER": "Virement bancaire"
       },
       "ACTIONS": {
         "DOWNLOAD_PDF": "Facture PDF",
         "VIEW_RESERVATION": "Voir la réservation associée"
       }
+    }
+  },
+  "ADMIN_USERS": {
+    "TITLE": "Gestion des utilisateurs",
+    "SUBTITLE": "Contrôlez les accès, vérifiez les documents et gérez les rôles des comptes LocaVite",
+    "EXPORT_CSV": "Exporter CSV",
+    "REFRESH": "Actualiser",
+    "STATS": {
+      "TOTAL": "Total utilisateurs",
+      "CLIENTS": "Clients",
+      "AGENCES": "Agences",
+      "ADMINS": "Administrateurs",
+      "PENDING_DOCS": "Vérifications en attente"
+    },
+    "TABS": {
+      "ALL": "Tous",
+      "CLIENT": "Clients",
+      "AGENCE": "Agences",
+      "ADMIN": "Admins"
+    },
+    "FILTERS": {
+      "SEARCH": "Rechercher (nom, e-mail, téléphone)",
+      "SEARCH_PLACEHOLDER": "Ex: Fatima Alaoui, @locavite.ma, 06...",
+      "ROLE": "Rôle",
+      "STATUS": "Statut du compte",
+      "DOCUMENTS": "Documents",
+      "ALL": "Tous",
+      "ACTIVE": "Actif",
+      "INACTIVE": "Inactif",
+      "DOC_VERIFIED": "Vérifiés",
+      "DOC_PENDING": "En attente",
+      "DOC_REJECTED": "Rejetés",
+      "DOC_NONE": "Aucun document",
+      "RESET": "Réinitialiser",
+      "APPLY": "Filtrer"
+    },
+    "TABLE": {
+      "USER": "Utilisateur",
+      "EMAIL": "E-mail",
+      "PHONE": "Téléphone",
+      "ROLES": "Rôles",
+      "STATUS": "Statut",
+      "DOCUMENTS": "Documents",
+      "CREATED_AT": "Inscrit le",
+      "ACTIONS": "Actions",
+      "ACTIVE": "Actif",
+      "INACTIVE": "Inactif",
+      "DELETED": "Supprimé",
+      "EMPTY_TITLE": "Aucun utilisateur trouvé",
+      "EMPTY_DESC": "Aucun compte ne correspond aux filtres sélectionnés.",
+      "LOADING": "Chargement des utilisateurs…"
+    },
+    "DOCS": {
+      "NONE": "Aucun",
+      "PENDING": "En attente",
+      "VALIDATED": "Vérifiés",
+      "REJECTED": "Rejetés",
+      "PERMIS": "Permis de conduire",
+      "CIN": "CIN",
+      "PASSEPORT": "Passeport"
+    },
+    "ACTIONS": {
+      "VIEW_PROFILE": "Voir le profil détaillé",
+      "EDIT_ROLES": "Modifier les rôles",
+      "ACTIVATE": "Activer le compte",
+      "DEACTIVATE": "Désactiver le compte",
+      "VERIFY_DOCS": "Vérifier les documents",
+      "VIEW_AUDIT": "Voir l'historique des actions",
+      "DELETE": "Supprimer (soft delete)"
+    },
+    "MODALS": {
+      "ROLE_TITLE": "Modifier les rôles",
+      "ROLE_SUBTITLE": "Sélectionnez un ou plusieurs rôles pour cet utilisateur",
+      "ROLE_REQUIRED": "Veuillez sélectionner au moins un rôle.",
+      "SAVE": "Enregistrer",
+      "CANCEL": "Annuler",
+      "CLOSE": "Fermer",
+      "CONFIRM_DELETE_TITLE": "Confirmer la suppression",
+      "CONFIRM_DELETE_MSG": "Voulez-vous vraiment supprimer le compte de {{name}} ? Le compte sera désactivé (suppression logique).",
+      "CONFIRM_DELETE_BTN": "Supprimer",
+      "DOC_VIEWER_TITLE": "Vérification des documents",
+      "NO_DOCUMENTS": "Cet utilisateur n’a téléversé aucun document.",
+      "VALIDATE_DOC": "Valider",
+      "REJECT_DOC": "Rejeter",
+      "OPEN_NEW_TAB": "Ouvrir dans un nouvel onglet",
+      "ZOOM_IN": "Zoom +",
+      "ZOOM_OUT": "Zoom -",
+      "ROTATE": "Pivoter",
+      "DETAIL_TITLE": "Profil utilisateur",
+      "TAB_PROFILE": "Informations",
+      "TAB_DOCUMENTS": "Documents",
+      "TAB_AUDIT": "Historique d'actions",
+      "AUDIT_EMPTY": "Aucune action enregistrée pour cet utilisateur.",
+      "AUDIT_LOADING": "Chargement de l'historique…"
+    },
+    "MESSAGES": {
+      "ROLES_UPDATED": "Rôles mis à jour avec succès.",
+      "ROLES_ERROR": "Impossible de modifier les rôles.",
+      "STATUS_ACTIVATED": "Compte activé avec succès.",
+      "STATUS_DEACTIVATED": "Compte désactivé avec succès.",
+      "STATUS_ERROR": "Impossible de modifier le statut du compte.",
+      "DELETED": "Compte supprimé avec succès.",
+      "DELETE_ERROR": "Impossible de supprimer cet utilisateur.",
+      "DOC_VALIDATED": "Document validé avec succès.",
+      "DOC_REJECTED": "Document rejeté.",
+      "DOC_ERROR": "Erreur lors de la vérification du document.",
+      "LOAD_ERROR": "Erreur lors du chargement des utilisateurs.",
+      "EXPORT_EMPTY": "Aucun utilisateur à exporter."
     }
   },
   "OCR": {
@@ -451,6 +845,116 @@
     "SHOW_RAW_TEXT": "Afficher le texte brut",
     "HIDE_RAW_TEXT": "Masquer le texte brut",
     "CONFIRMED_LABEL": "Informations confirmées",
-    "READ_ERROR": "Document illisible ou non reconnu. Vérification manuelle nécessaire."
+    "READ_ERROR": "Document illisible ou non reconnu. Vérification manuelle nécessaire.",
+    "CONFIRM_LOCAL": "Données confirmées localement.",
+    "CONFIRM_SUCCESS": "Données extraites confirmées avec succès.",
+    "FIELD_NOM": "Nom",
+    "FIELD_PRENOM": "Prénom",
+    "FIELD_NUMERO_CIN": "Numéro CIN",
+    "FIELD_NUMERO_PERMIS": "Numéro de permis",
+    "FIELD_NUMERO_PASSEPORT": "Numéro de passeport",
+    "FIELD_DATE_NAISSANCE": "Date de naissance",
+    "FIELD_LIEU_NAISSANCE": "Lieu de naissance",
+    "FIELD_NATIONALITE": "Nationalité",
+    "FIELD_DATE_DELIVRANCE": "Date de délivrance",
+    "FIELD_DATE_EXPIRATION": "Date d'expiration",
+    "FIELD_CATEGORIES": "Catégories"
+  },
+  "PWA": {
+    "INSTALL_TITLE": "Installer LocaVite",
+    "INSTALL_DESC": "Accédez plus rapidement à vos réservations et au catalogue, même hors connexion.",
+    "LATER": "Plus tard",
+    "INSTALL_BTN": "Installer"
+  },
+  "CHATBOT": {
+    "TITLE": "Assistant LocaVite",
+    "SUBTITLE": "Réponses instantanées 24/7",
+    "WELCOME": "Bonjour ! Comment puis-je vous aider aujourd'hui ?",
+    "OPEN_LABEL": "Ouvrir l'assistant",
+    "CLOSE_LABEL": "Fermer l'assistant",
+    "MINIMIZE_LABEL": "Réduire l'assistant",
+    "INPUT_LABEL": "Votre question",
+    "INPUT_PLACEHOLDER": "Posez votre question...",
+    "SEND_LABEL": "Envoyer",
+    "TYPING": "L'assistant rédige une réponse...",
+    "ERROR_REPLY": "Désolé, une erreur s'est produite. Veuillez réessayer.",
+    "TALK_TO_HUMAN": "Parler à un conseiller",
+    "HUMAN_TITLE": "Contacter un conseiller",
+    "HUMAN_EMAIL_LABEL": "Adresse e-mail",
+    "HUMAN_EMAIL_PLACEHOLDER": "votre@email.com",
+    "HUMAN_PHONE_LABEL": "Téléphone",
+    "HUMAN_PHONE_PLACEHOLDER": "+212 6 00 00 00 00",
+    "HUMAN_PHONE_INVALID": "Numéro de téléphone invalide.",
+    "HUMAN_MSG_LABEL": "Votre message",
+    "HUMAN_WHATSAPP_OPT_IN": "Recevoir une réponse sur WhatsApp",
+    "HUMAN_SEND": "Envoyer la demande",
+    "HUMAN_CANCEL": "Annuler",
+    "HUMAN_SENT_FALLBACK": "Votre demande a bien été transmise à notre équipe."
+  },
+  "ADMIN_STATS": {
+    "TITLE": "Statistiques avancées",
+    "SUBTITLE": "Analysez les performances de location, de vente et d'occupation.",
+    "ACTIONS": {
+      "EXPORT": "Exporter",
+      "EXPORT_CSV": "Exporter CSV",
+      "EXPORT_EXCEL": "Exporter Excel",
+      "EXPORT_PDF": "Exporter PDF",
+      "PRINT": "Imprimer",
+      "REFRESH": "Actualiser"
+    },
+    "PERIOD": {
+      "D7": "7 jours",
+      "D30": "30 jours",
+      "D90": "90 jours",
+      "Y1": "1 an",
+      "CUSTOM": "Personnalisé",
+      "DAY": "Jour",
+      "WEEK": "Semaine",
+      "MONTH": "Mois",
+      "FROM": "Du",
+      "TO": "Au",
+      "APPLY": "Appliquer"
+    },
+    "KPI": {
+      "REVENUE": "Chiffre d'affaires",
+      "RESERVATIONS": "Réservations",
+      "OCCUPANCY": "Taux d'occupation",
+      "CUSTOMERS": "Clients",
+      "SALES": "Ventes",
+      "AVG_DURATION": "Durée moyenne",
+      "AVG_SALE": "Prix moyen de vente",
+      "AVG_DELAY": "Délai moyen",
+      "CANCEL_RATE": "Taux d'annulation",
+      "ACTIVE_NEW": "Actifs / Nouveaux",
+      "VEHICLES_COUNT": "Véhicules",
+      "VS_LAST_YEAR": "vs année précédente"
+    },
+    "CHARTS": {
+      "REVENUE_EVOLUTION": "Évolution des revenus",
+      "RESERVATIONS_STATUS": "Réservations par statut",
+      "OCCUPANCY_MONTHLY": "Occupation mensuelle",
+      "SALES_MONTHLY": "Ventes mensuelles",
+      "SEASONAL_COMPARISON": "Comparaison saisonnière",
+      "TOP_VEHICLES": "Meilleurs véhicules",
+      "TOP_CUSTOMERS": "Meilleurs clients",
+      "CURRENT_YEAR": "Année en cours",
+      "PREVIOUS_YEAR": "Année précédente",
+      "NO_DATA": "Aucune donnée disponible"
+    },
+    "TABLES": {
+      "VEHICLE": "Véhicule",
+      "CATEGORY": "Catégorie",
+      "RESERVATIONS": "Réservations",
+      "REVENUE": "Revenus",
+      "REVENUE_BY_VEHICLE": "Revenus par véhicule",
+      "RESERVATIONS_BY_CATEGORY": "Réservations par catégorie"
+    },
+    "MESSAGES": {
+      "LOAD_ERROR": "Impossible de charger les statistiques.",
+      "INVALID_DATES": "La plage de dates est invalide.",
+      "EXPORT_SUCCESS": "Export généré avec succès.",
+      "EXPORT_QUEUED": "Export mis en file d'attente.",
+      "EXPORT_ERROR": "Erreur lors de l'export."
+    }
   }
 }

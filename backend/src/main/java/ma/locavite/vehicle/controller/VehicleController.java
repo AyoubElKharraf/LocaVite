@@ -73,9 +73,13 @@ public class VehicleController {
     @GetMapping("/{id}/availability")
     public AvailabilityResponse getAvailability(
             @PathVariable Long id,
-            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
-            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to) {
-        return availabilityService.getAvailability(id, from, to);
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate) {
+        LocalDate effectiveFrom = from != null ? from : (startDate != null ? startDate : LocalDate.now());
+        LocalDate effectiveTo = to != null ? to : (endDate != null ? endDate : effectiveFrom.plusDays(90));
+        return availabilityService.getAvailability(id, effectiveFrom, effectiveTo);
     }
 
     @PutMapping("/{id}")

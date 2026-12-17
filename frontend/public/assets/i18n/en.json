@@ -15,7 +15,10 @@
     "SAVE": "Save",
     "SAVING": "Saving…",
     "CANCEL": "Cancel",
-    "CURRENCY_MAD": "MAD"
+    "CURRENCY_MAD": "MAD",
+    "ALL": "All",
+    "ACTIONS": "Actions",
+    "DELETE": "Delete"
   },
   "LANDING": {
     "NAV_LABEL": "Main navigation",
@@ -101,7 +104,11 @@
     "REGISTER": "Register",
     "LOGOUT": "Sign out",
     "MENU_TOGGLE": "Toggle menu",
-    "QUICK_ACCESS": "Quick access"
+    "QUICK_ACCESS": "Quick access",
+    "ADMIN_STATISTICS": "Statistics",
+    "ADMIN_MAINTENANCE": "Maintenance",
+    "ADMIN_PRICING": "Pricing",
+    "ADMIN_USERS": "Users"
   },
   "AUTH": {
     "PROMO": {
@@ -175,7 +182,9 @@
       "ALREADY_HAVE_ACCOUNT_BTN": "Already have an account · Sign in",
       "SUCCESS": "Your account has been created successfully!",
       "ERROR_EMAIL_EXISTS": "This email address is already in use.",
-      "ERROR_GENERIC": "An error occurred during registration."
+      "ERROR_GENERIC": "An error occurred during registration.",
+      "CONFIRM_REQUIRED": "Please confirm your password.",
+      "CONFIRM_MISMATCH": "Passwords do not match."
     }
   },
   "PROFILE": {
@@ -217,7 +226,17 @@
     "FORMAT_ERROR": "Unauthorized format. Accepted formats: PDF, JPG, PNG.",
     "SIZE_ERROR": "File exceeds maximum size of 5 MB.",
     "UPLOAD_SUCCESS": "Document uploaded successfully.",
-    "UPLOAD_ERROR": "Failed to upload document."
+    "UPLOAD_ERROR": "Failed to upload document.",
+    "NOTIFICATION_CHANNEL": "Notification channel",
+    "CHANNEL_SMS": "SMS",
+    "CHANNEL_WHATSAPP": "WhatsApp",
+    "CHANNEL_EMAIL": "Email",
+    "CHANNEL_NONE": "No notifications",
+    "NOTIFICATION_LANGUAGE": "Notification language",
+    "LANGUAGE_FR": "French",
+    "LANGUAGE_AR": "Arabic",
+    "LANGUAGE_EN": "English",
+    "NOTIFICATION_OPT_IN": "I agree to receive notifications through the selected channel."
   },
   "FOOTER": {
     "SLOGAN": "LOCAVITE · Rent. Buy. Hit the road.",
@@ -271,7 +290,10 @@
         "HYBRIDE": "Hybrid",
         "ELECTRIQUE": "Electric"
       },
-      "TRANSMISSIONS": { "MANUELLE": "Manual", "AUTOMATIQUE": "Automatic" }
+      "TRANSMISSIONS": {
+        "MANUELLE": "Manual",
+        "AUTOMATIQUE": "Automatic"
+      }
     },
     "PAGINATION": {
       "ITEMS_PER_PAGE": "Vehicles per page:",
@@ -336,12 +358,94 @@
         "SEND": "Send inquiry",
         "SENDING": "Sending…",
         "SUCCESS": "Your inquiry has been sent to our agency! We will reply within 2 hours.",
-        "CALL_US": "Or call our agency directly"
+        "CALL_US": "Or call our agency directly",
+        "SEND_ERROR": "The request could not be sent. Please try again.",
+        "LISTING_NOT_FOUND": "No published sale listing is associated with this vehicle."
       },
       "SIMILAR_TITLE": "Similar Vehicles",
       "SIMILAR_SUBTITLE": "Other models in the same category that might interest you",
       "NOT_FOUND_TITLE": "Vehicle not found",
-      "NOT_FOUND_MSG": "The requested vehicle does not exist or has been deactivated."
+      "NOT_FOUND_MSG": "The requested vehicle does not exist or has been deactivated.",
+      "HISTORY": {
+        "DOCUMENT": "View document",
+        "EMPTY": "No events recorded yet.",
+        "ERROR": "Unable to load vehicle history.",
+        "EVENTS": {
+          "ACCIDENT": "Accident",
+          "AUTRE": "Other event",
+          "CHANGEMENT_PNEUS": "Tire change",
+          "CONTROLE_TECHNIQUE": "Technical inspection",
+          "MAINTENANCE": "Maintenance",
+          "REPARATION": "Repair",
+          "VIDANGE": "Oil change"
+        },
+        "LOADING": "Loading history...",
+        "MILEAGE": "km",
+        "SUBTITLE": "Reported events for this used vehicle",
+        "TITLE": "Vehicle history",
+        "UNVERIFIED": "Reported by agency, unverified",
+        "VERIFIED": "Verified by LocaVite"
+      }
+    },
+    "RECOMMENDATIONS": {
+      "TITLE": "Recommended for you",
+      "SUBTITLE": "A selection based on your bookings and preferences.",
+      "ERROR": "Recommendations are currently unavailable."
+    },
+    "ADMIN": {
+      "FORM": {
+        "PAGE_TITLE": "Add a vehicle",
+        "TITLE": "New vehicle",
+        "SUBTITLE": "Fill in the vehicle details to publish to the fleet.",
+        "SECTIONS": {
+          "IDENTITY": "Vehicle identity",
+          "FEATURES": "Features",
+          "PRICING": "Pricing",
+          "LOCATION": "Location",
+          "PHOTOS": "Photos"
+        },
+        "FIELDS": {
+          "BRAND": "Brand",
+          "MODEL": "Model",
+          "YEAR": "Year",
+          "CATEGORY": "Category",
+          "FUEL": "Fuel",
+          "TRANSMISSION": "Transmission",
+          "SEATS": "Seats",
+          "LICENSE_PLATE": "License plate",
+          "DESCRIPTION": "Description",
+          "PRICE_PER_DAY": "Price per day (MAD)",
+          "SALE_PRICE": "Sale price (MAD)",
+          "CITY": "City"
+        },
+        "RADIO": {
+          "ESSENCE": "Petrol",
+          "DIESEL": "Diesel",
+          "HYBRIDE": "Hybrid",
+          "ELECTRIQUE": "Electric",
+          "MANUELLE": "Manual",
+          "AUTOMATIQUE": "Automatic"
+        },
+        "PHOTOS": {
+          "TITLE": "Photo gallery",
+          "DROP_TEXT": "Drag and drop your photos here",
+          "BROWSE": "Browse",
+          "HINT": "JPG, PNG or WEBP — max 5 MB per image",
+          "PRIMARY_BADGE": "Primary",
+          "PRIMARY_HINT": "Click the star to set the primary photo.",
+          "SET_PRIMARY": "Set as primary"
+        },
+        "ACTIONS": {
+          "CANCEL": "Cancel",
+          "SAVE_DRAFT": "Save as draft",
+          "PUBLISH": "Publish vehicle"
+        },
+        "VALIDATION": {
+          "REQUIRED": "This field is required.",
+          "POSITIVE": "Value must be positive.",
+          "SEATS_RANGE": "Between 2 and 9 seats."
+        }
+      }
     }
   },
   "SALE": {
@@ -354,7 +458,10 @@
     "ERROR": "Unable to load sale listings.",
     "DETAILS": "View vehicle",
     "KM": "km",
-    "CONDITION": { "NEW": "NEW", "USED": "USED" },
+    "CONDITION": {
+      "NEW": "NEW",
+      "USED": "USED"
+    },
     "FILTERS": {
       "TITLE": "Filters",
       "CATALOG_ERROR": "Unable to load brands and categories.",
@@ -496,6 +603,11 @@
       "CONTACTS": "Contact requests",
       "VISITS": "Visits & test drives",
       "DAYS_ONLINE": "Days online"
+    },
+    "STATUS": {
+      "DRAFT": "Draft",
+      "PUBLISHED": "Published",
+      "SOLD": "Sold"
     }
   },
   "PAYMENT": {
@@ -733,6 +845,116 @@
     "SHOW_RAW_TEXT": "Show raw text",
     "HIDE_RAW_TEXT": "Hide raw text",
     "CONFIRMED_LABEL": "Information confirmed",
-    "READ_ERROR": "Document unreadable or unrecognized. Manual verification required."
+    "READ_ERROR": "Document unreadable or unrecognized. Manual verification required.",
+    "CONFIRM_LOCAL": "Data confirmed locally.",
+    "CONFIRM_SUCCESS": "Extracted data confirmed successfully.",
+    "FIELD_NOM": "Last name",
+    "FIELD_PRENOM": "First name",
+    "FIELD_NUMERO_CIN": "ID Card Number",
+    "FIELD_NUMERO_PERMIS": "License Number",
+    "FIELD_NUMERO_PASSEPORT": "Passport Number",
+    "FIELD_DATE_NAISSANCE": "Date of birth",
+    "FIELD_LIEU_NAISSANCE": "Place of birth",
+    "FIELD_NATIONALITE": "Nationality",
+    "FIELD_DATE_DELIVRANCE": "Issue date",
+    "FIELD_DATE_EXPIRATION": "Expiration date",
+    "FIELD_CATEGORIES": "Categories"
+  },
+  "PWA": {
+    "INSTALL_TITLE": "Install LocaVite",
+    "INSTALL_DESC": "Access your bookings and catalog faster, even offline.",
+    "LATER": "Later",
+    "INSTALL_BTN": "Install"
+  },
+  "CHATBOT": {
+    "TITLE": "LocaVite Assistant",
+    "SUBTITLE": "Instant 24/7 answers",
+    "WELCOME": "Hello! How can I help you today?",
+    "OPEN_LABEL": "Open assistant",
+    "CLOSE_LABEL": "Close assistant",
+    "MINIMIZE_LABEL": "Minimize assistant",
+    "INPUT_LABEL": "Your question",
+    "INPUT_PLACEHOLDER": "Ask your question...",
+    "SEND_LABEL": "Send",
+    "TYPING": "Assistant is typing...",
+    "ERROR_REPLY": "Sorry, an error occurred. Please try again.",
+    "TALK_TO_HUMAN": "Talk to an agent",
+    "HUMAN_TITLE": "Contact an agent",
+    "HUMAN_EMAIL_LABEL": "Email address",
+    "HUMAN_EMAIL_PLACEHOLDER": "your@email.com",
+    "HUMAN_PHONE_LABEL": "Phone",
+    "HUMAN_PHONE_PLACEHOLDER": "+212 6 00 00 00 00",
+    "HUMAN_PHONE_INVALID": "Invalid phone number.",
+    "HUMAN_MSG_LABEL": "Your message",
+    "HUMAN_WHATSAPP_OPT_IN": "Receive a reply on WhatsApp",
+    "HUMAN_SEND": "Send request",
+    "HUMAN_CANCEL": "Cancel",
+    "HUMAN_SENT_FALLBACK": "Your request has been sent to our team."
+  },
+  "ADMIN_STATS": {
+    "TITLE": "Advanced Statistics",
+    "SUBTITLE": "Analyze rental, sales, and occupancy performance.",
+    "ACTIONS": {
+      "EXPORT": "Export",
+      "EXPORT_CSV": "Export CSV",
+      "EXPORT_EXCEL": "Export Excel",
+      "EXPORT_PDF": "Export PDF",
+      "PRINT": "Print",
+      "REFRESH": "Refresh"
+    },
+    "PERIOD": {
+      "D7": "7 days",
+      "D30": "30 days",
+      "D90": "90 days",
+      "Y1": "1 year",
+      "CUSTOM": "Custom",
+      "DAY": "Day",
+      "WEEK": "Week",
+      "MONTH": "Month",
+      "FROM": "From",
+      "TO": "To",
+      "APPLY": "Apply"
+    },
+    "KPI": {
+      "REVENUE": "Revenue",
+      "RESERVATIONS": "Reservations",
+      "OCCUPANCY": "Occupancy rate",
+      "CUSTOMERS": "Customers",
+      "SALES": "Sales",
+      "AVG_DURATION": "Average duration",
+      "AVG_SALE": "Average sale price",
+      "AVG_DELAY": "Average delay",
+      "CANCEL_RATE": "Cancellation rate",
+      "ACTIVE_NEW": "Active / New",
+      "VEHICLES_COUNT": "Vehicles",
+      "VS_LAST_YEAR": "vs last year"
+    },
+    "CHARTS": {
+      "REVENUE_EVOLUTION": "Revenue evolution",
+      "RESERVATIONS_STATUS": "Reservations by status",
+      "OCCUPANCY_MONTHLY": "Monthly occupancy",
+      "SALES_MONTHLY": "Monthly sales",
+      "SEASONAL_COMPARISON": "Seasonal comparison",
+      "TOP_VEHICLES": "Top vehicles",
+      "TOP_CUSTOMERS": "Top customers",
+      "CURRENT_YEAR": "Current year",
+      "PREVIOUS_YEAR": "Previous year",
+      "NO_DATA": "No data available"
+    },
+    "TABLES": {
+      "VEHICLE": "Vehicle",
+      "CATEGORY": "Category",
+      "RESERVATIONS": "Reservations",
+      "REVENUE": "Revenue",
+      "REVENUE_BY_VEHICLE": "Revenue by vehicle",
+      "RESERVATIONS_BY_CATEGORY": "Reservations by category"
+    },
+    "MESSAGES": {
+      "LOAD_ERROR": "Unable to load statistics.",
+      "INVALID_DATES": "Invalid date range.",
+      "EXPORT_SUCCESS": "Export generated successfully.",
+      "EXPORT_QUEUED": "Export queued.",
+      "EXPORT_ERROR": "Export failed."
+    }
   }
 }

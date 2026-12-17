@@ -146,6 +146,7 @@ public class SecurityConfig {
                     .requestMatchers(HttpMethod.POST, "/api/sale-listings/*/contact").permitAll()
                     .requestMatchers(HttpMethod.GET, "/api/vehicles", "/api/vehicles/**").permitAll()
                     .requestMatchers(HttpMethod.GET, "/api/vehicles/*/photos/**").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/api/recommendations/similar/**").permitAll()
                     .requestMatchers(HttpMethod.POST, "/api/vehicles", "/api/vehicles/**")
                         .hasAnyRole("AGENCE", "ADMIN")
                     .requestMatchers(HttpMethod.PUT, "/api/vehicles/**")

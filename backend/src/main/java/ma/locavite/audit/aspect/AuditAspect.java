@@ -13,6 +13,11 @@ import ma.locavite.vehicle.service.CurrentUserService;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.context.request.RequestContextHolder;
@@ -24,8 +29,10 @@ import java.util.Arrays;
 
 @Aspect
 @Component
+@Order(Ordered.LOWEST_PRECEDENCE - 1)
 public class AuditAspect {
 
+    private static final Logger log = LoggerFactory.getLogger(AuditAspect.class);
     private static final String MASKED = "[REDACTED]";
     private static final String[] SENSITIVE_NAMES = {
             "pan", "cardnumber", "card_number", "cvv", "cvc", "cavv",
@@ -54,14 +61,22 @@ public class AuditAspect {
             failure = throwable;
             throw throwable;
         } finally {
-            record(joinPoint, auditable, result, failure);
+            try {
+                record(joinPoint, auditable, result, failure);
+            } catch (Exception ex) {
+                log.warn("Audit logging failed for {} [action={}, entity={}]: {}",
+                        joinPoint.getSignature().toShortString(),
+                        auditable.action(),
+                        auditable.entity(),
+                        ex.getMessage());
+            }
         }
     }
 
     private void record(ProceedingJoinPoint joinPoint, Auditable auditable,
                         Object result, Throwable failure) {
         ServletRequestAttributes attributes =
-                (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
+                RequestContextHolder.getRequestAttributes() instanceof ServletRequestAttributes sra ? sra : null;
         HttpServletRequest request = attributes != null ? attributes.getRequest() : null;
         ObjectNode details = objectMapper.createObjectNode();
         details.put("method", joinPoint.getSignature().toShortString());
@@ -76,8 +91,8 @@ public class AuditAspect {
                 currentUserService.getCurrentUserId().orElse(null),
                 auditable.action(),
                 auditable.entity(),
-                entityId,
-                request != null ? request.getRemoteAddr() : null,
+                truncate(entityId, 100),
+                request != null ? truncate(request.getRemoteAddr(), 45) : null,
                 request != null ? truncate(request.getHeader("User-Agent"), 512) : null,
                 null,
                 failure == null && auditable.captureResult() ? sanitize(result) : null,
@@ -94,6 +109,16 @@ public class AuditAspect {
                 sanitized.add("[HTTP_REQUEST]");
             } else if (argument instanceof byte[]) {
                 sanitized.add("[BINARY_DATA]");
+            } else if (argument instanceof Pageable pageable) {
+                ObjectNode pageNode = objectMapper.createObjectNode();
+                if (pageable.isPaged()) {
+                    pageNode.put("page", pageable.getPageNumber());
+                    pageNode.put("size", pageable.getPageSize());
+                } else {
+                    pageNode.put("unpaged", true);
+                }
+                pageNode.put("sort", pageable.getSort().toString());
+                sanitized.add(pageNode);
             } else {
                 sanitized.add(sanitize(argument));
             }
@@ -114,11 +139,15 @@ public class AuditAspect {
             responseNode.set("body", sanitize(response.getBody()));
             return responseNode;
         }
-        JsonNode node = objectMapper.valueToTree(value);
-        if (node != null) {
-            sanitizeNode(node);
+        try {
+            JsonNode node = objectMapper.valueToTree(value);
+            if (node != null) {
+                sanitizeNode(node);
+            }
+            return node;
+        } catch (IllegalArgumentException ex) {
+            return TextNode.valueOf("[" + value.getClass().getSimpleName() + "]");
         }
-        return node;
     }
 
     private void sanitizeNode(JsonNode node) {

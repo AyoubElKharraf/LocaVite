@@ -27,7 +27,9 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
 
         const refreshToken = authService.getRefreshToken();
         if (!refreshToken) {
-          authService.logout();
+          if (authService.getAccessToken()) {
+            authService.logout();
+          }
           return throwError(() => error);
         }
 

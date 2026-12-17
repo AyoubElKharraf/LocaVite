@@ -74,7 +74,7 @@ locavite:
   demo:
     seed-enabled: ${DEMO_SEED_ENABLED:true}
   pricing:
-    vat-rate: "${PRICING_VAT_RATE:}"
+    vat-rate: ${PRICING_VAT_RATE:20}
   contract:
     public-base-url: ${LOCA_VITE_PUBLIC_BASE_URL:http://localhost:8081}
     font-path: ${CONTRACT_FONT_PATH:}
