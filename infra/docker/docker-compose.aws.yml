@@ -77,7 +77,7 @@ services:
     build:
       context: ../../ml
       dockerfile: Dockerfile
-    image: ${ML_IMAGE:-ghcr.io/amine-genin/locavite-ml:latest}
+    image: ${ML_IMAGE:-ghcr.io/samir-ouhmmou/locavite-ml:latest}
     container_name: locavite-aws-ml
     restart: unless-stopped
     mem_limit: 512m
@@ -96,7 +96,7 @@ services:
     build:
       context: ../../backend
       dockerfile: Dockerfile
-    image: ${BACKEND_IMAGE:-ghcr.io/amine-genin/locavite-backend:latest}
+    image: ${BACKEND_IMAGE:-ghcr.io/samir-ouhmmou/locavite-backend:latest}
     container_name: locavite-aws-backend
     restart: unless-stopped
     mem_limit: 1024m
@@ -172,7 +172,7 @@ services:
     build:
       context: ../../frontend
       dockerfile: Dockerfile
-    image: ${FRONTEND_IMAGE:-ghcr.io/amine-genin/locavite-frontend:latest}
+    image: ${FRONTEND_IMAGE:-ghcr.io/samir-ouhmmou/locavite-frontend:latest}
     container_name: locavite-aws-frontend
     restart: unless-stopped
     mem_limit: 128m

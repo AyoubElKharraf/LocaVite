@@ -13,6 +13,7 @@ Ce dossier contient les sources LaTeX et le PDF compilé du rapport universitair
   - `vehicles.png`, `vehicle-detail.png` : catalogue et fiche véhicule ;
   - `reservation.png`, `payment.png`, `sale.png` : réservation, paiements et catalogue vente ;
   - `admin-dashboard.png`, `admin-fleet.png` : back-office administration et flotte.
+  - `aws-ec2-build.png` : capture de la construction des images Docker sur AWS EC2.
 
 ## Prérequis
 

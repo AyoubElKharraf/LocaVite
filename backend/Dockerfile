@@ -18,7 +18,7 @@ RUN mvn clean package -DskipTests -B -Daether.remoteRepositoryFilter.prefixes=fa
 # --- Stage 2 : Image d'exécution minimale JRE 21 Alpine ---
 FROM eclipse-temurin:21-jre-alpine
 
-LABEL org.opencontainers.image.source="https://github.com/amine-genin/LocaVite"
+LABEL org.opencontainers.image.source="https://github.com/samir-ouhmmou/LocaVite"
 LABEL org.opencontainers.image.description="LocaVite Backend Spring Boot application"
 
 # Outils système pour healthcheck, OCR Tesseract (fr/ar) et correctifs sécurité OS

@@ -28,7 +28,7 @@ FROM nginx:stable-alpine3.24
 
 RUN apk update && apk upgrade --no-cache && rm -rf /var/cache/apk/*
 
-LABEL org.opencontainers.image.source="https://github.com/amine-genin/LocaVite"
+LABEL org.opencontainers.image.source="https://github.com/samir-ouhmmou/LocaVite"
 LABEL org.opencontainers.image.description="LocaVite Frontend Angular application"
 
 # Configuration Nginx SPA + Reverse Proxy API + Headers de sécurité

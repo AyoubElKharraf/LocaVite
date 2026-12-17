@@ -17,9 +17,9 @@ concurrency:
 
 env:
   REGISTRY: ghcr.io
-  BACKEND_IMAGE_NAME: amine-genin/locavite-backend
-  FRONTEND_IMAGE_NAME: amine-genin/locavite-frontend
-  ML_IMAGE_NAME: amine-genin/locavite-ml
+  BACKEND_IMAGE_NAME: ${{ github.repository_owner }}/locavite-backend
+  FRONTEND_IMAGE_NAME: ${{ github.repository_owner }}/locavite-frontend
+  ML_IMAGE_NAME: ${{ github.repository_owner }}/locavite-ml
 
 jobs:
   build-and-push:
@@ -116,12 +116,25 @@ jobs:
     name: Deploy to AWS EC2 (eu-north-1)
     needs: build-and-push
     runs-on: ubuntu-latest
-    if: ${{ secrets.AWS_EC2_HOST != '' && secrets.AWS_EC2_SSH_KEY != '' }}
     steps:
+      - name: Check AWS deployment secrets
+        id: deployment_secrets
+        env:
+          AWS_EC2_HOST: ${{ secrets.AWS_EC2_HOST }}
+          AWS_EC2_SSH_KEY: ${{ secrets.AWS_EC2_SSH_KEY }}
+        run: |
+          if [ -n "$AWS_EC2_HOST" ] && [ -n "$AWS_EC2_SSH_KEY" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout repository
+        if: ${{ steps.deployment_secrets.outputs.configured == 'true' }}
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Sync infra files and deploy on EC2 via SSH
+        if: ${{ steps.deployment_secrets.outputs.configured == 'true' }}
         env:
           AWS_EC2_HOST: ${{ secrets.AWS_EC2_HOST }}
           AWS_EC2_USER: ${{ secrets.AWS_EC2_USER || 'ubuntu' }}
@@ -160,7 +173,7 @@ jobs:
             "$AWS_EC2_USER@$AWS_EC2_HOST:/opt/locavite/infra/aws/"
 
           ssh $SSH_OPTS "$AWS_EC2_USER@$AWS_EC2_HOST" \
-            "TAG='$TAG' BACKEND_IMAGE='$BACKEND_IMAGE' FRONTEND_IMAGE='$FRONTEND_IMAGE' ML_IMAGE='$ML_IMAGE' REGISTRY='$REGISTRY' GHCR_USER='$GHCR_USER' GHCR_TOKEN='$GHCR_TOKEN' bash -s" << 'EOF'
+            "TAG='$TAG' BACKEND_IMAGE='$BACKEND_IMAGE' FRONTEND_IMAGE='$FRONTEND_IMAGE' ML_IMAGE='$ML_IMAGE' BACKEND_IMAGE_NAME='$BACKEND_IMAGE_NAME' FRONTEND_IMAGE_NAME='$FRONTEND_IMAGE_NAME' ML_IMAGE_NAME='$ML_IMAGE_NAME' REGISTRY='$REGISTRY' GHCR_USER='$GHCR_USER' GHCR_TOKEN='$GHCR_TOKEN' bash -s" << 'EOF'
             set -euo pipefail
             cd /opt/locavite
             chmod +x infra/aws/*.sh
@@ -188,9 +201,9 @@ jobs:
             if ! bash infra/aws/deploy-ec2.sh --pull; then
               echo "❌ Échec du déploiement -> Rollback vers $PREVIOUS_TAG"
               rm -f candidate_tag.txt
-              export BACKEND_IMAGE="${REGISTRY}/amine-genin/locavite-backend:${PREVIOUS_TAG}"
-              export FRONTEND_IMAGE="${REGISTRY}/amine-genin/locavite-frontend:${PREVIOUS_TAG}"
-              export ML_IMAGE="${REGISTRY}/amine-genin/locavite-ml:${PREVIOUS_TAG}"
+              export BACKEND_IMAGE="${REGISTRY}/${BACKEND_IMAGE_NAME}:${PREVIOUS_TAG}"
+              export FRONTEND_IMAGE="${REGISTRY}/${FRONTEND_IMAGE_NAME}:${PREVIOUS_TAG}"
+              export ML_IMAGE="${REGISTRY}/${ML_IMAGE_NAME}:${PREVIOUS_TAG}"
               docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" up -d --remove-orphans
               exit 1
             fi
@@ -199,3 +212,7 @@ jobs:
             docker image prune -f || true
           EOF
           rm -f ~/.ssh/aws_ec2_key
+
+      - name: Explain skipped deployment
+        if: ${{ steps.deployment_secrets.outputs.configured == 'false' }}
+        run: echo "::notice::EC2 deployment skipped because AWS_EC2_HOST or AWS_EC2_SSH_KEY is not configured."
