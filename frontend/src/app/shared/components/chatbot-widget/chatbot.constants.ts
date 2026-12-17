@@ -112,7 +112,9 @@ export function setupChatbotFallbackTranslations(translate: TranslateService | n
     return;
   }
   for (const [lang, dict] of Object.entries(CHATBOT_FALLBACKS)) {
-    translate.setTranslation(lang, dict, true);
+    if (translate.translations[lang]) {
+      translate.setTranslation(lang, dict, true);
+    }
   }
 }
 

@@ -300,7 +300,9 @@
       "NEXT_PAGE": "الصفحة التالية",
       "PREV_PAGE": "الصفحة السابقة",
       "FIRST_PAGE": "الصفحة الأولى",
-      "LAST_PAGE": "الصفحة الأخيرة"
+      "LAST_PAGE": "الصفحة الأخيرة",
+      "RANGE": "{{start}} – {{end}} من {{length}}",
+      "NO_ITEMS": "لا توجد مركبات"
     },
     "DETAIL": {
       "BACK": "Retour au catalogue",

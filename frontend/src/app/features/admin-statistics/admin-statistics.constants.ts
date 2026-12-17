@@ -236,6 +236,8 @@ export function setupAdminStatsFallbackTranslations(translate: TranslateService 
     return;
   }
   for (const [lang, dict] of Object.entries(ADMIN_STATS_FALLBACKS)) {
-    translate.setTranslation(lang, dict, true);
+    if (translate.translations[lang]) {
+      translate.setTranslation(lang, dict, true);
+    }
   }
 }

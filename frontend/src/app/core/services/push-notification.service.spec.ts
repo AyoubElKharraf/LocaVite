@@ -69,6 +69,31 @@ describe('PushNotificationService', () => {
     localStorage.clear();
   });
 
+  it('clears push state on logout without signal-write errors', async () => {
+    service.isSupported.set(false);
+    service.showFirstLaunchPrompt.set(true);
+    service.isSubscribed.set(true);
+    service.init();
+
+    isLoggedInSignal.set(true);
+    TestBed.flushEffects();
+    const statusRequest = httpMock.expectOne(`${environment.apiUrl}/push/status`);
+
+    isLoggedInSignal.set(false);
+    TestBed.flushEffects();
+    statusRequest.flush({
+      subscribed: false,
+      subscriptionCount: 0,
+      optOut: false,
+      unreadCount: 0,
+      vapidPublicKey: '',
+    });
+    await Promise.resolve();
+
+    expect(service.showFirstLaunchPrompt()).toBeFalse();
+    expect(service.isSubscribed()).toBeFalse();
+  });
+
   it('Test : permission demandée au premier lancement et via requestPermissionAndSubscribe', async () => {
     spyOnProperty(Notification, 'permission', 'get').and.returnValue('default');
     service.isSupported.set(true);

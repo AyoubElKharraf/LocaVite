@@ -300,7 +300,9 @@
       "NEXT_PAGE": "Page suivante",
       "PREV_PAGE": "Page précédente",
       "FIRST_PAGE": "Première page",
-      "LAST_PAGE": "Dernière page"
+      "LAST_PAGE": "Dernière page",
+      "RANGE": "{{start}} – {{end}} sur {{length}}",
+      "NO_ITEMS": "Aucun véhicule"
     },
     "DETAIL": {
       "BACK": "Retour au catalogue",

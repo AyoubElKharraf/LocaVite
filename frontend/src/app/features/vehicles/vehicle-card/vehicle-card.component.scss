@@ -32,6 +32,17 @@
   display: block;
 }
 
+.vehicle-photo-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  &:focus-visible {
+    outline: 3px solid var(--c-primary);
+    outline-offset: -3px;
+  }
+}
+
 .category-badge {
   position: absolute;
   top: 12px;

@@ -41,6 +41,9 @@ describe('VehicleCardComponent', () => {
     expect(img).toBeTruthy();
     expect(img?.getAttribute('src')).toBe('https://example.com/duster.jpg');
     expect(img?.getAttribute('loading')).toBe('lazy');
+    expect(
+      el.querySelector<HTMLAnchorElement>('[data-cy="vehicle-photo-link"]')?.getAttribute('href'),
+    ).toBe('/vehicles/42');
 
     expect(el.querySelector('[data-cy="vehicle-brand"]')?.textContent).toContain('Dacia');
     expect(el.querySelector('[data-cy="vehicle-model"]')?.textContent).toContain('Duster');
@@ -86,6 +89,16 @@ describe('VehicleCardComponent', () => {
 
     detailsBtn.click();
     expect(component.detailsClick.emit).toHaveBeenCalledWith(component.vehicle);
+  });
+
+  it('should provide a keyboard-accessible link from the vehicle photo to its details', () => {
+    const element = fixture.nativeElement as HTMLElement;
+    const photoLink = element.querySelector<HTMLAnchorElement>(
+      '[data-cy="vehicle-photo-link"]',
+    );
+
+    expect(photoLink?.querySelector('[data-cy="vehicle-photo"]')).toBeTruthy();
+    expect(photoLink?.getAttribute('aria-label')).toContain('Dacia Duster');
   });
 
   it('should respect isFavorite input override', () => {

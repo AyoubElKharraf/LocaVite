@@ -100,7 +100,7 @@ export class PushNotificationService {
         this.showFirstLaunchPrompt.set(false);
         this.isSubscribed.set(false);
       }
-    });
+    }, { allowSignalWrites: true });
   }
 
   init(): void {

@@ -1,13 +1,22 @@
 <mat-card class="vehicle-card" data-cy="vehicle-card">
   <div class="media-wrapper">
-    <img
-      class="vehicle-photo"
-      [src]="photoSrc"
-      [alt]="vehicle.marque + ' ' + vehicle.modele"
-      loading="lazy"
-      (error)="onImageError()"
-      data-cy="vehicle-photo"
-    />
+    <a
+      class="vehicle-photo-link"
+      [routerLink]="['/vehicles', vehicle.id]"
+      [attr.aria-label]="
+        ('VEHICLES.DETAILS' | translate) + ': ' + vehicle.marque + ' ' + vehicle.modele
+      "
+      data-cy="vehicle-photo-link"
+    >
+      <img
+        class="vehicle-photo"
+        [src]="photoSrc"
+        [alt]="vehicle.marque + ' ' + vehicle.modele"
+        loading="lazy"
+        (error)="onImageError()"
+        data-cy="vehicle-photo"
+      />
+    </a>
 
     <span class="category-badge" data-cy="vehicle-category">
       {{ vehicle.categorie }}

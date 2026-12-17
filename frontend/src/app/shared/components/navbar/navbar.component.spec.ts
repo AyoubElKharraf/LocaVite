@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { signal } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 import { NavbarComponent } from './navbar.component';
 import { AuthService } from '../../../core/auth/auth.service';
@@ -44,6 +44,13 @@ describe('NavbarComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('does not seed unloaded translations for other languages', () => {
+    const translate = TestBed.inject(TranslateService);
+
+    expect(translate.translations['ar']).toBeUndefined();
+    expect(translate.translations['en']).toBeUndefined();
   });
 
   it('should show catalogue and sale links when not authenticated', () => {

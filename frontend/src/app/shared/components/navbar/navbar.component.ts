@@ -144,6 +144,10 @@ const NAV_FALLBACKS: Record<string, { NAV: Record<string, string> }> = {
               (networkService.isOnline() ? 'OFFLINE.STATUS_ONLINE' : 'OFFLINE.STATUS_OFFLINE')
                 | translate
             "
+            [attr.aria-label]="
+              (networkService.isOnline() ? 'OFFLINE.STATUS_ONLINE' : 'OFFLINE.STATUS_OFFLINE')
+                | translate
+            "
             data-cy="network-status-indicator"
           >
             <span class="network-dot"></span>
@@ -666,6 +670,35 @@ const NAV_FALLBACKS: Record<string, { NAV: Record<string, string> }> = {
         margin: 6px 0;
       }
 
+      @media (max-width: 480px) {
+        .navbar-inner {
+          gap: 8px;
+          padding-inline: 12px;
+        }
+
+        .brand-text {
+          font-size: 17px;
+        }
+
+        .navbar-actions {
+          gap: 8px;
+        }
+
+        .network-label {
+          display: none;
+        }
+      }
+
+      @media (max-width: 360px) {
+        .network-pill {
+          display: none;
+        }
+
+        .brand-text {
+          font-size: 16px;
+        }
+      }
+
       @media (max-width: 960px) {
         .desktop-nav,
         .profile-pill,
@@ -698,7 +731,9 @@ export class NavbarComponent {
   constructor() {
     if (this.translate) {
       for (const [lang, dict] of Object.entries(NAV_FALLBACKS)) {
-        this.translate.setTranslation(lang, dict, true);
+        if (this.translate.translations[lang]) {
+          this.translate.setTranslation(lang, dict, true);
+        }
       }
     }
   }

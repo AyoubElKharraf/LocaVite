@@ -273,7 +273,7 @@ export function setupFallbackTranslations(translate?: TranslateService | null): 
     translate.instant('VEHICLES.DETAIL.RESERVE') === 'VEHICLES.DETAIL.RESERVE'
   ) {
     translate.setTranslation('fr', VEHICLE_FALLBACK_TRANSLATIONS, true);
-    if (!translate.currentLang) {
+    if (!translate.currentLang && !translate.getDefaultLang()) {
       translate.use('fr');
     }
   }

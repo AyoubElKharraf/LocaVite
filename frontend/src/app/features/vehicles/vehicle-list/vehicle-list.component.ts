@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { BehaviorSubject, Subscription } from 'rxjs';
 import { MatCardModule } from '@angular/material/card';
-import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { MatPaginatorIntl, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatButtonModule } from '@angular/material/button';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -15,6 +15,7 @@ import { AuthFooterComponent } from '../../../shared/components/auth-footer/auth
 import { setupFallbackTranslations } from '../vehicles.constants';
 import { RecommendationService } from '../services/recommendation.service';
 import { AuthService } from '../../../core/auth/auth.service';
+import { VehiclePaginatorIntl } from './vehicle-paginator-intl';
 
 @Component({
   selector: 'app-vehicle-list',
@@ -32,6 +33,7 @@ import { AuthService } from '../../../core/auth/auth.service';
   ],
   templateUrl: './vehicle-list.component.html',
   styleUrl: './vehicle-list.component.scss',
+  providers: [{ provide: MatPaginatorIntl, useClass: VehiclePaginatorIntl }],
 })
 export class VehicleListComponent implements OnInit, OnDestroy {
   private readonly vehicleService = inject(VehicleService);
