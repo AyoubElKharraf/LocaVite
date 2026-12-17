@@ -24,20 +24,21 @@
 \contentsline {section}{\numberline {3.2}Implémentation du frontend (Angular 20)}{11}{section.3.2}%
 \contentsline {subsection}{\numberline {3.2.1}Contrôle d'accès par rôle côté frontend}{12}{subsection.3.2.1}%
 \contentsline {subsection}{\numberline {3.2.2}Captures d'écran des interfaces frontend}{13}{subsection.3.2.2}%
-\contentsline {section}{\numberline {3.3}Implémentation du backend (Spring Boot 3.3.4)}{17}{section.3.3}%
-\contentsline {subsection}{\numberline {3.3.1}Configuration de sécurité Spring Security}{17}{subsection.3.3.1}%
-\contentsline {subsection}{\numberline {3.3.2}Optimisation JPA et verrou pessimiste sur la flotte}{18}{subsection.3.3.2}%
-\contentsline {subsection}{\numberline {3.3.3}Signature cryptographique des paiements CMI}{19}{subsection.3.3.3}%
-\contentsline {section}{\numberline {3.4}Innovations intégrées au produit et microservice ML}{20}{section.3.4}%
-\contentsline {section}{\numberline {3.5}Outils et assistance par l'intelligence artificielle}{21}{section.3.5}%
+\contentsline {section}{\numberline {3.3}Implémentation du backend (Spring Boot 3.3.4)}{18}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Configuration de sécurité Spring Security}{18}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Optimisation JPA et verrou pessimiste sur la flotte}{19}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Signature cryptographique des paiements CMI}{20}{subsection.3.3.3}%
+\contentsline {section}{\numberline {3.4}Innovations intégrées au produit et microservice ML}{21}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Outils et assistance par l'intelligence artificielle}{22}{section.3.5}%
 \contentsline {chapter}{\numberline {4}Tests, sécurité et déploiement}{25}{chapter.4}%
 \contentsline {section}{\numberline {4.1}Stratégie et couverture de tests présentes dans le dépôt}{25}{section.4.1}%
 \contentsline {section}{\numberline {4.2}Résultats vérifiables des tests de charge (k6)}{25}{section.4.2}%
 \contentsline {section}{\numberline {4.3}Sécurité applicative et infrastructure}{26}{section.4.3}%
 \contentsline {section}{\numberline {4.4}Intégration continue, conteneurisation et déploiement}{27}{section.4.4}%
-\contentsline {section}{\numberline {4.5}Divergences constatées entre documentation et code, et limites}{28}{section.4.5}%
-\contentsline {chapter}{Conclusion générale et perspectives}{30}{chapter*.24}%
-\contentsline {chapter}{Bibliographie}{31}{chapter*.25}%
-\contentsline {chapter}{\numberline {A}Modules backend et routes frontend}{33}{appendix.A}%
-\contentsline {section}{\numberline {A.1}Modules du monolithe backend (\texttt {ma.locavite.*})}{33}{section.A.1}%
-\contentsline {section}{\numberline {A.2}Principales routes de l'application frontend}{34}{section.A.2}%
+\contentsline {subsection}{\numberline {4.4.1}Déploiement sur AWS EC2 et nom de domaine DuckDNS}{28}{subsection.4.4.1}%
+\contentsline {section}{\numberline {4.5}Divergences constatées entre documentation et code, et limites}{29}{section.4.5}%
+\contentsline {chapter}{Conclusion générale et perspectives}{31}{chapter*.26}%
+\contentsline {chapter}{Bibliographie}{32}{chapter*.27}%
+\contentsline {chapter}{\numberline {A}Modules backend et routes frontend}{34}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Modules du monolithe backend (\texttt {ma.locavite.*})}{34}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Principales routes de l'application frontend}{35}{section.A.2}%

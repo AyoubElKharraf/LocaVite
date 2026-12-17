@@ -203,15 +203,17 @@
   \begin{minipage}{0.94\textwidth}
     \begin{tabularx}{\textwidth}{>{\bfseries}l X}
       Réalisé par : &
-        Amine Genin --- Scrum Master / Développeur Backend \\
-      & Aymane Bensaadoun --- Ingénieur DevOps \\
-      & Samir Ouhmmou --- Développeur Backend \\
-      & Ayoub El Kharraf --- Développeur Backend \\
-      & Athman Mezine --- Développeur Frontend \\[0.45cm]
+        Amine Genin \\
+      & Aymane Bensaadoun \\
+      & Samir Ouhmmou \\
+      & Ayoub El Kharraf \\
+      & Athman Mezine \\[0.45cm]
       Encadré par : &
         Pr. Ilham SLIMANI \\[0.45cm]
       Dépôt du projet : &
-        \url{https://github.com/Amine-Genin/LocaVite}
+        \url{https://github.com/Amine-Genin/LocaVite} \\[0.2cm]
+      Application déployée : &
+        \url{http://locavite.duckdns.org/}
     \end{tabularx}
   \end{minipage}
 
@@ -356,7 +358,7 @@ Les exigences non-fonctionnelles structurant le projet portent sur :
 \end{itemize}
 
 \section{Organisation de l'équipe et démarche agile}
-Le projet est conduit par une équipe de cinq membres aux rôles définis dans \code{README.md} : un Scrum Master également développeur backend (\textbf{Amine Genin}), deux développeurs backend (\textbf{Samir Ouhmmou} et \textbf{Ayoub El Kharraf}), un développeur frontend (\textbf{Athman Mezine}) et un ingénieur DevOps (\textbf{Aymane Bensaadoun}).
+Le projet est conduit par une équipe de cinq membres : \textbf{Amine Genin}, \textbf{Aymane Bensaadoun}, \textbf{Samir Ouhmmou}, \textbf{Ayoub El Kharraf} et \textbf{Athman Mezine}.
 
 Le développement suit une roadmap en neuf itérations (Sprints~0 à~8) :
 \begin{table}[H]
@@ -556,7 +558,14 @@ export const roleGuard: CanActivateFn = (
 \end{lstlisting}
 
 \subsection{Captures d'écran des interfaces frontend}
-Les figures~\ref{fig:auth-screens} à~\ref{fig:admin-fleet} présentent de véritables captures d'écran de l'application Angular~20 LocaVite connectée au backend Spring Boot local et à sa base de données PostgreSQL peuplée de données de démonstration. On y retrouve notamment le sélecteur de langue trilingue (\texttt{FR / EN / AR}), la bannière d'installation PWA, les filtres dynamiques, le parcours de réservation multi-étapes et l'espace d'administration.
+Les figures~\ref{fig:home-deployed} à~\ref{fig:admin-fleet} présentent de véritables captures d'écran de l'application Angular~20 LocaVite, incluant la nouvelle page d'accueil déployée en ligne sur \url{http://locavite.duckdns.org/} ainsi que les principaux parcours métier connectés au backend Spring Boot et à sa base de données PostgreSQL peuplée de données de démonstration. On y retrouve notamment le sélecteur de langue trilingue (\texttt{FR / EN / AR}), la bannière d'installation PWA, les filtres dynamiques, le parcours de réservation multi-étapes et l'espace d'administration.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/home-deployed.jpg}
+  \caption{Page d'accueil publique de LocaVite déployée en ligne sur \url{http://locavite.duckdns.org/} (ajoutée dans la branche \code{first-page}), offrant l'accès rapide au catalogue, à la connexion, à l'inscription, au sélecteur trilingue et au widget chatbot.}
+  \label{fig:home-deployed}
+\end{figure}
 
 \begin{figure}[H]
   \centering
@@ -894,16 +903,28 @@ ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]
 
 Pour l'orchestration cible, le dépôt fournit à la fois des manifests Kubernetes natifs (\texttt{infra/kubernetes/}) et un chart Helm paramétrable par environnement (\texttt{values-dev.yaml}, \texttt{values-staging.yaml}, \texttt{values-prod.yaml}) intégrant \texttt{Deployment}, \texttt{HPA}, \texttt{PDB}, \texttt{Ingress}, \texttt{NetworkPolicy} et \texttt{SealedSecret}~\cite{kubernetes_helm_docs}, complétés par 10~runbooks d'exploitation (\texttt{docs/ops/runbooks/}) et des règles d'alerte Prometheus (\texttt{infra/monitoring/}).
 
-\subsection{Déploiement sur AWS EC2}
-Une instance Amazon EC2 sous Ubuntu héberge la pile de production LocaVite, orchestrée avec Docker Compose à partir de \texttt{infra/docker/docker-compose.aws.yml}. Elle regroupe le frontend Angular, le backend Spring Boot, le microservice de tarification ML, PostgreSQL, Redis, MinIO et un proxy Nginx en périphérie. Le script \texttt{infra/aws/deploy-ec2.sh} permet de construire les images sur l'instance avec l'option \texttt{--build}, ou de récupérer les images du registre GHCR avec \texttt{--pull}. Les paramètres de déploiement et secrets sont conservés dans le fichier local \texttt{infra/docker/.env.aws}, qui n'est pas versionné.
+\subsection{Déploiement sur AWS EC2 et nom de domaine DuckDNS}
+En complément des environnements locaux et Kubernetes, la plateforme LocaVite a été effectivement déployée sur une instance \textbf{Amazon EC2} sous Ubuntu, orchestrée avec Docker Compose à partir de \code{infra/docker/docker-compose.aws.yml}. Cette pile regroupe le frontend Angular, le backend Spring Boot, le microservice de tarification ML, PostgreSQL, Redis, MinIO et un proxy inverse Nginx en périphérie. Le script \code{infra/aws/deploy-ec2.sh} permet de construire les images directement sur l'instance via l'option \code{--build} (figure~\ref{fig:aws-ec2-build}), ou de récupérer les images préconstruites depuis GHCR via \code{--pull}. Les variables sensibles et paramètres de production sont conservés localement sur le serveur dans \code{infra/docker/.env.aws} (non versionné).
 
-Selon la configuration communiquée pour l'environnement, l'adresse IPv4 publique de l'instance est \texttt{16.192.93.0} et le nom DNS dynamique gratuit \texttt{locavite.duckdns.org} lui est associé. Ce nom fournit un point d'accès lisible à l'application ; son enregistrement doit rester synchronisé avec l'adresse publique de l'instance. Après le démarrage de la pile, le script vérifie la disponibilité du backend via \texttt{/actuator/health} et du point d'entrée Nginx via \texttt{/healthz}.
+Pour exposer la plateforme via une adresse lisible sans recourir à une adresse IP brute, l'équipe s'est appuyée sur le service DNS dynamique gratuit \textbf{DuckDNS} (figure~\ref{fig:duckdns-logo}), associant le nom de domaine \url{http://locavite.duckdns.org/} à l'adresse IPv4 publique de l'instance AWS EC2. Après le démarrage des conteneurs, le script de déploiement vérifie automatiquement la disponibilité du backend via \code{/actuator/health} et du point d'entrée Nginx via \code{/healthz}.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth,height=9cm,keepaspectratio]{figures/aws-ec2-build.png}
-  \caption{Construction des images Docker sur l'instance AWS EC2. La capture montre l'installation des dépendances du microservice ML ; elle documente l'étape de build, avant le démarrage de la pile et ses contrôles de santé.}
-  \label{fig:aws-ec2-build}
+  \begin{subfigure}[c]{0.22\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/duckdns-logo.jpg}
+    \caption{Logo DuckDNS.}
+    \label{fig:duckdns-logo}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[c]{0.74\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=8.2cm,keepaspectratio]{figures/aws-ec2-build.jpg}
+    \caption{Construction des images Docker sur l'instance AWS EC2 (\code{infra/aws/deploy-ec2.sh --build}).}
+    \label{fig:aws-ec2-build}
+  \end{subfigure}
+  \caption{Mise en ligne de LocaVite sur AWS EC2 avec résolution de nom de domaine DuckDNS (\url{http://locavite.duckdns.org/}). La capture terminal illustre l'étape de build Docker (installation des dépendances du microservice ML) avant le démarrage de la pile et ses contrôles de santé.}
+  \label{fig:aws-duckdns}
 \end{figure}
 
 \section{Divergences constatées entre documentation et code, et limites}
