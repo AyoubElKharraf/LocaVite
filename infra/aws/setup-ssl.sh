@@ -29,11 +29,9 @@ fi
 echo "=== [1/4] Vérification du stack HTTP (requis pour challenge ACME port 80) ==="
 docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" up -d edge-nginx
 
-echo "=== [2/4] Obtention du certificat Let's Encrypt pour $DOMAIN ==="
-docker run --rm \
-  -v locavite_aws_certbot_www:/var/www/certbot \
-  -v locavite_aws_letsencrypt_conf:/etc/letsencrypt \
-  certbot/certbot certonly --webroot \
+echo "=== [2/4] Obtention du certificat Let's Encrypt (Webroot) pour $DOMAIN ==="
+docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" run --rm --no-deps --entrypoint certbot certbot \
+  certonly --webroot \
   -w /var/www/certbot \
   --cert-name locavite \
   --non-interactive --agree-tos --email "$EMAIL" \
@@ -52,19 +50,19 @@ update_env() {
 
 update_env "PUBLIC_BASE_URL" "https://${DOMAIN}"
 update_env "MINIO_PUBLIC_ENDPOINT" "https://${DOMAIN}"
-update_env "SECURITY_CORS_ALLOWED_ORIGINS" "https://${DOMAIN},https://www.${DOMAIN}"
+update_env "SECURITY_CORS_ALLOWED_ORIGINS" "https://${DOMAIN}"
 update_env "NGINX_CONF_PATH" "../nginx/locavite-aws-tls.conf"
 update_env "SECURITY_REQUIRE_HTTPS" "true"
 update_env "CMI_WEBHOOK_REQUIRE_HTTPS" "true"
 
-echo "=== [4/4] Redémarrage de backend et edge-nginx en mode TLS ==="
-docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" up -d --force-recreate backend edge-nginx
+echo "=== [4/4] Redémarrage de backend, edge-nginx et certbot en mode TLS ==="
+docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" up -d --force-recreate backend edge-nginx certbot
 
-# Planification du renouvellement automatique via cron (si absent)
-CRON_CMD="0 3 * * * docker run --rm -v locavite_aws_certbot_www:/var/www/certbot -v locavite_aws_letsencrypt_conf:/etc/letsencrypt certbot/certbot renew --quiet && docker exec locavite-aws-edge nginx -s reload"
-if ! crontab -l 2>/dev/null | grep -q "certbot/certbot renew"; then
-  (crontab -l 2>/dev/null || true; echo "$CRON_CMD") | crontab -
-  echo "✅ Renouvellement automatique Certbot ajouté au crontab."
+# Rechargement Nginx quotidien pour appliquer les certificats renouvelés par le conteneur certbot
+RELOAD_CRON="15 3 * * * docker exec locavite-aws-edge nginx -s reload >/dev/null 2>&1 || true"
+if ! crontab -l 2>/dev/null | grep -q "locavite-aws-edge nginx -s reload"; then
+  (crontab -l 2>/dev/null || true; echo "$RELOAD_CRON") | crontab -
+  echo "✅ Rechargement automatique Nginx ajouté au crontab (03:15 chaque jour)."
 fi
 
 echo "=================================================================="

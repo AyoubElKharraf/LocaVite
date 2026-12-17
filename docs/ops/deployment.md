@@ -113,11 +113,63 @@ cd /opt/locavite
 bash infra/aws/deploy-ec2.sh --build
 ```
 
-### Activation HTTPS (avec nom de domaine)
+### Activation HTTPS avec DuckDNS (`locavite.duckdns.org`) et Let's Encrypt (Webroot)
+
+Prérequis :
+- Le sous-domaine DuckDNS `locavite.duckdns.org` pointe vers l'IP publique de l'instance EC2.
+- Les ports `80` et `443` sont ouverts dans le Security Group AWS (`0.0.0.0/0`) et `ufw`.
+- L'application tourne déjà en HTTP via `infra/nginx/locavite-aws-http.conf` (pour répondre au challenge ACME `/.well-known/acme-challenge/`).
+
+#### Option rapide (script automatisé)
 
 ```bash
-bash infra/aws/setup-ssl.sh locavite.ma admin@locavite.ma
+cd ~/LocaVite
+chmod +x infra/aws/*.sh
+bash infra/aws/setup-ssl.sh locavite.duckdns.org votre-email@exemple.com
 ```
+
+#### Procédure manuelle étape par étape (sans perte de données)
+
+```bash
+# 1. Vérifier que le conteneur edge-nginx écoute sur le port 80
+cd ~/LocaVite
+docker compose --env-file infra/docker/.env.aws -f infra/docker/docker-compose.aws.yml ps
+
+# 2. Émettre le certificat Let's Encrypt via la méthode Webroot (sans couper le site)
+docker compose --env-file infra/docker/.env.aws -f infra/docker/docker-compose.aws.yml \
+  run --rm --no-deps --entrypoint certbot certbot \
+  certonly --webroot -w /var/www/certbot \
+  --cert-name locavite --non-interactive --agree-tos \
+  --email votre-email@exemple.com -d locavite.duckdns.org
+
+# 3. Mettre à jour uniquement les variables HTTPS dans infra/docker/.env.aws (sans toucher aux secrets)
+#    PUBLIC_BASE_URL=https://locavite.duckdns.org
+#    MINIO_PUBLIC_ENDPOINT=https://locavite.duckdns.org
+#    SECURITY_CORS_ALLOWED_ORIGINS=https://locavite.duckdns.org
+#    NGINX_CONF_PATH=../nginx/locavite-aws-tls.conf
+#    SECURITY_REQUIRE_HTTPS=true
+#    CMI_WEBHOOK_REQUIRE_HTTPS=true
+
+# 4. Redémarrer uniquement backend, edge-nginx et certbot (postgres/redis/minio et volumes intacts)
+docker compose --env-file infra/docker/.env.aws -f infra/docker/docker-compose.aws.yml \
+  up -d --force-recreate backend edge-nginx certbot
+```
+
+Vérifications après activation :
+
+```bash
+curl -I http://locavite.duckdns.org/login
+curl -fsS https://locavite.duckdns.org/healthz
+curl -fsS https://locavite.duckdns.org/actuator/health
+```
+
+Renouvellement automatique :
+- Le conteneur `locavite-aws-certbot` dans `docker-compose.aws.yml` exécute `certbot renew --webroot -w /var/www/certbot` toutes les 12 heures.
+- Une tâche cron quotidienne (`15 3 * * * docker exec locavite-aws-edge nginx -s reload`) recharge Nginx sans coupure pour appliquer tout certificat renouvelé.
+- Test à blanc du renouvellement :
+  ```bash
+  docker compose --env-file infra/docker/.env.aws -f infra/docker/docker-compose.aws.yml exec certbot certbot renew --dry-run
+  ```
 
 ### Déploiement automatique via GitHub Actions
 
