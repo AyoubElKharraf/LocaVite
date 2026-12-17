@@ -894,6 +894,18 @@ ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]
 
 Pour l'orchestration cible, le dépôt fournit à la fois des manifests Kubernetes natifs (\texttt{infra/kubernetes/}) et un chart Helm paramétrable par environnement (\texttt{values-dev.yaml}, \texttt{values-staging.yaml}, \texttt{values-prod.yaml}) intégrant \texttt{Deployment}, \texttt{HPA}, \texttt{PDB}, \texttt{Ingress}, \texttt{NetworkPolicy} et \texttt{SealedSecret}~\cite{kubernetes_helm_docs}, complétés par 10~runbooks d'exploitation (\texttt{docs/ops/runbooks/}) et des règles d'alerte Prometheus (\texttt{infra/monitoring/}).
 
+\subsection{Déploiement sur AWS EC2}
+Une instance Amazon EC2 sous Ubuntu héberge la pile de production LocaVite, orchestrée avec Docker Compose à partir de \texttt{infra/docker/docker-compose.aws.yml}. Elle regroupe le frontend Angular, le backend Spring Boot, le microservice de tarification ML, PostgreSQL, Redis, MinIO et un proxy Nginx en périphérie. Le script \texttt{infra/aws/deploy-ec2.sh} permet de construire les images sur l'instance avec l'option \texttt{--build}, ou de récupérer les images du registre GHCR avec \texttt{--pull}. Les paramètres de déploiement et secrets sont conservés dans le fichier local \texttt{infra/docker/.env.aws}, qui n'est pas versionné.
+
+Selon la configuration communiquée pour l'environnement, l'adresse IPv4 publique de l'instance est \texttt{16.192.93.0} et le nom DNS dynamique gratuit \texttt{locavite.duckdns.org} lui est associé. Ce nom fournit un point d'accès lisible à l'application ; son enregistrement doit rester synchronisé avec l'adresse publique de l'instance. Après le démarrage de la pile, le script vérifie la disponibilité du backend via \texttt{/actuator/health} et du point d'entrée Nginx via \texttt{/healthz}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=9cm,keepaspectratio]{figures/aws-ec2-build.png}
+  \caption{Construction des images Docker sur l'instance AWS EC2. La capture montre l'installation des dépendances du microservice ML ; elle documente l'étape de build, avant le démarrage de la pile et ses contrôles de santé.}
+  \label{fig:aws-ec2-build}
+\end{figure}
+
 \section{Divergences constatées entre documentation et code, et limites}
 Un examen rigoureux du dépôt a permis d'identifier plusieurs écarts entre certains documents de cadrage et l'état réel du code (tableau~\ref{tab:divergences}). Les signaler contribue à la fiabilité de la livraison finale.
 

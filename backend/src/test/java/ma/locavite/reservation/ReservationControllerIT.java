@@ -25,6 +25,7 @@ import ma.locavite.reservation.repository.ReservationRepository;
 import ma.locavite.reservation.domain.ContractLanguage;
 import ma.locavite.reservation.domain.ReservationContract;
 import ma.locavite.reservation.service.ContractService;
+import ma.locavite.reservation.service.SeasonService;
 import ma.locavite.vehicle.domain.FuelType;
 import ma.locavite.vehicle.domain.TransmissionType;
 import ma.locavite.vehicle.domain.Vehicle;
@@ -94,6 +95,9 @@ class ReservationControllerIT {
     @MockBean
     private ContractService contractService;
 
+    @MockBean
+    private SeasonService seasonService;
+
     private User clientWithDocs;
     private User clientWithoutDocs;
     private User agence1;
@@ -112,6 +116,8 @@ class ReservationControllerIT {
     @BeforeEach
     void setUp() {
         reset(contractService);
+        reset(seasonService);
+        when(seasonService.getAll()).thenReturn(Collections.emptyList());
         reservationRepository.deleteAll();
         documentRepository.deleteAll();
         vehicleRepository.deleteAll();
