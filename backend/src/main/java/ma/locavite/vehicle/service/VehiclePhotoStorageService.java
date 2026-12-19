@@ -60,7 +60,7 @@ public class VehiclePhotoStorageService {
     }
 
     public String getPresignedUrl(String path) {
-        if (path != null && (path.startsWith("http://") || path.startsWith("https://") || path.startsWith("data:"))) {
+        if (path != null && (path.startsWith("http://") || path.startsWith("https://") || path.startsWith("data:") || path.startsWith("/assets/"))) {
             return path;
         }
         try {
@@ -76,6 +76,9 @@ public class VehiclePhotoStorageService {
     }
 
     public void delete(String path) {
+        if (path == null || path.startsWith("http://") || path.startsWith("https://") || path.startsWith("data:") || path.startsWith("/assets/")) {
+            return;
+        }
         try {
             minioClient.removeObject(RemoveObjectArgs.builder()
                     .bucket(bucket)

@@ -56,6 +56,7 @@ public class DemoDataInitializer implements CommandLineRunner {
                 Integer.class
         );
         if (existingDemoCount != null && existingDemoCount > 0) {
+            syncDemoVehiclePhotos();
             log.info("Données de démonstration déjà présentes ({} réservations RES-DEMO-*).", existingDemoCount);
             return;
         }
@@ -113,7 +114,7 @@ public class DemoDataInitializer implements CommandLineRunner {
                 280.00, 165000.00, "DIESEL", "MANUELLE", 5,
                 "Citadine polyvalente et économique, idéale pour vos déplacements à Casablanca et régions. Climatisation, Bluetooth, radar de recul.",
                 "12345-A-1", "PUBLISHED", agence.getId(),
-                "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1000&q=80"
+                "/assets/images/vehicles/dacia-sandero-stepway.jpg"
         );
 
         Long v2 = getOrCreateVehicle(
@@ -121,7 +122,7 @@ public class DemoDataInitializer implements CommandLineRunner {
                 320.00, 195000.00, "ESSENCE", "AUTOMATIQUE", 5,
                 "Renault Clio 5 finition Esprit Alpine boîte automatique, écran tactile CarPlay/Android Auto et caméra 360°.",
                 "23456-B-2", "PUBLISHED", agence.getId(),
-                "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=1000&q=80"
+                "/assets/images/vehicles/renault-clio-5-alpine.jpg"
         );
 
         Long v3 = getOrCreateVehicle(
@@ -129,7 +130,7 @@ public class DemoDataInitializer implements CommandLineRunner {
                 550.00, 340000.00, "DIESEL", "AUTOMATIQUE", 5,
                 "SUV familial grand confort avec i-Cockpit, toit panoramique ouvrant et aides à la conduite avancées.",
                 "34567-D-26", "PUBLISHED", agence.getId(),
-                "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1000&q=80"
+                "/assets/images/vehicles/peugeot-3008-gt.jpg"
         );
 
         Long v4 = getOrCreateVehicle(
@@ -137,7 +138,7 @@ public class DemoDataInitializer implements CommandLineRunner {
                 480.00, 320000.00, "DIESEL", "AUTOMATIQUE", 5,
                 "Compacte premium dynamique, boîte DSG7, Digital Cockpit Pro et phares IQ.Light Matrix LED.",
                 "45678-A-6", "PUBLISHED", agence.getId(),
-                "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1000&q=80"
+                "/assets/images/vehicles/vw-golf-8-rline.jpg"
         );
 
         Long v5 = getOrCreateVehicle(
@@ -145,7 +146,7 @@ public class DemoDataInitializer implements CommandLineRunner {
                 520.00, 360000.00, "HYBRIDE", "AUTOMATIQUE", 5,
                 "SUV hybride moderne et silencieux, très faible consommation en ville comme sur autoroute.",
                 "56789-E-40", "PUBLISHED", agence.getId(),
-                "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1000&q=80"
+                "/assets/images/vehicles/hyundai-tucson-hybrid.jpg"
         );
 
         Long v6 = getOrCreateVehicle(
@@ -153,7 +154,7 @@ public class DemoDataInitializer implements CommandLineRunner {
                 950.00, 580000.00, "DIESEL", "AUTOMATIQUE", 5,
                 "Berline de prestige Pack AMG Line, sellerie cuir Nappa, système MBUX grand écran et sonorisation Burmester.",
                 "67890-A-1", "PUBLISHED", agence.getId(),
-                "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1000&q=80"
+                "/assets/images/vehicles/mercedes-classe-c-amg.jpg"
         );
 
         Long v7 = getOrCreateVehicle(
@@ -161,7 +162,7 @@ public class DemoDataInitializer implements CommandLineRunner {
                 400.00, 260000.00, "HYBRIDE", "AUTOMATIQUE", 5,
                 "Berline hybride fiable et spacieuse avec grand coffre, parfaite pour les longs trajets côtiers.",
                 "78901-C-33", "PUBLISHED", agence.getId(),
-                "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1000&q=80"
+                "/assets/images/vehicles/toyota-corolla-hybrid.jpg"
         );
 
         Long v8 = getOrCreateVehicle(
@@ -169,7 +170,7 @@ public class DemoDataInitializer implements CommandLineRunner {
                 1400.00, 890000.00, "DIESEL", "AUTOMATIQUE", 5,
                 "SUV de luxe 4 roues motrices xDrive, suspension pneumatique et finition M Sport.",
                 "89012-D-26", "PUBLISHED", agence.getId(),
-                "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1000&q=80"
+                "/assets/images/vehicles/bmw-x5-xdrive30d.jpg"
         );
 
         LocalDate today = LocalDate.now();
@@ -376,6 +377,32 @@ public class DemoDataInitializer implements CommandLineRunner {
         );
     }
 
+    private void syncDemoVehiclePhotos() {
+        String[][] mapping = {
+                {"12345-A-1", "/assets/images/vehicles/dacia-sandero-stepway.jpg"},
+                {"23456-B-2", "/assets/images/vehicles/renault-clio-5-alpine.jpg"},
+                {"34567-D-26", "/assets/images/vehicles/peugeot-3008-gt.jpg"},
+                {"45678-A-6", "/assets/images/vehicles/vw-golf-8-rline.jpg"},
+                {"56789-E-40", "/assets/images/vehicles/hyundai-tucson-hybrid.jpg"},
+                {"67890-A-1", "/assets/images/vehicles/mercedes-classe-c-amg.jpg"},
+                {"78901-C-33", "/assets/images/vehicles/toyota-corolla-hybrid.jpg"},
+                {"89012-D-26", "/assets/images/vehicles/bmw-x5-xdrive30d.jpg"},
+        };
+        for (String[] pair : mapping) {
+            jdbcTemplate.update(
+                    """
+                    UPDATE vehicle_photos vp
+                    SET path = ?, thumbnail_path = ?
+                    FROM vehicles v
+                    WHERE vp.vehicle_id = v.id
+                      AND v.matricule = ?
+                      AND vp.path LIKE 'https://images.unsplash.com/%'
+                    """,
+                    pair[1], pair[1], pair[0]
+            );
+        }
+    }
+
     private Long getOrCreateVehicle(
             String brandName, String modele, int annee, String categoryName, String ville,
             double prixJour, double prixVente, String carburant, String transmission, int places,
@@ -387,7 +414,12 @@ public class DemoDataInitializer implements CommandLineRunner {
                 matricule
         );
         if (!existing.isEmpty()) {
-            return existing.get(0);
+            Long existingId = existing.get(0);
+            jdbcTemplate.update(
+                    "UPDATE vehicle_photos SET path = ?, thumbnail_path = ? WHERE vehicle_id = ? AND path LIKE 'https://images.unsplash.com/%'",
+                    photoUrl, photoUrl, existingId
+            );
+            return existingId;
         }
 
         Long brandId = jdbcTemplate.queryForObject(
@@ -418,7 +450,7 @@ public class DemoDataInitializer implements CommandLineRunner {
 
         jdbcTemplate.update(
                 "INSERT INTO vehicle_photos (vehicle_id, path, thumbnail_path, is_primary, ordre) VALUES (?, ?, ?, true, 0)",
-                vehicleId, photoUrl + "&v=" + matricule, photoUrl + "&thumb=" + matricule
+                vehicleId, photoUrl, photoUrl
         );
 
         return vehicleId;
