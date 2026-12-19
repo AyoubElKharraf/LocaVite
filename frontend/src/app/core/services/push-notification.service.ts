@@ -230,7 +230,10 @@ export class PushNotificationService {
 
     if (this.swPush?.isEnabled) {
       try {
-        await this.swPush.unsubscribe();
+        await Promise.race([
+          this.swPush.unsubscribe(),
+          new Promise<void>((resolve) => setTimeout(resolve, 1000)),
+        ]);
       } catch {
         // Ignore if no active SW subscription
       }

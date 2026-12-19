@@ -48,8 +48,7 @@ describe('Admin Sale Listings Dashboard (/admin/sale)', () => {
 
   beforeEach(() => {
     cy.clearLocalStorage();
-    localStorage.setItem('auth_token', 'mock-valid-token');
-    localStorage.setItem('auth_user', JSON.stringify(mockAdminUser));
+    cy.loginAsAdmin('admin.dev@locavite.ma');
 
     cy.intercept('GET', '/api/sale-listings?page=0&size=10', {
       statusCode: 200,

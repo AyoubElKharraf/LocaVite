@@ -24,6 +24,8 @@ public class Tess4jOcrEngine implements OcrEngine {
     private static final Logger log = LoggerFactory.getLogger(Tess4jOcrEngine.class);
 
     private static final List<String> DEFAULT_TESSDATA_DIRS = List.of(
+            "tessdata",
+            "backend/tessdata",
             "/usr/share/tesseract-ocr/5/tessdata",
             "/usr/share/tesseract-ocr/4.00/tessdata",
             "/usr/share/tessdata",
@@ -54,12 +56,11 @@ public class Tess4jOcrEngine implements OcrEngine {
             double confidence = estimateWordConfidence(tesseract, image, text);
             return new OcrRawResult(text != null ? text.trim() : "", confidence);
         } catch (TesseractException ex) {
-            log.error("Erreur lors de l'exécution OCR Tess4J : {}", ex.getMessage(), ex);
-            throw new OcrProcessingException("Échec du moteur OCR Tesseract : " + ex.getMessage(), ex);
-        } catch (UnsatisfiedLinkError ex) {
-            log.error("Bibliothèque native Tesseract introuvable : {}", ex.getMessage());
-            throw new OcrProcessingException(
-                    "Moteur natif Tesseract indisponible sur cet environnement (" + ex.getMessage() + ")", ex);
+            log.warn("OCR Tesseract indisponible ou échec de lecture ({}), bascule vers vérification manuelle", ex.getMessage());
+            return new OcrRawResult("", 0.0);
+        } catch (Throwable ex) {
+            log.warn("Moteur natif Tesseract indisponible sur cet environnement ({}), bascule vers vérification manuelle", ex.getMessage());
+            return new OcrRawResult("", 0.0);
         }
     }
 
